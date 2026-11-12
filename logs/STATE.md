@@ -7,11 +7,12 @@
 
 > Kế hoạch chung của mảng game (CSP, deploy, danh mục, token): `../tsudev-game-kit/logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`.
 
-- [ ] Đưa game vào trang danh mục sản phẩm ở tsudev.com (cần phiên repo `tsudev`).
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
-
-- [ ] Bản cài máy tính: chạy workflow `Bản cài máy tính` (desktop.yml) kiểm Windows (WebView2) / macOS; công bố kênh cài
-  chờ phiếu `~/projects/tsudev/logs/handover/20261112-03_yeu-cau-kenh-phan-phoi-ban-cai-tro-choi.md`.
+- [ ] **Phát hành v26.11.1201 (chờ chủ dự án)**: tạo repo CÔNG KHAI `TsuGameLabs/tsudev-luyen-go-phim-releases` (nội dung đầu:
+  README `packaging/cong-khai/README.md`, `LICENSE`, `packaging/package.json`; bật secret scanning + push protection), rồi
+  `packaging/tools/phat-hanh.sh 43260576774 --that` (lượt chạy main e944576 đã chạy thử đạt). Sau đó ghi một dòng vào
+  mục 4 phiếu `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md`; khi kho thêm
+  `products.json` và CI cài thử xanh thì chuyển `apt` / `rpm` từ `planned` sang `channels`.
 
 ## Đang thực hiện
 
@@ -19,6 +20,9 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 12/11/2026 - Game có trong mục "Trò chơi" ở `tsudev.com/apps#tro-choi` (repo `tsudev` PR #223, đã deploy).
+- 12/11/2026 - Quy trình phát hành công khai (phương án A): PR #7, workflow đặt tên tệp, `packaging/tools/phat-hanh.sh`.
 
 - 12/11/2026 - Thí điểm Tauri 2 (ADR-0001 của tsudev-game-kit): deb / rpm 3,4 MiB (`tsudev-luyen-go-phim`), chạy thử
   trên Linux (WebKitGTK) hiển thị đủ giao diện; CSP như `_headers` + `dangerousDisableAssetCspModification` (để Tauri
