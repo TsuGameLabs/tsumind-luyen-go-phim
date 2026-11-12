@@ -71,4 +71,7 @@ npm run kiem-tra && npm run check-standards
 - `web/` là bản build: sửa `client/` rồi `npm run build`, đừng sửa tay `web/assets/`. `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
 - `src-tauri/`: KHÔNG thêm lệnh IPC hay quyền vào `capabilities/` nếu game chưa thật sự cần; giữ CSP trong
   `tauri.conf.json` khớp `web/_headers`. Đổi phiên bản thì sửa cả `tauri.conf.json` và `Cargo.toml`.
+  Giữ `dangerousDisableAssetCspModification: true` (bỏ đi thì React không chạy trên WebKitGTK - README mục "Bản cài
+  máy tính"); `productName` phải là ASCII `tsudev-luyen-go-phim` (tên gói deb / rpm), tên hiển thị nằm ở
+  `src-tauri/luyen-go-phim.desktop` và tiêu đề cửa sổ.
 - GitHub: trước `gh` / push chạy `gh api user -q .login` (tài khoản `gh` dùng chung giữa các phiên).

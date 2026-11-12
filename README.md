@@ -51,7 +51,9 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
 ```
 
 - Cửa sổ không được gọi lệnh IPC nào (`src-tauri/capabilities/default.json` rỗng). CSP của app ghi trong
-  `src-tauri/tauri.conf.json`, cùng nội dung với `web/_headers`. Liên kết ra ngoài (tsudev.com, chân trang) mở bằng
+  `src-tauri/tauri.conf.json`, cùng nội dung với `web/_headers`, với `dangerousDisableAssetCspModification: true`:
+  nếu để Tauri tự chèn nonce / hash vào CSP thì trên WebKitGTK bundle React (`<script type="module">`) KHÔNG chạy
+  (màn hình trống). App không có IPC nên phần Tauri chèn không cần. Đừng bật `freezePrototype`. Liên kết ra ngoài (tsudev.com, chân trang) mở bằng
   trình duyệt hệ thống.
 - Tiến độ lưu `localStorage` trong thư mục dữ liệu app (`com.tsudev.luyengophim`), tách khỏi bản web.
 - Windows / macOS / AppImage: workflow `Bản cài máy tính` (`.github/workflows/desktop.yml`, chạy tay hoặc khi đẩy
