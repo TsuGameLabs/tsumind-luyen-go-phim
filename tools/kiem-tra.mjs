@@ -89,10 +89,12 @@ const coGitleaks = spawnSync('gitleaks', ['version'], { encoding: 'utf8' }).stat
 if (coGitleaks) {
   // Lịch sử commit + thay đổi chưa commit (kể cả đã stage). Không quét node_modules.
   const coCommit = spawnSync('git', ['rev-parse', '--verify', '-q', 'HEAD'], { encoding: 'utf8' }).status === 0
-  const luot = [['git', '--pre-commit', '--staged'], ['git', '--pre-commit']]
+  // 'dir web' bắt cả tệp chưa track (repo mới, trước lần git add đầu tiên).
+  const luot = [['dir', WEB], ['git', '--pre-commit', '--staged'], ['git', '--pre-commit']]
   if (coCommit) luot.push(['git'])
   for (const thamSo of luot) {
-    const kq = spawnSync('gitleaks', [...thamSo, '--no-banner', '--redact', '-v', GOC], { encoding: 'utf8' })
+    const dich = thamSo[0] === 'dir' ? [] : [GOC]
+    const kq = spawnSync('gitleaks', [...thamSo, '--no-banner', '--redact', '-v', ...dich], { encoding: 'utf8' })
     if (kq.status !== 0) { loi.push(`gitleaks (${thamSo.join(' ')}) phát hiện bí mật:\n` + (kq.stdout || kq.stderr).split('\n').slice(0, 30).join('\n')); break }
   }
 } else (dayDu ? loi : canhBao).push('chưa cài gitleaks - không quét được bí mật')
