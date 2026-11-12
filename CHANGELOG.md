@@ -19,6 +19,7 @@
   `@vitejs/plugin-react` 6, `postcss` 8.5.32, `tailwindcss` 3.4.19; `npm audit` 0 lỗi (trước: 66 cảnh báo Dependabot).
 
 ### Sửa
+- `ThemeContext` đặt `data-theme` trên `<html>` theo chế độ Sáng / Tối, `<body data-platform="web">`: token màu tsudev có giá trị (12/11/2026).
 - `kiem-tra`: trong bản build bỏ qua `http://localhost` trần (không cổng, không đường dẫn) - thư viện dùng làm URL gốc
   để phân tích đường dẫn, không gọi mạng; mã nguồn vẫn bắt mọi dạng (12/11/2026).
 
