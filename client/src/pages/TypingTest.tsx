@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { BarChart3, RotateCcw, Settings, Trophy } from 'lucide-react';
 import TypingTestComponent from '../components/TypingTest/TypingTestComponent';
 import {

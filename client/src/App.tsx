@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router';
 import { Toaster } from 'react-hot-toast';
 import { useState } from 'react';
 import { ThemeProvider } from './contexts/ThemeContext';

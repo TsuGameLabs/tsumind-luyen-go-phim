@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink } from 'react-router';
 import { BarChart3, BookOpen, Keyboard, Menu, Moon, Sun, Trophy, X } from 'lucide-react';
 import { useTheme } from '../../contexts/ThemeContext';
 

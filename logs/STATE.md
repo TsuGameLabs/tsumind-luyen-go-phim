@@ -8,7 +8,6 @@
 - [ ] Chốt tên miền (đề xuất `https://luyen-go-phim.tsudev.com`), tạo Pages project, deploy `web/`; cập nhật canonical / og:url nếu khác.
 - [ ] Đưa game vào trang danh mục sản phẩm ở tsudev.com (cần phiên repo `tsudev`).
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
-- [ ] Nâng `react-router-dom` 6 -> 7 để vá 2 lỗi mức trung bình (`npm audit --omit=dev`), kiểm lại điều hướng.
 
 ## Đang thực hiện
 
@@ -17,6 +16,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - Nâng phụ thuộc client (react-router 7, vite 8, tailwindcss 3.4.19), gỡ ESLint 8 không cấu hình; `npm audit` 0 lỗi, đóng 66 cảnh báo Dependabot.
 - 12/11/2026 - Dựng repo độc lập trong hệ sinh thái tsudev, chuẩn hoá theo bộ quy ước tsudev v3.5.0 (xem `CHANGELOG.md`).
 
 ## Quyết định quan trọng

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ArrowRight, BarChart3, BookOpen, Clock, Target, Trophy, Zap } from 'lucide-react';
 import { getLocalStats, loadLocalTestHistory, type LocalStats, type StoredTestResult } from '../utils/localProgress';
 

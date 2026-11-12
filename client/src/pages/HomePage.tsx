@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 import { ArrowRight, BarChart3, BookOpen, Keyboard, Target, Trophy, Zap } from 'lucide-react';
 import { getLocalStats, type LocalStats } from '../utils/localProgress';
 
