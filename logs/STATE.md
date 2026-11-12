@@ -20,6 +20,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 13/11/2026 - Sửa giao diện: nút viền chữ trắng trên nền sáng (do `.btn` của khung), tiêu đề trang chủ line-height 1.
+  Chromium đo cả giao diện sáng / tối, `csp-test` 0 vi phạm. Bản cài máy tính nhận bản sửa ở lần phát hành sau.
+
 - 13/11/2026 - Phát hành công khai v26.11.1201: https://github.com/TsuGameLabs/tsudev-luyen-go-phim-releases/releases/tag/v26.11.1201
   (Linux tar.gz + AppImage, Windows setup + zip, `SHA256SUMS.txt`); kiểm ẩn danh khớp SHA-256; kho `pkg.tsudev.com`
   nhận diện được gói (`dung_kho.plan_product`).
