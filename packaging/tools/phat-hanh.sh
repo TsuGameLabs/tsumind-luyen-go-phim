@@ -42,6 +42,10 @@ gh release view "$TAG" -R "$PUB" >/dev/null 2>&1 && { echo "LỖI $PUB đã có 
 
 # Đồng bộ nội dung repo công khai: README, LICENSE, manifest (nguồn sự thật ở repo private này).
 gh repo clone "$PUB" "$T/pub" -- -q
+# Repo công khai: chỉ dùng danh tính noreply của repo này (không lộ email cá nhân).
+git -C "$T/pub" config user.name "$(git config user.name)"
+git -C "$T/pub" config user.email "$(git config user.email)"
+case "$(git config user.email)" in *@users.noreply.github.com) ;; *) echo "LỖI email git không phải noreply"; exit 1;; esac
 cp packaging/cong-khai/README.md "$T/pub/README.md"
 cp LICENSE "$T/pub/LICENSE"
 mkdir -p "$T/pub/packaging" && cp packaging/package.json "$T/pub/packaging/package.json"
