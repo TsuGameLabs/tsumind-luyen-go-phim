@@ -8,11 +8,10 @@
 > Kế hoạch chung của mảng game (CSP, deploy, danh mục, token): `../tsudev-game-kit/logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`.
 
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
-- [ ] **Phát hành v26.11.1201 (chờ chủ dự án)**: tạo repo CÔNG KHAI `TsuGameLabs/tsudev-luyen-go-phim-releases` (nội dung đầu:
-  README `packaging/cong-khai/README.md`, `LICENSE`, `packaging/package.json`; bật secret scanning + push protection), rồi
-  `packaging/tools/phat-hanh.sh 43260576774 --that` (lượt chạy main e944576 đã chạy thử đạt). Sau đó ghi một dòng vào
-  mục 4 phiếu `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md`; khi kho thêm
-  `products.json` và CI cài thử xanh thì chuyển `apt` / `rpm` từ `planned` sang `channels`.
+- [ ] Chờ `linux-packages` thêm `products.json` + CI cài thử xanh (phiếu
+  `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md` mục 4), rồi chuyển `apt` / `rpm`
+  từ `planned` sang `channels` trong `packaging/package.json` và phát hành lại manifest (`phat-hanh.sh` đồng bộ khi có bản mới,
+  hoặc sửa thẳng `packaging/package.json` ở repo công khai qua PR). Winget / Scoop / macOS: chưa làm (`planned`).
 
 ## Đang thực hiện
 
@@ -20,6 +19,10 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 13/11/2026 - Phát hành công khai v26.11.1201: https://github.com/TsuGameLabs/tsudev-luyen-go-phim-releases/releases/tag/v26.11.1201
+  (Linux tar.gz + AppImage, Windows setup + zip, `SHA256SUMS.txt`); kiểm ẩn danh khớp SHA-256; kho `pkg.tsudev.com`
+  nhận diện được gói (`dung_kho.plan_product`).
 
 - 12/11/2026 - Game có trong mục "Trò chơi" ở `tsudev.com/apps#tro-choi` (repo `tsudev` PR #223, đã deploy).
 - 12/11/2026 - Quy trình phát hành công khai (phương án A): PR #7, workflow đặt tên tệp, `packaging/tools/phat-hanh.sh`.
