@@ -1,0 +1,45 @@
+<img src="web/shared/logo-mark-128.webp" alt="tsudev" width="48" height="59" />
+
+# Luyện Gõ Phím
+
+Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.
+
+Một sản phẩm của [tsudev](https://tsudev.com).
+
+- **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
+- **Thể loại**: Công cụ luyện tập
+- **Tên miền dự kiến**: `https://luyen-go-phim.tsudev.com` (chưa trỏ DNS - xem `logs/STATE.md`)
+- **Repo**: `TsuGameLabs/tsudev-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsudev-game-kit`.
+
+## Chạy trong 5 phút
+
+Yêu cầu: Node >= 22, `gitleaks` (hook pre-commit bắt buộc), bash.
+
+```bash
+npm run prepare       # bật hook .githooks/pre-commit (một lần sau khi clone)
+npm run dev           # http://127.0.0.1:4100/ - áp đúng CSP của web/_headers
+npm run kiem-tra      # cổng kiểm game: tham chiếu, CSP, nhận diện tsudev, tài sản bắt buộc, gitleaks
+npm run check-standards   # cổng kiểm quy ước tsudev
+npm run client:dev    # mã nguồn React/Vite trong client/ (cổng 5173)
+npm run build         # npm ci + build client/ rồi chép bản build vào web/
+```
+
+## Cấu trúc
+
+```
+web/                 gốc phục vụ - deploy thẳng thư mục này (Cloudflare Pages)
+web/_headers         CSP + tiêu đề bảo mật
+web/shared/          token tsudev, chân trang tsudev, style chung game (đồng bộ từ tsudev-game-kit - đừng sửa tại đây)
+client/              mã nguồn React + Vite + Tailwind
+docs/                tài liệu riêng của repo
+logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các phiên
+.standards/          bản sao CHỈ-ĐỌC bộ quy ước tsudev
+tools/, .githooks/   công cụ + hook (đồng bộ từ tsudev-game-kit)
+```
+
+## Phát hành
+
+Pages project riêng cho game; deploy `web/` từ đúng `origin/main` sau khi `npm run kiem-tra` và
+`npm run check-standards` đạt. Phiên bản và CHANGELOG theo `.standards/docs/VERSIONING.md`.
+
+Bảo mật: `SECURITY.md`. Ghi công: `NOTICE.md`. Giấy phép: `LICENSE`.

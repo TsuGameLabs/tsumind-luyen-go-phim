@@ -1,0 +1,21 @@
+{
+  "name": "@tsudev/luyen-go-phim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.",
+  "homepage": "https://tsudev.com",
+  "author": "tsudev",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node tools/serve.mjs web 4100",
+    "kiem-tra": "node tools/kiem-tra.mjs --day-du",
+    "check-standards": "./scripts/check-standards.sh",
+    "prepare": "git config core.hooksPath .githooks",
+    "client:dev": "npm --prefix client run dev",
+    "build": "npm --prefix client ci && npm --prefix client run build && node tools/chep-ban-build.mjs"
+  }
+}
