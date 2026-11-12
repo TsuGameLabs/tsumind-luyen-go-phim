@@ -10,6 +10,12 @@
 - [ ] Đưa game vào trang danh mục sản phẩm ở tsudev.com (cần phiên repo `tsudev`).
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
 
+- [ ] **Thí điểm Tauri (nhánh `feat/tauri-desktop`, CHƯA merge)**: deb / rpm build được (3,2 MiB, tên gói
+  `tsudev-luyen-go-phim`, `.desktop` "Luyện Gõ Phím"), app mở cửa sổ và chân trang tsudev hiện, NHƯNG bundle React
+  (`<script type="module" crossorigin>`) chưa hiển thị trên WebKitGTK (màn hình trống). Đã bỏ `freezePrototype`, đổi URL
+  đầu về `/` - chưa kiểm lại được. Việc tiếp: dò lỗi JS (script dò ghi lên tiêu đề cửa sổ, đọc bằng `xwininfo`); thử
+  bỏ `crossorigin` trong `web/index.html` / Vite `build.modulePreload`; kiểm Windows (WebView2) bằng `desktop.yml`.
+
 ## Đang thực hiện
 
 | Task | Agent | Bắt đầu |

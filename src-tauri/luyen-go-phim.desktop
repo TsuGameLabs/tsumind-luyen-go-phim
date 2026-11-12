@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Luyện Gõ Phím
+GenericName=Luyện gõ phím
+Comment={{comment}}
+Exec={{exec}}
+Icon={{icon}}
+Categories={{categories}}
+Keywords=typing;wpm;go phim;tsudev;
+Terminal=false
+StartupWMClass={{exec}}

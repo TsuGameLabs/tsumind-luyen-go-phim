@@ -8,7 +8,8 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
-- **Tên miền dự kiến**: `https://luyen-go-phim.tsudev.com` (chưa trỏ DNS - xem `logs/STATE.md`)
+- **Tên miền**: `https://luyen-go-phim.tsudev.com` (Cloudflare Pages `tsudev-luyen-go-phim`)
+- **Bản cài máy tính**: thí điểm Tauri 2 (ADR-0001 của `tsudev-game-kit`) - mục "Bản cài máy tính" bên dưới
 - **Repo**: `TsuGameLabs/tsudev-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsudev-game-kit`.
 
 ## Chạy trong 5 phút
@@ -31,11 +32,33 @@ web/                 gốc phục vụ - deploy thẳng thư mục này (Cloudfl
 web/_headers         CSP + tiêu đề bảo mật
 web/shared/          token tsudev, chân trang tsudev, style chung game (đồng bộ từ tsudev-game-kit - đừng sửa tại đây)
 client/              mã nguồn React + Vite + Tailwind
+src-tauri/           vỏ máy tính Tauri 2 - nạp nguyên web/, không lệnh IPC
+packaging/           package.json khai báo gói (PACKAGING.md mục 3)
 docs/                tài liệu riêng của repo
 logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các phiên
 .standards/          bản sao CHỈ-ĐỌC bộ quy ước tsudev
 tools/, .githooks/   công cụ + hook (đồng bộ từ tsudev-game-kit)
 ```
+
+## Bản cài máy tính (Tauri 2)
+
+Cùng bản `web/` đang chạy ở tên miền, gói thành app cài đặt. Yêu cầu: Rust (rustup), Linux thêm
+`libwebkit2gtk-4.1-dev librsvg2-dev patchelf`.
+
+```bash
+npm run desktop:dev       # cửa sổ app nạp http://127.0.0.1:4100 (chạy `npm run dev` song song)
+npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/release/bundle/
+```
+
+- Cửa sổ không được gọi lệnh IPC nào (`src-tauri/capabilities/default.json` rỗng). CSP của app ghi trong
+  `src-tauri/tauri.conf.json`, cùng nội dung với `web/_headers`. Liên kết ra ngoài (tsudev.com, chân trang) mở bằng
+  trình duyệt hệ thống.
+- Tiến độ lưu `localStorage` trong thư mục dữ liệu app (`com.tsudev.luyengophim`), tách khỏi bản web.
+- Windows / macOS / AppImage: workflow `Bản cài máy tính` (`.github/workflows/desktop.yml`, chạy tay hoặc khi đẩy
+  nhãn `v*`), tải bản cài ở mục Artifacts kèm `SHA256SUMS-<hệ>`.
+- Chưa công bố kênh cài (`packaging/package.json` `channels` rỗng): repo private nên Releases không tải công khai
+  được - xem `logs/STATE.md`.
+- Phiên bản app theo `VERSIONING.md` (`{YY}.{M}.{DD}{NN}`) ghi ở `src-tauri/tauri.conf.json` và `src-tauri/Cargo.toml`.
 
 ## Phát hành
 

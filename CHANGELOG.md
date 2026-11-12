@@ -10,6 +10,10 @@
   trong HTML và chuỗi `style=""` trong mã nguồn JS.
 
 ### Thêm
+- Bản cài máy tính thí điểm bằng Tauri 2 (`src-tauri/`, ADR-0001 của tsudev-game-kit) (12/11/2026): nạp nguyên
+  `web/`, không lệnh IPC, CSP như `_headers`, liên kết ngoài mở bằng trình duyệt hệ thống; `npm run desktop:build`
+  (Linux deb / rpm), workflow chạy tay `desktop.yml` (Linux, Windows, macOS); `packaging/package.json`.
+- Khung: `web/shared/tsudev-game-core.js` (lõi game dùng chung) (12/11/2026).
 - Triển khai production https://luyen-go-phim.tsudev.com (Cloudflare Pages `tsudev-luyen-go-phim`) (12/11/2026).
 - Repo độc lập trong hệ sinh thái tsudev (12/11/2026): bộ quy ước tsudev v3.5.0, nhận diện tsudev (siêu dữ liệu,
   chân trang, token, bộ favicon / og-image / manifest), CSP, cổng kiểm `kiem-tra` + CI + hook gitleaks.

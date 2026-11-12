@@ -1,0 +1,29 @@
+[package]
+name = "tsudev-luyen-go-phim"
+version = "26.11.1201"
+description = "Luyện Gõ Phím - bản cài máy tính (tsudev)"
+authors = ["tsudev"]
+license = "MIT"
+homepage = "https://luyen-go-phim.tsudev.com"
+edition = "2021"
+rust-version = "1.80"
+publish = false
+
+[lib]
+name = "luyen_go_phim_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+url = "2"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
