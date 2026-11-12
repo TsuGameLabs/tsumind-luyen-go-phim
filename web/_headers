@@ -1,0 +1,12 @@
+# Tiêu đề bảo mật cho Cloudflare Pages; tools/serve.mjs áp cùng khối "/*" khi chạy máy dev.
+# KHÔNG thêm unsafe-eval, KHÔNG nạp tài nguyên ngoài. 
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: SAMEORIGIN
+
+/vendor/*
+  Cache-Control: public, max-age=86400

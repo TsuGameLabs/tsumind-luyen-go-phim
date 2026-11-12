@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+# Hook pre-commit của repo trò chơi TsuGameLabs (bật bằng: npm run prepare  ->  git config core.hooksPath .githooks).
+# Org TsuGameLabs gói Free: repo private KHÔNG có secret scanning / push protection / ruleset phía GitHub,
+# nên hook này + cổng kiem-tra là lớp chặn bí mật DUY NHẤT. Không bỏ qua bằng --no-verify.
+# TỆP ĐỒNG BỘ TỪ TsuGameLabs/game-kit (khung/).
+set -eu
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks git --pre-commit --staged --no-banner --redact -v . || { echo "pre-commit: gitleaks chặn commit (xem trên)."; exit 1; }
+else
+  echo "pre-commit: CHƯA CÀI gitleaks - cài trước khi commit (xem SECURITY.md)."; exit 1
+fi
+node tools/kiem-tra.mjs
