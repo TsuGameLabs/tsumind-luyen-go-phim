@@ -52,7 +52,7 @@ const HomePage: React.FC = () => {
       <section className="py-12 text-center md:py-16">
         <div className="mx-auto max-w-4xl">
           <Keyboard className="mx-auto mb-5 h-16 w-16 text-blue-500" />
-          <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-white md:text-5xl">
+          <h1 className="mb-4 text-4xl font-bold leading-tight text-gray-900 dark:text-white md:text-5xl md:leading-tight">
             Luyện Gõ Phím
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-lg text-gray-600 dark:text-gray-300">

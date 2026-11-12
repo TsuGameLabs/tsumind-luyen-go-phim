@@ -4,6 +4,11 @@
 
 ## [Chưa phát hành]
 
+### Sửa
+- Nút viền (`btn-outline`, 10 chỗ, vd "Luyện với sách" ở trang chủ) chữ trắng trên nền sáng: `.btn` của
+  `shared/ui-system.css` đặt chữ trắng, nay `.btn-outline` đặt màu chữ tường minh (sáng / tối) (13/11/2026).
+- Tiêu đề trang chủ `line-height: 1` (Tailwind `text-5xl`) quá chật cho dấu tiếng Việt chồng - nay 1,25 (13/11/2026).
+
 ### Bảo mật
 - CSP bỏ `'unsafe-inline'` (script-src + style-src) (12/11/2026): gỡ `react-hot-toast` (Toaster không được gọi ở đâu, thư viện goober của nó chèn thẻ `<style>`), build lại `web/`.
 - `kiem-tra` (khung): chặn `'unsafe-inline'` trong `_headers`, `<script>` / `<style>` / `style=""` / `on*=""` nội tuyến
