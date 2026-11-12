@@ -20,20 +20,11 @@ permissions:
 jobs:
   build:
     name: Build ${{ matrix.ten }}
-    if: matrix.ten != 'macos' || github.event_name == 'push' || inputs.macos
     strategy:
       fail-fast: false
+      # macOS chỉ chạy khi đẩy nhãn hoặc chọn ô "macos" (job-level `if` không dùng được `matrix`).
       matrix:
-        include:
-          - ten: linux
-            os: ubuntu-24.04
-            bundles: deb,rpm,appimage
-          - ten: windows
-            os: windows-2025
-            bundles: nsis
-          - ten: macos
-            os: macos-15
-            bundles: dmg
+        include: ${{ fromJSON((github.event_name == 'push' || inputs.macos) && '[{"ten":"linux","os":"ubuntu-24.04","bundles":"deb,rpm,appimage"},{"ten":"windows","os":"windows-2025","bundles":"nsis"},{"ten":"macos","os":"macos-15","bundles":"dmg"}]' || '[{"ten":"linux","os":"ubuntu-24.04","bundles":"deb,rpm,appimage"},{"ten":"windows","os":"windows-2025","bundles":"nsis"}]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
     steps:
