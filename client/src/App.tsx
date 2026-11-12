@@ -1,5 +1,4 @@
 import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router';
-import { Toaster } from 'react-hot-toast';
 import { useState } from 'react';
 import { ThemeProvider } from './contexts/ThemeContext';
 import Header from './components/Layout/Header';
@@ -34,18 +33,6 @@ function App() {
           <AIAssistant 
             isOpen={isAIAssistantOpen} 
             onToggle={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
-          />
-
-          <Toaster 
-            position="top-right"
-            toastOptions={{
-              duration: 4000,
-              style: {
-                background: 'var(--background)',
-                color: 'var(--foreground)',
-                border: '1px solid var(--border)',
-              },
-            }}
           />
         </div>
       </Router>
