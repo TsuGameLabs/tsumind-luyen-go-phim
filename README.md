@@ -33,7 +33,7 @@ web/_headers         CSP + tiêu đề bảo mật
 web/shared/          token tsudev, chân trang tsudev, style chung game (đồng bộ từ tsudev-game-kit - đừng sửa tại đây)
 client/              mã nguồn React + Vite + Tailwind
 src-tauri/           vỏ máy tính Tauri 2 - nạp nguyên web/, không lệnh IPC
-packaging/           package.json khai báo gói (PACKAGING.md mục 3)
+packaging/           package.json khai báo gói (PACKAGING.md mục 3), tools/phat-hanh.sh, cong-khai/ (README repo công khai)
 docs/                tài liệu riêng của repo
 logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các phiên
 .standards/          bản sao CHỈ-ĐỌC bộ quy ước tsudev
@@ -58,8 +58,13 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
 - Tiến độ lưu `localStorage` trong thư mục dữ liệu app (`com.tsudev.luyengophim`), tách khỏi bản web.
 - Windows / macOS / AppImage: workflow `Bản cài máy tính` (`.github/workflows/desktop.yml`, chạy tay hoặc khi đẩy
   nhãn `v*`), tải bản cài ở mục Artifacts kèm `SHA256SUMS-<hệ>`.
-- Chưa công bố kênh cài (`packaging/package.json` `channels` rỗng): repo private nên Releases không tải công khai
-  được - xem `logs/STATE.md`.
+- Phát hành công khai (phương án A, phiếu `linux-packages` 20261112-01): Releases nằm ở repo CÔNG KHAI
+  `TsuGameLabs/tsudev-luyen-go-phim-releases`, mã nguồn vẫn private. Quy trình: tăng phiên bản ở
+  `src-tauri/tauri.conf.json` + `Cargo.toml`, merge vào main, chạy workflow `Bản cài máy tính` trên main, rồi
+  `packaging/tools/phat-hanh.sh <run-id>` (chạy thử) và `... <run-id> --that` (công bố). Script kiểm SHA-256, đồng bộ
+  README / LICENSE / `packaging/package.json` sang repo công khai, rồi tạo Release kèm `SHA256SUMS.txt`.
+- Kho `pkg.tsudev.com` (repo `tsudev-org/linux-packages`) tự dựng deb / rpm từ `…-linux-x86-64.tar.gz`. Bản Linux
+  build trên ubuntu-22.04 (glibc 2.35). Kênh đã có gói thật mới chuyển từ `planned` sang `channels`.
 - Phiên bản app theo `VERSIONING.md` (`{YY}.{M}.{DD}{NN}`) ghi ở `src-tauri/tauri.conf.json` và `src-tauri/Cargo.toml`.
 
 ## Phát hành

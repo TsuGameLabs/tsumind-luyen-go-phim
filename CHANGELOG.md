@@ -10,6 +10,9 @@
   trong HTML và chuỗi `style=""` trong mã nguồn JS.
 
 ### Thêm
+- Phát hành bản cài công khai qua repo `TsuGameLabs/tsudev-luyen-go-phim-releases` (12/11/2026):
+  `packaging/package.json` đủ khuôn kho `pkg.tsudev.com`, `packaging/tools/phat-hanh.sh`, workflow đặt tên tệp phát
+  hành (Linux build trên ubuntu-22.04, tar.gz + AppImage; Windows setup + zip).
 - Bản cài máy tính thí điểm bằng Tauri 2 (`src-tauri/`, ADR-0001 của tsudev-game-kit) (12/11/2026): nạp nguyên
   `web/`, không lệnh IPC, CSP như `_headers`, liên kết ngoài mở bằng trình duyệt hệ thống; `npm run desktop:build`
   (Linux deb / rpm), workflow chạy tay `desktop.yml` (Linux, Windows, macOS); `packaging/package.json`.
