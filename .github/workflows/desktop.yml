@@ -1,0 +1,63 @@
+# Bản cài máy tính (Tauri 2) - thí điểm ADR-0001 của tsudev-game-kit. Riêng repo này, KHÔNG thuộc khung đồng bộ.
+# Chạy tay (Actions -> Bản cài máy tính -> Run workflow) hoặc khi đẩy nhãn v*. Không tự chạy trên mỗi push để tiết
+# kiệm phút Actions của repo private (macOS tính gấp 10 lần).
+# Đầu vào là bản build web/ đã commit (không build lại client), giống hệt bản đang chạy ở luyen-go-phim.tsudev.com.
+name: Bản cài máy tính
+
+on:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: 'Build cả macOS (tốn phút gấp 10)'
+        type: boolean
+        default: false
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build ${{ matrix.ten }}
+    if: matrix.ten != 'macos' || github.event_name == 'push' || inputs.macos
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - ten: linux
+            os: ubuntu-24.04
+            bundles: deb,rpm,appimage
+          - ten: windows
+            os: windows-2025
+            bundles: nsis
+          - ten: macos
+            os: macos-15
+            bundles: dmg
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Thư viện hệ thống (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf rpm
+      - name: Build
+        shell: bash
+        run: npx -y @tauri-apps/cli@2.12.4 build --ci --bundles ${{ matrix.bundles }}
+      - name: SHA256SUMS
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist-desktop
+          find src-tauri/target/release/bundle -type f \( -name '*.deb' -o -name '*.rpm' -o -name '*.AppImage' \
+            -o -name '*-setup.exe' -o -name '*.dmg' \) -exec cp {} dist-desktop/ \;
+          cd dist-desktop && (sha256sum * 2>/dev/null || shasum -a 256 *) > SHA256SUMS-${{ matrix.ten }} && cat SHA256SUMS-*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: luyen-go-phim-${{ matrix.ten }}
+          path: dist-desktop/
+          retention-days: 14

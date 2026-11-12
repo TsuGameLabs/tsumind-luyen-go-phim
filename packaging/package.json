@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "name": "tsudev-luyen-go-phim",
+  "winget": "tsudev.LuyenGoPhim",
+  "homepage": "https://luyen-go-phim.tsudev.com",
+  "license": "MIT",
+  "description": { "vi": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ", "en": "Offline typing trainer: WPM, accuracy, local progress" },
+  "assets": {
+    "windows-x64": { "file": "Luyện Gõ Phím_{version}_x64-setup.exe", "kind": "nsis", "bin": "tsudev-luyen-go-phim.exe" },
+    "linux-x64": { "file": "Luyện Gõ Phím_{version}_amd64.deb", "kind": "deb", "bin": "tsudev-luyen-go-phim" },
+    "linux-x64-rpm": { "file": "Luyện Gõ Phím-{version}-1.x86_64.rpm", "kind": "rpm", "bin": "tsudev-luyen-go-phim" },
+    "macos-arm64": { "file": "Luyện Gõ Phím_{version}_aarch64.dmg", "kind": "dmg", "bin": "Luyện Gõ Phím.app" }
+  },
+  "channels": []
+}

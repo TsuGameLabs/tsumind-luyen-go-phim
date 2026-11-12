@@ -32,7 +32,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 ### B.1. Repo này là gì
 
 - **Loại**: website (game web tĩnh, chạy trọn trong trình duyệt)
-- **Stack**: React 18 + Vite + Tailwind (client/), bản build tĩnh trong web/
+- **Stack**: React 18 + Vite + Tailwind (client/), bản build tĩnh trong web/; vỏ máy tính Tauri 2 (src-tauri/, Rust)
 - **Hạng sản phẩm**: C - ngoại tuyến. **Mức phân loại dữ liệu cao nhất**: D0 (không dữ liệu cá nhân; điểm chỉ ở `localStorage`)
 - **Hình trạng thư mục**: A - ứng dụng đơn, với `web/` là gốc phục vụ (xem B.4)
 - **Người liên hệ khi có sự cố**: chủ project tsudev
@@ -48,7 +48,7 @@ npm run kiem-tra && npm run check-standards
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `web/` (trừ `web/shared/`), `client/`, `docs/`, `logs/` | phiên làm việc của repo này |
+| `web/` (trừ `web/shared/`), `client/`, `src-tauri/`, `packaging/`, `.github/workflows/desktop.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
 | `web/shared/`, `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsudev-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
 | `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/site.webmanifest` | sinh bởi `tsudev-game-kit/tools/sinh-thuong-hieu.mjs` - không sửa tay |
 | `.standards/`, `scripts/*-standards.sh`, `.standards-version` | `tsudev-org/tsudev-standards` - chỉ đồng bộ |
@@ -69,4 +69,9 @@ npm run kiem-tra && npm run check-standards
 - Đồ hoạ, âm thanh, tên gọi phải là của riêng mình: không dùng tên, nhân vật, hình ảnh, âm nhạc của trò chơi
   thương mại khác (cơ chế chơi theo thể loại thì được).
 - `web/` là bản build: sửa `client/` rồi `npm run build`, đừng sửa tay `web/assets/`. `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
+- `src-tauri/`: KHÔNG thêm lệnh IPC hay quyền vào `capabilities/` nếu game chưa thật sự cần; giữ CSP trong
+  `tauri.conf.json` khớp `web/_headers`. Đổi phiên bản thì sửa cả `tauri.conf.json` và `Cargo.toml`.
+  Giữ `dangerousDisableAssetCspModification: true` (bỏ đi thì React không chạy trên WebKitGTK - README mục "Bản cài
+  máy tính"); `productName` phải là ASCII `tsudev-luyen-go-phim` (tên gói deb / rpm), tên hiển thị nằm ở
+  `src-tauri/luyen-go-phim.desktop` và tiêu đề cửa sổ.
 - GitHub: trước `gh` / push chạy `gh api user -q .login` (tài khoản `gh` dùng chung giữa các phiên).
