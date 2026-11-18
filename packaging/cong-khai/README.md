@@ -1,6 +1,6 @@
 # Luyện Gõ Phím - bản cài máy tính
 
-Repo này **chỉ chứa bản phát hành** (Releases) của Luyện Gõ Phím, một sản phẩm của [tsudev](https://tsudev.com).
+Repo này **chỉ chứa bản phát hành** (Releases) của Luyện Gõ Phím, một sản phẩm của [TsuDEV](https://tsudev.com).
 Mã nguồn được phát triển ở repo riêng. Mọi tệp ở đây sinh tự động, đừng mở PR sửa tay.
 
 - Chơi ngay trên trình duyệt, không cần cài: https://luyen-go-phim.tsudev.com

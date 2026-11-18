@@ -40,10 +40,10 @@
     ],
     "category": "Education",
     "shortDescription": "Luyện gõ phím ngoại tuyến",
-    "longDescription": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Một sản phẩm của tsudev (https://tsudev.com).",
-    "publisher": "tsudev",
+    "longDescription": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Một sản phẩm của TsuDEV (https://tsudev.com).",
+    "publisher": "TsuDEV",
     "homepage": "https://luyen-go-phim.tsudev.com",
-    "copyright": "© tsudev",
+    "copyright": "© TsuDEV",
     "license": "MIT",
     "icon": [
       "icons/32x32.png",

@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.",
   "homepage": "https://tsudev.com",
-  "author": "tsudev",
+  "author": "TsuDEV",
   "license": "MIT",
   "engines": {
     "node": ">=22"

@@ -2,7 +2,7 @@
 name = "tsudev-luyen-go-phim"
 version = "26.11.1201"
 description = "Luyện Gõ Phím - bản cài máy tính (tsudev)"
-authors = ["tsudev"]
+authors = ["TsuDEV"]
 license = "MIT"
 homepage = "https://luyen-go-phim.tsudev.com"
 edition = "2021"

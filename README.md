@@ -1,10 +1,10 @@
-<img src="web/shared/logo-mark-128.webp" alt="tsudev" width="48" height="59" />
+<img src="web/shared/logo-mark-128.webp" alt="TsuDEV" width="48" height="59" />
 
 # Luyện Gõ Phím
 
 Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.
 
-Một sản phẩm của [tsudev](https://tsudev.com).
+Một sản phẩm của [TsuDEV](https://tsudev.com).
 
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
