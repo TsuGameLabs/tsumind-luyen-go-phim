@@ -10,7 +10,7 @@ Một sản phẩm của [TsuDEV](https://tsudev.com).
 - **Thể loại**: Công cụ luyện tập
 - **Tên miền**: `https://luyen-go-phim.tsudev.com` (Cloudflare Pages `tsudev-luyen-go-phim`)
 - **Bản cài máy tính**: thí điểm Tauri 2 (ADR-0001 của `tsudev-game-kit`) - mục "Bản cài máy tính" bên dưới
-- **Repo**: `TsuGameLabs/tsudev-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsudev-game-kit`.
+- **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
 ## Chạy trong 5 phút
 
@@ -59,11 +59,11 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
 - Windows / macOS / AppImage: workflow `Bản cài máy tính` (`.github/workflows/desktop.yml`, chạy tay hoặc khi đẩy
   nhãn `v*`), tải bản cài ở mục Artifacts kèm `SHA256SUMS-<hệ>`.
 - Phát hành công khai (phương án A, phiếu `linux-packages` 20261112-01): Releases nằm ở repo CÔNG KHAI
-  `TsuGameLabs/tsudev-luyen-go-phim-releases`, mã nguồn vẫn private. Quy trình: tăng phiên bản ở
+  `TsuGameLabs/tsumind-luyen-go-phim-releases`, mã nguồn vẫn private. Quy trình: tăng phiên bản ở
   `src-tauri/tauri.conf.json` + `Cargo.toml`, merge vào main, chạy workflow `Bản cài máy tính` trên main, rồi
   `packaging/tools/phat-hanh.sh <run-id>` (chạy thử) và `... <run-id> --that` (công bố). Script kiểm SHA-256, đồng bộ
   README / LICENSE / `packaging/package.json` sang repo công khai, rồi tạo Release kèm `SHA256SUMS.txt`.
-- Kho `pkg.tsudev.com` (repo `tsudev-org/linux-packages`) tự dựng deb / rpm từ `…-linux-x86-64.tar.gz`. Bản Linux
+- Kho `pkg.tsudev.com` (repo `tsumind-org/linux-packages`) tự dựng deb / rpm từ `…-linux-x86-64.tar.gz`. Bản Linux
   build trên ubuntu-22.04 (glibc 2.35). Kênh đã có gói thật mới chuyển từ `planned` sang `channels`.
 - Phiên bản app theo `VERSIONING.md` (`{YY}.{M}.{DD}{NN}`) ghi ở `src-tauri/tauri.conf.json` và `src-tauri/Cargo.toml`.
 

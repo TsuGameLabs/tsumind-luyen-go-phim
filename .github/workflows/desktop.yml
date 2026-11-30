@@ -43,7 +43,7 @@ jobs:
       - name: Đặt tên tệp phát hành + SHA256SUMS
         shell: bash
         # Tên tệp theo packaging/package.json (assets.*.file). Linux: tar.gz chứa tệp chạy + icon cho kho
-        # pkg.tsudev.com tự dựng deb / rpm (tsudev-org/linux-packages), kèm AppImage chạy liền.
+        # pkg.tsudev.com tự dựng deb / rpm (tsumind-org/linux-packages), kèm AppImage chạy liền.
         run: |
           set -euo pipefail
           v=$(node -p "require('./src-tauri/tauri.conf.json').version")

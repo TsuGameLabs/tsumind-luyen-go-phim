@@ -9,7 +9,7 @@
     "en": "Offline typing trainer: WPM, accuracy and progress tracking, all on your device"
   },
   "release": {
-    "repo": "TsuGameLabs/tsudev-luyen-go-phim-releases",
+    "repo": "TsuGameLabs/tsumind-luyen-go-phim-releases",
     "tagRegex": "^v(?<version>\\d+\\.\\d+\\.\\d+)(?:-r(?<revision>\\d+))?$",
     "sums": "SHA256SUMS.txt"
   },

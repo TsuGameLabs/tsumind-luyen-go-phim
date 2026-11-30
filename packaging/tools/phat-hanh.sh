@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 RUN="${1:?thiếu <run-id> của workflow desktop.yml}"
 THAT="${2:-}"
-SRC=TsuGameLabs/tsudev-luyen-go-phim
+SRC=TsuGameLabs/tsumind-luyen-go-phim
 PUB=$(node -p "require('./packaging/package.json').release.repo")
 V=$(node -p "require('./src-tauri/tauri.conf.json').version")
 [ "$V" = "$(sed -n 's/^version = "\(.*\)"/\1/p' src-tauri/Cargo.toml)" ] || { echo "LỖI phiên bản tauri.conf.json khác Cargo.toml"; exit 1; }
