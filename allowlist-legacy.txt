@@ -17,14 +17,11 @@
 ^package.json:[0-9]*: *"homepage": "https://tsudev\.com"
 # Lệnh chạy từ ~/projects/tsugamelabs: thư mục máy của game-kit vẫn tên cũ tới đợt TM-L (JSON không có chú thích).
 ^brand/nguon/mo-ta.json:2:
-# SPA: bản sao khung trong client/public/ + <head> sinh bởi chuan-hoa-tsumind.py từ mien.hien_hanh.
+# SPA: bản sao khung trong client/public/ (token sinh tự động).
 ^client/public/shared/tokens.css:2:
-^client/index.html:[0-9]*:.*https://luyen-go-phim\.tsudev\.com/
 # Tên gói / winget / tệp phát hành đã công bố: đổi ở B10/TM9 cùng bản cầu nối (docs/PLAN.md Phase TM7b).
 ^packaging/package.json:
 ^packaging/tools/phat-hanh.sh:[0-9]*:.*https://luyen-go-phim\.tsudev\.com
-# <head> sinh bởi tsumind-game-kit/tools/chuan-hoa-tsumind.py từ danh-muc.json mien.hien_hanh (một chỗ cấu hình, B9).
-^web/index.html:[0-9]*:.*https://luyen-go-phim\.tsudev\.com/
 ^packaging/tools/phat-hanh.sh:[0-9]*:.*tsudev-luyen-go-phim-
 # Tauri: tên gói deb/rpm, tệp chạy, định danh app, publisher (khoá registry NSIS Software\<publisher>\<sản phẩm>) và thư mục
 # Start Menu của bản ĐÃ CÀI - đổi ở B8/B10 cùng bước chuyển dữ liệu + bản cầu nối (docs/PLAN.md Phase TM7b), không đổi lẻ.

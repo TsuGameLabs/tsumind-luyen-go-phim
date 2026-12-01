@@ -8,7 +8,7 @@ Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò ch�
 
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
-- **Tên miền**: https://luyen-go-phim.tsudev.com (Cloudflare Pages `tsudev-luyen-go-phim`; sang `luyen-go-phim.tsumind.com` khi game-kit bật `mien.hien_hanh`) <!-- TMNC-EXCEPTION: tên miền + tên Pages project đang chạy (B9, D-07) -->
+- **Tên miền**: https://luyen-go-phim.tsumind.com (Cloudflare Pages `tsudev-luyen-go-phim`; `luyen-go-phim.tsudev.com` vẫn chạy song song tới TM11) <!-- TMNC-EXCEPTION: tên miền cũ song song + tên Pages project đang chạy (D-07) -->
 - **Bản cài máy tính**: thí điểm Tauri 2 (ADR-0001 của `tsumind-game-kit`) - mục "Bản cài máy tính" bên dưới
 - **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
