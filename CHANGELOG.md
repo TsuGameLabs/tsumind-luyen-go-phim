@@ -4,6 +4,9 @@
 
 ## [Chưa phát hành]
 
+### Đổi
+- Đổi tên TsuDEV → TsuMIND (TM7, 01/12/2026): khung `tsumind-*` (chân trang, lõi game, biểu tượng TsuMIND), `<head>` sinh bởi `chuan-hoa-tsumind.py` (tiêu đề `| TsuMIND`), README / giấy phép / `package.json` `@tsumind/*`, kiểm tên nghiêm thoát 0 (ngoại lệ ở `allowlist-legacy.txt`). Tên miền giữ `*.tsudev.com` tới khi `tsumind.com` trả 200 (`docs/PLAN.md` Phase TM7b).
+
 ### Sửa
 - Nút viền (`btn-outline`, 10 chỗ, vd "Luyện với sách" ở trang chủ) chữ trắng trên nền sáng: `.btn` của
   `shared/ui-system.css` đặt chữ trắng, nay `.btn-outline` đặt màu chữ tường minh (sáng / tối) (13/11/2026).

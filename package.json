@@ -1,11 +1,11 @@
 {
-  "name": "@tsudev/luyen-go-phim",
+  "name": "@tsumind/luyen-go-phim",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.",
   "homepage": "https://tsudev.com",
-  "author": "TsuDEV",
+  "author": "TsuMIND",
   "license": "MIT",
   "engines": {
     "node": ">=22"

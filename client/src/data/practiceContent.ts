@@ -149,7 +149,7 @@ export const OFFLINE_BOOKS: OfflineBook[] = [
   {
     id: 'typing-handbook',
     title: 'Sổ tay luyện gõ phím',
-    author: 'TsuDEV',
+    author: 'TsuMIND',
     description: 'Nội dung tiếng Việt tập trung vào tư thế, độ chính xác và nhịp luyện tập.',
     subjects: ['Tiếng Việt', 'Kỹ năng', 'Công thái học'],
     chapters: [
@@ -173,7 +173,7 @@ export const OFFLINE_BOOKS: OfflineBook[] = [
   {
     id: 'tech-notes',
     title: 'Ghi chú công nghệ',
-    author: 'TsuDEV',
+    author: 'TsuMIND',
     description: 'Đoạn văn kỹ thuật giúp luyện ký tự, nhịp câu hiện đại và thuật ngữ thông dụng.',
     subjects: ['Công nghệ', 'Kỹ thuật', 'Tiếng Việt'],
     chapters: [

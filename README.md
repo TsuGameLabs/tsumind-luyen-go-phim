@@ -1,15 +1,15 @@
-<img src="web/shared/logo-mark-128.webp" alt="TsuDEV" width="48" height="59" />
+<img src="web/shared/tsumind-symbol-128.webp" alt="TsuMIND" width="48" height="48" />
 
 # Luyện Gõ Phím
 
 Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.
 
-Một sản phẩm của [TsuDEV](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò chơi: TsuGameLabs). <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->
 
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
-- **Tên miền**: `https://luyen-go-phim.tsudev.com` (Cloudflare Pages `tsudev-luyen-go-phim`)
-- **Bản cài máy tính**: thí điểm Tauri 2 (ADR-0001 của `tsudev-game-kit`) - mục "Bản cài máy tính" bên dưới
+- **Tên miền**: https://luyen-go-phim.tsudev.com (Cloudflare Pages `tsudev-luyen-go-phim`; sang `luyen-go-phim.tsumind.com` khi game-kit bật `mien.hien_hanh`) <!-- TMNC-EXCEPTION: tên miền + tên Pages project đang chạy (B9, D-07) -->
+- **Bản cài máy tính**: thí điểm Tauri 2 (ADR-0001 của `tsumind-game-kit`) - mục "Bản cài máy tính" bên dưới
 - **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
 ## Chạy trong 5 phút
@@ -19,8 +19,8 @@ Yêu cầu: Node >= 22, `gitleaks` (hook pre-commit bắt buộc), bash.
 ```bash
 npm run prepare       # bật hook .githooks/pre-commit (một lần sau khi clone)
 npm run dev           # http://127.0.0.1:4100/ - áp đúng CSP của web/_headers
-npm run kiem-tra      # cổng kiểm game: tham chiếu, CSP, nhận diện tsudev, tài sản bắt buộc, gitleaks
-npm run check-standards   # cổng kiểm quy ước tsudev
+npm run kiem-tra      # cổng kiểm game: tham chiếu, CSP, nhận diện TsuMIND, tài sản bắt buộc, gitleaks
+npm run check-standards   # cổng kiểm quy ước TsuMIND
 npm run client:dev    # mã nguồn React/Vite trong client/ (cổng 5173)
 npm run build         # npm ci + build client/ rồi chép bản build vào web/
 ```
@@ -30,14 +30,14 @@ npm run build         # npm ci + build client/ rồi chép bản build vào web/
 ```
 web/                 gốc phục vụ - deploy thẳng thư mục này (Cloudflare Pages)
 web/_headers         CSP + tiêu đề bảo mật
-web/shared/          token tsudev, chân trang tsudev, style chung game (đồng bộ từ tsudev-game-kit - đừng sửa tại đây)
+web/shared/          token TsuMIND, chân trang TsuMIND, style chung game (đồng bộ từ tsumind-game-kit - đừng sửa tại đây)
 client/              mã nguồn React + Vite + Tailwind
 src-tauri/           vỏ máy tính Tauri 2 - nạp nguyên web/, không lệnh IPC
 packaging/           package.json khai báo gói (PACKAGING.md mục 3), tools/phat-hanh.sh, cong-khai/ (README repo công khai)
 docs/                tài liệu riêng của repo
 logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các phiên
-.standards/          bản sao CHỈ-ĐỌC bộ quy ước tsudev
-tools/, .githooks/   công cụ + hook (đồng bộ từ tsudev-game-kit)
+.standards/          bản sao CHỈ-ĐỌC bộ quy ước TsuMIND
+tools/, .githooks/   công cụ + hook (đồng bộ từ tsumind-game-kit)
 ```
 
 ## Bản cài máy tính (Tauri 2)
@@ -53,9 +53,9 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
 - Cửa sổ không được gọi lệnh IPC nào (`src-tauri/capabilities/default.json` rỗng). CSP của app ghi trong
   `src-tauri/tauri.conf.json`, cùng nội dung với `web/_headers`, với `dangerousDisableAssetCspModification: true`:
   nếu để Tauri tự chèn nonce / hash vào CSP thì trên WebKitGTK bundle React (`<script type="module">`) KHÔNG chạy
-  (màn hình trống). App không có IPC nên phần Tauri chèn không cần. Đừng bật `freezePrototype`. Liên kết ra ngoài (tsudev.com, chân trang) mở bằng
+  (màn hình trống). App không có IPC nên phần Tauri chèn không cần. Đừng bật `freezePrototype`. Liên kết ra ngoài (trang chủ TsuMIND, chân trang) mở bằng
   trình duyệt hệ thống.
-- Tiến độ lưu `localStorage` trong thư mục dữ liệu app (`com.tsudev.luyengophim`), tách khỏi bản web.
+- Tiến độ lưu `localStorage` trong thư mục dữ liệu app (`com.tsudev.luyengophim`), tách khỏi bản web. <!-- TMNC-EXCEPTION: định danh app đã phát hành, đổi ở B8 cùng bước chuyển dữ liệu + bản cầu nối (docs/PLAN.md TM7b) -->
 - Windows / macOS / AppImage: workflow `Bản cài máy tính` (`.github/workflows/desktop.yml`, chạy tay hoặc khi đẩy
   nhãn `v*`), tải bản cài ở mục Artifacts kèm `SHA256SUMS-<hệ>`.
 - Phát hành công khai (phương án A, phiếu `linux-packages` 20261112-01): Releases nằm ở repo CÔNG KHAI
@@ -63,7 +63,7 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
   `src-tauri/tauri.conf.json` + `Cargo.toml`, merge vào main, chạy workflow `Bản cài máy tính` trên main, rồi
   `packaging/tools/phat-hanh.sh <run-id>` (chạy thử) và `... <run-id> --that` (công bố). Script kiểm SHA-256, đồng bộ
   README / LICENSE / `packaging/package.json` sang repo công khai, rồi tạo Release kèm `SHA256SUMS.txt`.
-- Kho `pkg.tsudev.com` (repo `tsumind-org/linux-packages`) tự dựng deb / rpm từ `…-linux-x86-64.tar.gz`. Bản Linux
+- Kho `pkg.tsudev.com` (repo `tsumind-org/linux-packages`) tự dựng deb / rpm từ `…-linux-x86-64.tar.gz`. Bản Linux <!-- TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối -->
   build trên ubuntu-22.04 (glibc 2.35). Kênh đã có gói thật mới chuyển từ `planned` sang `channels`.
 - Phiên bản app theo `VERSIONING.md` (`{YY}.{M}.{DD}{NN}`) ghi ở `src-tauri/tauri.conf.json` và `src-tauri/Cargo.toml`.
 

@@ -35,7 +35,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     const root = window.document.documentElement;
     root.classList.remove('light', 'dark');
     root.classList.add(theme);
-    // Token màu tsudev (shared/tokens.css) đọc theo data-theme trên <html> - DESIGN_SYSTEM.md mục 7.
+    // Token màu TsuMIND (shared/tokens.css) đọc theo data-theme trên <html> - DESIGN_SYSTEM.md mục 7.
     root.dataset.theme = theme;
     localStorage.setItem('theme', theme);
   }, [theme]);
