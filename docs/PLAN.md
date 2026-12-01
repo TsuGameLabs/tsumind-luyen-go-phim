@@ -9,8 +9,9 @@
       `danh-muc.json` `mien.hien_hanh = "tsumind.com"` (TM7b game-kit). Việc: chạy lại `chuan-hoa-tsumind.py luyen-go-phim`
       (canonical / og:url / og:image), README mục Tên miền, gỡ các dòng `tsudev\.com` khỏi `allowlist-legacy.txt`,
       deploy Pages. Pages project `tsudev-luyen-go-phim` giữ tên (hạ tầng, D-07); `luyen-go-phim.tsudev.com` còn 301 tới TM11.
-- [ ] **B7 CI kiểm tên nghiêm** - bước `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` thêm ở
+- [x] **B7 CI kiểm tên nghiêm** - bước `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` thêm ở
       `khung/.github/workflows/standards.yml` của game-kit rồi đồng bộ về (không sửa tại đây). Repo này đã thoát 0 khi TM7 xong.
+      - Xong 01/12/2026: game-kit #13 thêm bước nghiêm vào `khung/` CI, đồng bộ về repo này ở #27.
 - [ ] **Email `@tsumind.com`** - mở khoá khi TM10 báo xong; repo hiện không có địa chỉ email riêng.
 - [ ] **B8 + B10 định danh app / gói đã phát hành** - làm CÙNG MỘT bản (không đổi lẻ): `identifier`
       `com.tsudev.luyengophim` → `com.tsumind.luyengophim`; `productName` / `mainBinaryName` / Cargo `name`
