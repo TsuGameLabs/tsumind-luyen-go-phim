@@ -24,6 +24,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/12/2026 - TM7 lên production: Pages `tsudev-luyen-go-phim` deploy từ main (token `~/.config/tsumind/cloudflare.env`); `https://luyen-go-phim.tsudev.com` tiêu đề `| TsuMIND`, chân trang TsuMIND, Chromium 0 CSP / 0 lỗi console. Ảnh: `docs/anh-chup/tm7-luyen-go-phim.webp`.
 - 01/12/2026 - TM7 (phiếu 20261130-TM7 mục 9): đổi tên TsuDEV → TsuMIND, khung `tsumind-*`, kiểm tên nghiêm 0; phần chờ ở `docs/PLAN.md` Phase TM7b.
 - 13/11/2026 - Sửa giao diện: nút viền chữ trắng trên nền sáng (do `.btn` của khung), tiêu đề trang chủ line-height 1.
   Chromium đo cả giao diện sáng / tối, `csp-test` 0 vi phạm. Bản cài máy tính nhận bản sửa ở lần phát hành sau.
