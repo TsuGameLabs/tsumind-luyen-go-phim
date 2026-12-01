@@ -1,0 +1,26 @@
+# PLAN.md - tsumind-luyen-go-phim
+
+> Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Phase TM7 (đổi tên TsuDEV → TsuMIND) đã xong ở
+> PR `chore(brand): đổi tên TsuDEV → TsuMIND (TM7)`; phần dưới là phần chờ, làm ngay khi điều kiện đạt.
+
+## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
+
+- [ ] **B9 bật tên miền mới** - mở khoá khi `curl -sI https://luyen-go-phim.tsumind.com` trả `200` VÀ game-kit đã đặt
+      `danh-muc.json` `mien.hien_hanh = "tsumind.com"` (TM7b game-kit). Việc: chạy lại `chuan-hoa-tsumind.py luyen-go-phim`
+      (canonical / og:url / og:image), README mục Tên miền, gỡ các dòng `tsudev\.com` khỏi `allowlist-legacy.txt`,
+      deploy Pages. Pages project `tsudev-luyen-go-phim` giữ tên (hạ tầng, D-07); `luyen-go-phim.tsudev.com` còn 301 tới TM11.
+- [ ] **B7 CI kiểm tên nghiêm** - bước `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` thêm ở
+      `khung/.github/workflows/standards.yml` của game-kit rồi đồng bộ về (không sửa tại đây). Repo này đã thoát 0 khi TM7 xong.
+- [ ] **Email `@tsumind.com`** - mở khoá khi TM10 báo xong; repo hiện không có địa chỉ email riêng.
+- [ ] **B8 + B10 định danh app / gói đã phát hành** - làm CÙNG MỘT bản (không đổi lẻ): `identifier`
+      `com.tsudev.luyengophim` → `com.tsumind.luyengophim`; `productName` / `mainBinaryName` / Cargo `name`
+      `tsudev-luyen-go-phim` → `tsumind-luyen-go-phim`; `publisher` / `startMenuFolder` (khoá registry NSIS
+      `Software\<publisher>\<sản phẩm>`); winget `tsudev.LuyenGoPhim` → `tsumind.LuyenGoPhim`; tên tệp phát hành trong
+      `packaging/package.json` + `desktop.yml` + `phat-hanh.sh`. Kèm: bước chuyển dữ liệu lần chạy đầu (Rust: thư mục dữ
+      liệu mới trống thì chép `localStorage` / WebView data từ thư mục `com.tsudev.luyengophim`, không xoá chỗ cũ tới TM11)
+      + test; bản cầu nối ở tên gói cũ (deb/rpm `Replaces/Provides`, winget manifest cũ trỏ ID mới) theo
+      `TSUMIND_MIGRATION.md` mục 0.5. Mở khoá khi kênh `pkg.tsumind.com` phục vụ được (TM9). Khoá ký: KHÔNG đổi.
+      Lý do chưa làm ở TM7: đổi `identifier` / `publisher` một mình làm bản cài mới không nhận ra bản cũ (Windows cài
+      song song, mất tiến độ đã lưu) - phải đi cùng cầu nối.
+- [ ] Repo công khai `TsuGameLabs/tsumind-luyen-go-phim-releases`: README đã đổi chữ trong
+      `packaging/cong-khai/README.md`, đẩy sang ở lần `phat-hanh.sh --that` kế tiếp.

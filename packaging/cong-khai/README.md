@@ -1,9 +1,9 @@
 # Luyện Gõ Phím - bản cài máy tính
 
-Repo này **chỉ chứa bản phát hành** (Releases) của Luyện Gõ Phím, một sản phẩm của [TsuDEV](https://tsudev.com).
+Repo này **chỉ chứa bản phát hành** (Releases) của Luyện Gõ Phím, một sản phẩm của [TsuMIND](https://tsudev.com). <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->
 Mã nguồn được phát triển ở repo riêng. Mọi tệp ở đây sinh tự động, đừng mở PR sửa tay.
 
-- Chơi ngay trên trình duyệt, không cần cài: https://luyen-go-phim.tsudev.com
+- Chơi ngay trên trình duyệt, không cần cài: https://luyen-go-phim.tsudev.com <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->
 - Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ. Dữ liệu chỉ nằm trên máy của bạn.
 
 ## Tải về
@@ -15,7 +15,7 @@ Vào mục [Releases](../../releases/latest):
 | Windows 10/11 (x64) | `…-windows-x86-64-setup.exe` (bộ cài) hoặc `…-windows-x86-64.zip` (chạy liền, không cài) |
 | Linux x64 | `…-linux-x86-64.AppImage` (chạy liền) hoặc `…-linux-x86-64.tar.gz` |
 
-Ubuntu, Debian và Fedora có thể cài qua kho `pkg.tsudev.com` khi gói đã lên kho (xem [tsudev.com/apps](https://tsudev.com/apps)).
+Ubuntu, Debian và Fedora có thể cài qua kho `pkg.tsudev.com` khi gói đã lên kho (xem [tsudev.com/apps](https://tsudev.com/apps)). <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->
 
 ## Kiểm tra tệp tải về
 
@@ -32,6 +32,6 @@ trước, rồi chọn **More info -> Run anyway**.
 
 ## Bảo mật và liên hệ
 
-Báo lỗ hổng bảo mật: https://tsudev.com (mục Liên hệ). Đừng đăng chi tiết lỗ hổng công khai.
+Báo lỗ hổng bảo mật: https://tsudev.com (mục Liên hệ). Đừng đăng chi tiết lỗ hổng công khai. <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->
 
-`packaging/package.json` là tệp khai báo gói (tên gói, tệp, phụ thuộc), dùng cho kho `pkg.tsudev.com`. Giấy phép: [MIT](LICENSE).
+`packaging/package.json` là tệp khai báo gói (tên gói, tệp, phụ thuộc), dùng cho kho `pkg.tsudev.com`. Giấy phép: [MIT](LICENSE). <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->

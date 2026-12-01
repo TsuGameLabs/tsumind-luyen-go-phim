@@ -1,8 +1,8 @@
-# Bản cài máy tính (Tauri 2) - thí điểm ADR-0001 của tsudev-game-kit. Riêng repo này, KHÔNG thuộc khung đồng bộ.
-# Bản Linux build trên ubuntu-22.04 (glibc 2.35) để chạy được trên mọi bản phân phối kho pkg.tsudev.com cài thử.
+# Bản cài máy tính (Tauri 2) - thí điểm ADR-0001 của tsumind-game-kit. Riêng repo này, KHÔNG thuộc khung đồng bộ.
+# Bản Linux build trên ubuntu-22.04 (glibc 2.35) để chạy được trên mọi bản phân phối kho pkg.tsudev.com cài thử. (TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối)
 # Chạy tay (Actions -> Bản cài máy tính -> Run workflow) hoặc khi đẩy nhãn v*. Không tự chạy trên mỗi push để tiết
 # kiệm phút Actions của repo private (macOS tính gấp 10 lần).
-# Đầu vào là bản build web/ đã commit (không build lại client), giống hệt bản đang chạy ở luyen-go-phim.tsudev.com.
+# Đầu vào là bản build web/ đã commit (không build lại client), giống hệt bản đang chạy ở luyen-go-phim.tsudev.com. (TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6))
 name: Bản cài máy tính
 
 on:
@@ -43,11 +43,11 @@ jobs:
       - name: Đặt tên tệp phát hành + SHA256SUMS
         shell: bash
         # Tên tệp theo packaging/package.json (assets.*.file). Linux: tar.gz chứa tệp chạy + icon cho kho
-        # pkg.tsudev.com tự dựng deb / rpm (tsumind-org/linux-packages), kèm AppImage chạy liền.
+        # pkg.tsudev.com tự dựng deb / rpm (tsumind-org/linux-packages), kèm AppImage chạy liền. (TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối)
         run: |
           set -euo pipefail
           v=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          g=tsudev-luyen-go-phim
+          g=tsudev-luyen-go-phim  # TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối
           b=src-tauri/target/release
           mkdir -p dist-desktop
           case "${{ matrix.ten }}" in

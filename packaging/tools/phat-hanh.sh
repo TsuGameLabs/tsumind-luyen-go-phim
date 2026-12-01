@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phát hành bản cài máy tính lên repo CÔNG KHAI chỉ chứa Releases (mã nguồn vẫn private) - ADR-0001 tsudev-game-kit,
+# Phát hành bản cài máy tính lên repo CÔNG KHAI chỉ chứa Releases (mã nguồn vẫn private) - ADR-0001 tsumind-game-kit,
 # phương án A của phiếu linux-packages 20261112-01. PACKAGING.md mục 7: repo private chạy các bước bằng script cục bộ.
 #
 #   packaging/tools/phat-hanh.sh <run-id>          # chạy thử: tải, kiểm SHA-256, liệt kê - KHÔNG công bố

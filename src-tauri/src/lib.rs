@@ -1,5 +1,5 @@
 //! Vỏ máy tính (Tauri 2) cho Luyện Gõ Phím: nạp nguyên bản build web `../web`, không thêm lệnh IPC nào.
-//! Liên kết ra ngoài (tsudev.com, chân trang...) mở bằng trình duyệt hệ thống, không mở trong cửa sổ game.
+//! Liên kết ra ngoài (trang chủ TsuMIND, chân trang...) mở bằng trình duyệt hệ thống, không mở trong cửa sổ game.
 
 use tauri::webview::{NewWindowResponse, WebviewWindowBuilder};
 use tauri::{WebviewUrl, Wry};
