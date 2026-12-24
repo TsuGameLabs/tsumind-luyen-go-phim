@@ -11,6 +11,10 @@
 
 - [ ] **Phase G6 (ADR-0002 game-kit, 25/12/2026)**: app Android `app/` - xong mã + 17 test + CI `android.yml` (PR `lm/feat/app-android-flutter`).
   Còn: thử với Gboard/Laban Key (Telex, VNI) và bàn phím rời trên máy thật, ảnh chụp app, khoá ký phát hành (chủ dự án).
+- [ ] **Phase G2 cho repo này (CHẶN, 25/12/2026)**: chưa thay `web/` bằng trang giới thiệu vì Tauri đóng gói `frontendDist: ../web` và
+  `desktop.yml` lấy bản build ở `web/`. Làm trước: tách bản SPA sang `desktop-web/` (sửa `tools/chep-ban-build.mjs`, `src-tauri/tauri.conf.json`,
+  `desktop.yml`, `npm run dev`), dựng thử bản Windows qua CI; rồi mới sinh trang giới thiệu (`tsumind-game-kit/tools/sinh-gioi-thieu.mjs --chi luyen-go-phim`).
+  Ảnh app sẵn: `cd app && flutter test --update-goldens tool/chup_anh_test.dart`.
 > Kế hoạch chung của mảng game (CSP, deploy, danh mục, token): `../tsudev-game-kit/logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`.
 
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
