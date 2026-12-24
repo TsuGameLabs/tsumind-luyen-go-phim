@@ -4,6 +4,13 @@
 
 ## [Chưa phát hành]
 
+### Thêm
+- App Android `app/` (Flutter 3.50.3, `com.tsumind.luyengophim`, ADR-0002 game-kit Phase G6): 5 loại bài (Từ, Câu, Đoạn văn,
+  Code, Sách) x 4 mức x 30/60/120 giây, nội dung sinh từ `client/` (CI kiểm khớp). Chạy với bàn phím ảo và bàn phím rời: chấm
+  theo từ đã chốt nên bộ gõ Telex/VNI sửa dấu không bị tính lỗi oan; mặc định chấm như bản web (bỏ dấu, không phân biệt hoa
+  thường), tuỳ chọn bắt buộc gõ dấu. WPM ròng, chính xác, ổn định, sao theo mức, kỷ lục theo bài, tiến bộ 50 phiên có biểu đồ,
+  tự dừng khi rời app, không quyền mạng. Code bỏ thụt lề (bàn phím ảo không có Tab). 17 test. CI `android.yml`.
+
 ### Đổi
 - Đổi tên TsuDEV → TsuMIND (TM7, 01/12/2026): khung `tsumind-*` (chân trang, lõi game, biểu tượng TsuMIND), `<head>` sinh bởi `chuan-hoa-tsumind.py` (tiêu đề `| TsuMIND`), README / giấy phép / `package.json` `@tsumind/*`, kiểm tên nghiêm thoát 0 (ngoại lệ ở `allowlist-legacy.txt`). Tên miền giữ `*.tsudev.com` tới khi `tsumind.com` trả 200 (`docs/PLAN.md` Phase TM7b).
 

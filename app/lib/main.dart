@@ -1,0 +1,23 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:tsumind_game_kit/tsumind_game_kit.dart';
+
+import 'giao_dien/man_phu.dart';
+
+// Mã ứng dụng phát triển từ dự án mã nguồn mở của Daniel-wambua (giấy phép MIT) - xem LICENSE và NOTICE.md ở gốc repo.
+
+const thongTinGame = ThongTinGame(
+  id: 'luyen-go-phim',
+  ten: 'Luyện Gõ Phím',
+  moTa: 'Luyện gõ phím ngoại tuyến bằng bàn phím ảo hoặc bàn phím rời: đo WPM, độ chính xác, độ ổn định và theo dõi tiến bộ.',
+  phienBan: '1.0.0',
+  logo: 'assets/logo.png',
+  mauNhan: Color(0xFF1B4F8F),
+  trangWeb: 'luyen-go-phim.tsumind.com',
+  cachChoi: [
+    ('Gõ theo văn bản mẫu', 'Gõ vào ô nhập đúng văn bản phía trên. Ký tự đúng hiện đậm, ký tự sai tô đỏ. Đồng hồ chạy từ ký tự đầu tiên.', Icons.keyboard_rounded),
+    ('Chấm theo từ', 'Mỗi từ được chấm khi bạn gõ dấu cách sau nó, nên bộ gõ Telex/VNI sửa dấu không bị tính lỗi oan. Mặc định không bắt buộc gõ dấu.', Icons.spellcheck_rounded),
+    ('WPM và tiến bộ', 'WPM = số ký tự đúng chia 5 mỗi phút. Ưu tiên chính xác trước, tốc độ sẽ tăng dần. Xem biểu đồ ở mục Tiến bộ.', Icons.insights_rounded),
+  ],
+);
+
+Future<void> main() => chayGame(thongTin: thongTinGame, manDau: (_) => const ManChinh());

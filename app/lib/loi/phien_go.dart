@@ -1,0 +1,185 @@
+/// Một phiên luyện gõ - Dart thuần, không phụ thuộc Flutter.
+///
+/// Nhận TOÀN BỘ văn bản đang có trong ô nhập sau mỗi thay đổi (không nghe từng phím), vì bộ gõ tiếng Việt (Telex/VNI trên
+/// bàn phím ảo) sửa lại chữ trước đó: "toi" + "s" thành "tói", "tooi" thành "tôi". Vì vậy một ký tự chỉ được CHẤM khi từ
+/// chứa nó đã chốt (người dùng gõ dấu cách/xuống dòng sau nó), và không chấm phần đang soạn của bộ gõ.
+///
+/// Chấm như bản web (`client/src/components/TypingTest`) mặc định: bỏ dấu, không phân biệt hoa thường; dấu cách và xuống dòng
+/// phải đúng. Chế độ "bắt buộc gõ dấu" so khớp nguyên ký tự.
+library;
+
+import 'dart:math';
+
+import 'noi_dung_sinh.dart';
+
+enum LoaiBai { tu, cau, doanVan, ma, sach }
+
+enum MucDo { moi, trungCap, nangCao, chuyenNghiep }
+
+const tenLoaiBai = {LoaiBai.tu: 'Từ', LoaiBai.cau: 'Câu', LoaiBai.doanVan: 'Đoạn văn', LoaiBai.ma: 'Code', LoaiBai.sach: 'Sách'};
+const tenMucDo = {MucDo.moi: 'Người mới', MucDo.trungCap: 'Trung cấp', MucDo.nangCao: 'Nâng cao', MucDo.chuyenNghiep: 'Chuyên nghiệp'};
+const _khoaLoai = {LoaiBai.tu: 'words', LoaiBai.cau: 'sentences', LoaiBai.doanVan: 'paragraphs', LoaiBai.ma: 'code'};
+const _khoaMuc = {MucDo.moi: 'beginner', MucDo.trungCap: 'intermediate', MucDo.nangCao: 'advanced', MucDo.chuyenNghiep: 'professional'};
+const thoiLuongCho = [30, 60, 120];
+
+/// WPM mục tiêu cho 2 sao theo mức (gõ trên điện thoại chậm hơn bàn phím rời); 3 sao cần gấp rưỡi.
+const wpmMucTieu = {MucDo.moi: 15, MucDo.trungCap: 20, MucDo.nangCao: 25, MucDo.chuyenNghiep: 30};
+
+/// Sao: chính xác ≥ 90% một sao; ≥ 95% và đạt WPM mục tiêu hai sao; ≥ 98% và gấp rưỡi mục tiêu ba sao.
+int tinhSao({required int wpm, required double chinhXac, required MucDo muc}) {
+  final t = wpmMucTieu[muc]!;
+  if (chinhXac >= 0.98 && wpm >= (t * 1.5).ceil()) return 3;
+  if (chinhXac >= 0.95 && wpm >= t) return 2;
+  return chinhXac >= 0.9 && wpm > 0 ? 1 : 0;
+}
+
+const _coDau = 'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ'
+    'ÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ';
+const _khongDau = 'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd'
+    'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd';
+final _bangBoDau = {for (var i = 0; i < _coDau.length; i++) _coDau.codeUnitAt(i): _khongDau.codeUnitAt(i)};
+
+/// Ký tự về dạng so khớp lỏng: bỏ dấu tiếng Việt, chữ thường.
+int boDau(int ma) {
+  final b = _bangBoDau[ma];
+  if (b != null) return b;
+  return (ma >= 0x41 && ma <= 0x5A) ? ma + 32 : ma;
+}
+
+bool _laKhoang(int ma) => ma == 0x20 || ma == 0x0A;
+
+/// Văn bản bài luyện đủ dài cho thời lượng (người gõ rất nhanh ~150 WPM vẫn không hết bài).
+String taoVanBan(LoaiBai loai, MucDo muc, {required int giay, Random? ngauNhien, int chiSoSach = 0}) {
+  final r = ngauNhien ?? Random();
+  final can = max(400, giay * 15);
+  final b = StringBuffer();
+  switch (loai) {
+    case LoaiBai.tu:
+      final tu = vanBanLuyen[_khoaLoai[loai]]![_khoaMuc[muc]]!.split(' ');
+      while (b.length < can) {
+        if (b.isNotEmpty) b.write(' ');
+        b.write(tu[r.nextInt(tu.length)]);
+      }
+    case LoaiBai.cau:
+    case LoaiBai.doanVan:
+      final vb = vanBanLuyen[_khoaLoai[loai]]![_khoaMuc[muc]]!;
+      while (b.length < can) {
+        if (b.isNotEmpty) b.write(' ');
+        b.write(vb);
+      }
+    case LoaiBai.ma:
+      // Bàn phím ảo không có Tab: bỏ thụt lề đầu dòng, bỏ dòng trống.
+      final dong = vanBanLuyen['code']![_khoaMuc[muc]]!.split('\n').map((d) => d.trim()).where((d) => d.isNotEmpty).join('\n');
+      while (b.length < can) {
+        if (b.isNotEmpty) b.write('\n');
+        b.write(dong);
+      }
+    case LoaiBai.sach:
+      final s = dsSach[chiSoSach % dsSach.length];
+      final noi = s.chuong.map((c) => c.$2).join(' ');
+      while (b.length < can) {
+        if (b.isNotEmpty) b.write(' ');
+        b.write(noi);
+      }
+  }
+  return b.toString();
+}
+
+class PhienGo {
+  PhienGo({required this.mau, required this.giay, this.batBuocDau = false});
+
+  final String mau;
+  final int giay;
+  final bool batBuocDau;
+
+  String _go = '';
+
+  /// Ranh giới đã chốt xa nhất (số ký tự đầu đã chấm). Sửa lùi rồi gõ lại không chấm lại phần đã chấm.
+  int _daChot = 0;
+  int soLoi = 0;
+  int msDaChoi = 0;
+  bool daBatDau = false;
+  bool xong = false;
+
+  /// WPM mỗi giây (cho độ ổn định và biểu đồ).
+  final List<int> wpmTheoGiay = [];
+  int _msGiayKe = 1000;
+
+  String get go => _go;
+  int get msConLai => max(0, giay * 1000 - msDaChoi);
+  int get giayConLai => (msConLai / 1000).ceil();
+
+  bool khop(int i) {
+    final a = _go.codeUnitAt(i), b = mau.codeUnitAt(i);
+    if (a == b) return true;
+    if (batBuocDau || _laKhoang(a) || _laKhoang(b)) return false;
+    return boDau(a) == boDau(b);
+  }
+
+  int get soDung {
+    var n = 0;
+    for (var i = 0; i < _go.length; i++) {
+      if (khop(i)) n++;
+    }
+    return n;
+  }
+
+  /// Số ký tự đúng / 5 / phút (WPM ròng - ký tự sai không tính).
+  int get wpm => msDaChoi < 1000 ? 0 : (soDung / 5 / (msDaChoi / 60000)).round();
+
+  double get chinhXac => _daChot == 0 ? 1 : (_daChot - soLoi) / _daChot;
+
+  /// 100 - hệ số biến thiên của WPM theo giây (bản web), bỏ 3 giây đầu còn khởi động.
+  int get onDinh {
+    final ds = wpmTheoGiay.length > 5 ? wpmTheoGiay.sublist(3) : wpmTheoGiay;
+    if (ds.length < 2) return 100;
+    final tb = ds.reduce((a, b) => a + b) / ds.length;
+    if (tb <= 0) return 100;
+    final ps = ds.map((w) => (w - tb) * (w - tb)).reduce((a, b) => a + b) / ds.length;
+    return max(0, (100 - sqrt(ps) / tb * 100).round());
+  }
+
+  /// Cập nhật toàn bộ văn bản ô nhập. `batDauSoan`: vị trí bắt đầu phần bộ gõ đang soạn (null nếu không soạn).
+  void capNhat(String vanBan, {int? batDauSoan}) {
+    if (xong) return;
+    final moi = vanBan.length > mau.length ? vanBan.substring(0, mau.length) : vanBan;
+    if (moi.isNotEmpty) daBatDau = true;
+    _go = moi;
+    // Chốt tới sau khoảng trắng cuối cùng, không vượt phần đang soạn.
+    final gioiHan = batDauSoan == null ? _go.length : min(batDauSoan, _go.length);
+    var ranh = 0;
+    for (var i = gioiHan - 1; i >= 0; i--) {
+      if (_laKhoang(_go.codeUnitAt(i))) {
+        ranh = i + 1;
+        break;
+      }
+    }
+    if (_go.length == mau.length && batDauSoan == null) ranh = _go.length; // gõ hết bài
+    _chotToi(ranh);
+    if (_go.length == mau.length && batDauSoan == null) xong = true;
+  }
+
+  void _chotToi(int ranh) {
+    for (var i = _daChot; i < ranh; i++) {
+      if (!khop(i)) soLoi++;
+    }
+    _daChot = max(_daChot, ranh);
+  }
+
+  /// Tiến đồng hồ (chỉ chạy sau ký tự đầu). Hết giờ thì chấm nốt phần đã gõ và kết thúc.
+  void troiThoiGian(int ms) {
+    if (!daBatDau || xong) return;
+    msDaChoi = min(giay * 1000, msDaChoi + ms);
+    while (msDaChoi >= _msGiayKe) {
+      wpmTheoGiay.add(wpm);
+      _msGiayKe += 1000;
+    }
+    if (msDaChoi >= giay * 1000) ketThuc();
+  }
+
+  void ketThuc() {
+    if (xong && _daChot >= _go.length) return;
+    _chotToi(_go.length);
+    xong = true;
+  }
+}

@@ -9,6 +9,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **Phase G6 (ADR-0002 game-kit, 25/12/2026)**: app Android `app/` - xong mã + 17 test + CI `android.yml` (PR `lm/feat/app-android-flutter`).
+  Còn: thử với Gboard/Laban Key (Telex, VNI) và bàn phím rời trên máy thật, ảnh chụp app, khoá ký phát hành (chủ dự án).
 > Kế hoạch chung của mảng game (CSP, deploy, danh mục, token): `../tsudev-game-kit/logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`.
 
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).

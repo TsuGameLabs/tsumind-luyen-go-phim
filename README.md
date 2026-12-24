@@ -12,7 +12,28 @@ Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò ch�
 - **Bản cài máy tính**: thí điểm Tauri 2 (ADR-0001 của `tsumind-game-kit`) - mục "Bản cài máy tính" bên dưới
 - **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
-## Chạy trong 5 phút
+## App Android (ADR-0002 game-kit: app cài đặt, Android trước)
+
+Từ 25/12/2026 bản dùng chính là **app Android** (`app/`, Flutter 3.50.3, `com.tsumind.luyengophim`); bản chơi trên trình duyệt
+sẽ thay bằng trang giới thiệu (Phase G2 game-kit). Bản cài Windows (Tauri, `src-tauri/`) giữ nguyên. App không quyền mạng.
+
+```bash
+cd app
+flutter pub get
+flutter analyze --fatal-infos && flutter test          # lõi chấm điểm + giao diện
+flutter run                                            # máy thật / giả lập Android 7.0+ (bàn phím ảo hoặc rời)
+node tool/sinh-noi-dung.cjs ..                         # sau khi sửa client/src/data/practiceContent.ts
+```
+
+| Phần | Nơi |
+| --- | --- |
+| Lõi chấm điểm Dart thuần | `app/lib/loi/phien_go.dart` - nhận cả văn bản ô nhập (hợp bộ gõ Telex/VNI), chấm theo từ đã chốt, WPM ròng, độ ổn định |
+| Nội dung bài | `app/lib/loi/noi_dung_sinh.dart` - SINH từ `client/src/data/practiceContent.ts` (CI kiểm khớp) |
+| Giao diện | `app/lib/giao_dien/` - màn gõ, chọn bài (5 loại x 4 mức x 3 thời lượng, chế độ dấu), tiến bộ (biểu đồ, 50 phiên) |
+| Khung chung (chép từ game-kit, KHÔNG sửa) | `app/goi/tsumind_game_kit/` |
+| CI | `.github/workflows/android.yml` - phân tích, test, APK tách ABI + AAB, kiểm quyền, tải ≤ 10 MiB |
+
+## Chạy trong 5 phút (bản web cũ, chờ thay bằng trang giới thiệu)
 
 Yêu cầu: Node >= 22, `gitleaks` (hook pre-commit bắt buộc), bash.
 
