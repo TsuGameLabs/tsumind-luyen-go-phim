@@ -9,6 +9,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **Phase G6 (ADR-0002 game-kit, chủ dự án 25/12/2026)**: bỏ chơi trên trình duyệt, game thành app Android Flutter - xem `docs/PLAN.md` Phase G6.
 > Kế hoạch chung của mảng game (CSP, deploy, danh mục, token): `../tsudev-game-kit/logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`.
 
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
