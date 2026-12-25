@@ -39,11 +39,11 @@ Yêu cầu: Node >= 22, `gitleaks` (hook pre-commit bắt buộc), bash.
 
 ```bash
 npm run prepare       # bật hook .githooks/pre-commit (một lần sau khi clone)
-npm run dev           # http://127.0.0.1:4100/ - áp đúng CSP của web/_headers
+npm run dev           # http://127.0.0.1:4100/ - bản SPA desktop-web/, áp CSP của desktop-web/_headers
 npm run kiem-tra      # cổng kiểm game: tham chiếu, CSP, nhận diện TsuMIND, tài sản bắt buộc, gitleaks
 npm run check-standards   # cổng kiểm quy ước TsuMIND
 npm run client:dev    # mã nguồn React/Vite trong client/ (cổng 5173)
-npm run build         # npm ci + build client/ rồi chép bản build vào web/
+npm run build         # npm ci + build client/ rồi chép bản build vào desktop-web/
 ```
 
 ## Cấu trúc
@@ -53,7 +53,8 @@ web/                 gốc phục vụ - deploy thẳng thư mục này (Cloudfl
 web/_headers         CSP + tiêu đề bảo mật
 web/shared/          token TsuMIND, chân trang TsuMIND, style chung game (đồng bộ từ tsumind-game-kit - đừng sửa tại đây)
 client/              mã nguồn React + Vite + Tailwind
-src-tauri/           vỏ máy tính Tauri 2 - nạp nguyên web/, không lệnh IPC
+desktop-web/         bản SPA cho vỏ máy tính (Tauri frontendDist); _headers giữ CSP khớp tauri.conf.json
+src-tauri/           vỏ máy tính Tauri 2 - nạp nguyên desktop-web/, không lệnh IPC
 packaging/           package.json khai báo gói (PACKAGING.md mục 3), tools/phat-hanh.sh, cong-khai/ (README repo công khai)
 docs/                tài liệu riêng của repo
 logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các phiên
@@ -63,7 +64,7 @@ tools/, .githooks/   công cụ + hook (đồng bộ từ tsumind-game-kit)
 
 ## Bản cài máy tính (Tauri 2)
 
-Cùng bản `web/` đang chạy ở tên miền, gói thành app cài đặt. Yêu cầu: Rust (rustup), Linux thêm
+Bản SPA `desktop-web/` (tách khỏi `web/` ở Phase G2, để `web/` thành trang giới thiệu), gói thành app cài đặt. Yêu cầu: Rust (rustup), Linux thêm
 `libwebkit2gtk-4.1-dev librsvg2-dev patchelf`.
 
 ```bash
@@ -72,7 +73,7 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
 ```
 
 - Cửa sổ không được gọi lệnh IPC nào (`src-tauri/capabilities/default.json` rỗng). CSP của app ghi trong
-  `src-tauri/tauri.conf.json`, cùng nội dung với `web/_headers`, với `dangerousDisableAssetCspModification: true`:
+  `src-tauri/tauri.conf.json`, cùng nội dung với `desktop-web/_headers`, với `dangerousDisableAssetCspModification: true`:
   nếu để Tauri tự chèn nonce / hash vào CSP thì trên WebKitGTK bundle React (`<script type="module">`) KHÔNG chạy
   (màn hình trống). App không có IPC nên phần Tauri chèn không cần. Đừng bật `freezePrototype`. Liên kết ra ngoài (trang chủ TsuMIND, chân trang) mở bằng
   trình duyệt hệ thống.

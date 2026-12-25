@@ -49,7 +49,7 @@ npm run kiem-tra && npm run check-standards
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `app/` (trừ `app/goi/`), `web/` (trừ `web/shared/`), `client/`, `src-tauri/`, `packaging/`, `.github/workflows/desktop.yml`, `.github/workflows/android.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
+| `app/` (trừ `app/goi/`), `web/` (trừ `web/shared/`), `desktop-web/`, `client/`, `src-tauri/`, `packaging/`, `.github/workflows/desktop.yml`, `.github/workflows/android.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
 | `app/goi/tsumind_game_kit/` | `TsuGameLabs/tsumind-game-kit` (`goi/`) - chỉ đồng bộ bằng `tools/dong-bo-goi-flutter.mjs` |
 | `app/lib/loi/noi_dung_sinh.dart` | SINH từ `client/src/data/practiceContent.ts` bằng `node app/tool/sinh-noi-dung.cjs .` - không sửa tay |
 | `web/shared/`, `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsumind-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
@@ -71,9 +71,9 @@ npm run kiem-tra && npm run check-standards
 - Không tải tài nguyên ngoài (CDN, phông web, analytics). Không thu dữ liệu cá nhân.
 - Đồ hoạ, âm thanh, tên gọi phải là của riêng mình: không dùng tên, nhân vật, hình ảnh, âm nhạc của trò chơi
   thương mại khác (cơ chế chơi theo thể loại thì được).
-- `web/` là bản build: sửa `client/` rồi `npm run build`, đừng sửa tay `web/assets/`. `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
+- `desktop-web/` là bản build SPA cho Tauri: sửa `client/` rồi `npm run build`, đừng sửa tay `desktop-web/assets/`. `web/` không còn nhận bản build (sẽ thành trang giới thiệu, Phase G2). `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
 - `src-tauri/`: KHÔNG thêm lệnh IPC hay quyền vào `capabilities/` nếu game chưa thật sự cần; giữ CSP trong
-  `tauri.conf.json` khớp `web/_headers`. Đổi phiên bản thì sửa cả `tauri.conf.json` và `Cargo.toml`.
+  `tauri.conf.json` khớp `desktop-web/_headers`. Đổi phiên bản thì sửa cả `tauri.conf.json` và `Cargo.toml`.
   Giữ `dangerousDisableAssetCspModification: true` (bỏ đi thì React không chạy trên WebKitGTK - README mục "Bản cài
   máy tính"); `productName` phải là ASCII `tsudev-luyen-go-phim` (tên gói deb / rpm), tên hiển thị nằm ở <!-- TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối -->
   `src-tauri/luyen-go-phim.desktop` và tiêu đề cửa sổ.

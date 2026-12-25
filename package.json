@@ -11,7 +11,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node tools/serve.mjs web 4100",
+    "dev": "node tools/serve.mjs desktop-web 4100",
     "kiem-tra": "node tools/kiem-tra.mjs --day-du",
     "check-standards": "./scripts/check-standards.sh",
     "prepare": "git config core.hooksPath .githooks",

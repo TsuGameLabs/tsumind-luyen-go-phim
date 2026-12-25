@@ -5,7 +5,7 @@
   "version": "26.11.1201",
   "identifier": "com.tsudev.luyengophim",
   "build": {
-    "frontendDist": "../web",
+    "frontendDist": "../desktop-web",
     "devUrl": "http://127.0.0.1:4100"
   },
   "app": {
