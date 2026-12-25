@@ -14,7 +14,6 @@
 
 - [ ] Chờ `tsumind-org/linux-packages` xử lý **HD-0282** (đổi gói `tsudev-luyen-go-phim` → `tsumind-luyen-go-phim`, ghim `v26.12.2601`;
   phiếu ở nhánh `lm/phieu/HD-0282` của repo đó). Khi kênh chạy thật: chuyển `apt`/`rpm` từ `planned` sang `channels` trong `packaging/package.json`.
-- [ ] Chờ phiên game-kit đổi `app.windows_url` của luyen-go-phim trong `danh-muc.json` sang thẻ `v26.12.2601` (đã nhắn 26/12/2026).
 - [ ] Chủ dự án: gỡ project Pages cũ `tsudev-luyen-go-phim` (chuyển hướng 301 đã chạy ở tầng zone; phiên agent bị chặn `wrangler ... delete`).
 - [ ] Chủ dự án: xoá token Cloudflare `tsumind-game-bulk-redirects-tam` trên Dashboard (bản trong keyring máy đã xoá; hết hạn 02/01/2027).
 - [ ] Chơi thử app Android trên máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) - sửa thẳng ở bản kế tiếp.
@@ -31,6 +30,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 26/12/2026 - Trang giới thiệu: nút Windows trỏ `v26.12.2601` (game-kit #39, đã triển khai, kiểm curl).
 - 26/12/2026 - Phát hành bản máy tính `v26.12.2601` (định danh tsumind): https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v26.12.2601
   (Windows setup + zip, Linux tar.gz + AppImage, SHA256SUMS; CI run 51825727677). README repo phát hành đồng bộ bản mới.
 - 26/12/2026 - Sửa vòng lặp `http://` quy tắc chung `37444c77…` zone `tsudev.com` (chủ dự án uỷ quyền): mẫu `*://*.tsudev.com/*`; 14 host 301 một lần,
