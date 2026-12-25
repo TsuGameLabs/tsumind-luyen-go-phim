@@ -12,17 +12,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phát hành bản máy tính 26.12.2601** (định danh tsumind, #44 đã gộp) - CHỜ chủ dự án đồng ý: chạy `desktop.yml` trên `main`,
-  rồi `packaging/tools/phat-hanh.sh <run-id>` (thử) và `--that` (đăng `v26.12.2601` lên `tsumind-luyen-go-phim-releases`, đồng bộ README mới).
-  Sau đó báo `tsumind-org/linux-packages` tên gói mới `tsumind-luyen-go-phim` bằng phiếu.
-- [ ] **Đồng bộ khung sau game-kit #34** (chờ chủ dự án gộp): `node tools/dong-bo-khung.mjs --apply --chi luyen-go-phim` từ game-kit
-  (`client/public/shared/gioi-thieu.css` đang lệch, `SECURITY.md` bản mới cho repo chỉ-app), commit `chore(khung): đồng bộ từ tsumind-game-kit <sha>`.
+- [ ] Chờ `tsumind-org/linux-packages` xử lý **HD-0282** (đổi gói `tsudev-luyen-go-phim` → `tsumind-luyen-go-phim`, ghim `v26.12.2601`;
+  phiếu ở nhánh `lm/phieu/HD-0282` của repo đó). Khi kênh chạy thật: chuyển `apt`/`rpm` từ `planned` sang `channels` trong `packaging/package.json`.
+- [ ] Chờ phiên game-kit đổi `app.windows_url` của luyen-go-phim trong `danh-muc.json` sang thẻ `v26.12.2601` (đã nhắn 26/12/2026).
 - [ ] Chủ dự án: gỡ project Pages cũ `tsudev-luyen-go-phim` (chuyển hướng 301 đã chạy ở tầng zone; phiên agent bị chặn `wrangler ... delete`).
-- [ ] Chủ dự án quyết: sửa vòng lặp `http://` ở quy tắc chung `37444c77…` zone `tsudev.com` (14 host; thuộc phiên điều phối),
-  đổi mẫu `https://*.tsudev.com/*` → `*://*.tsudev.com/*`. Rồi XOÁ token tạm `tsumind-game-bulk-redirects-tam` (Dashboard + `secret-tool clear dich-vu cloudflare muc bulk-redirects`; hết hạn 02/01/2027).
-- [ ] **Phase G6 (ADR-0002 game-kit, chủ dự án 25/12/2026)**: bỏ chơi trên trình duyệt, game thành app Android Flutter - xem `docs/PLAN.md` Phase G6.
-- [ ] **Phase G6 (ADR-0002 game-kit, 25/12/2026)**: app Android `app/` - xong mã + 17 test + CI `android.yml` (PR `lm/feat/app-android-flutter`).
-  Còn: thử với Gboard/Laban Key (Telex, VNI) và bàn phím rời trên máy thật, ảnh chụp app, khoá ký phát hành (chủ dự án).
+- [ ] Chủ dự án: xoá token Cloudflare `tsumind-game-bulk-redirects-tam` trên Dashboard (bản trong keyring máy đã xoá; hết hạn 02/01/2027).
 - [ ] Chơi thử app Android trên máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) - sửa thẳng ở bản kế tiếp.
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
 - [ ] Chờ `linux-packages` thêm `products.json` + CI cài thử xanh (phiếu
@@ -37,6 +31,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 26/12/2026 - Phát hành bản máy tính `v26.12.2601` (định danh tsumind): https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v26.12.2601
+  (Windows setup + zip, Linux tar.gz + AppImage, SHA256SUMS; CI run 51825727677). README repo phát hành đồng bộ bản mới.
+- 26/12/2026 - Sửa vòng lặp `http://` quy tắc chung `37444c77…` zone `tsudev.com` (chủ dự án uỷ quyền): mẫu `*://*.tsudev.com/*`; 14 host 301 một lần,
+  đường chừa ra giữ nguyên. Lùi: biểu thức cũ `wildcard_replace(full_uri, "https://*.tsudev.com/*", "https://${1}.tsumind.com/${2}")`.
+- 26/12/2026 - Khung game-kit 730d0e5 đồng bộ (#47, phiên game-kit).
 - 26/12/2026 - Đổi định danh bản máy tính sang `tsumind` (B8+B10, #44): `com.tsumind.luyengophim`, `tsumind-luyen-go-phim`, bản 26.12.2601,
   không cầu nối; `desktop.yml` dựng Windows + Linux xanh (run 51823126126). Gỡ `web/` (#45) + đồng bộ khung game-kit 8aeac92.
 - 26/12/2026 - Chuyển hướng 301 `luyen-go-phim.tsumind.com` / `.tsudev.com` → `game.tsumind.com/luyen-go-phim/` (Single Redirect; quy tắc
