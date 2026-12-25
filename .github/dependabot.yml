@@ -2,28 +2,15 @@
 # (đã bật trong Settings) lo; tệp này lo nâng thường kỳ, gom nhóm để mỗi tuần chỉ vài PR.
 version: 2
 updates:
-  - package-ecosystem: npm
-    directory: /client
+  - package-ecosystem: pub
+    directory: /app
     schedule:
       interval: weekly
       day: monday
       timezone: Asia/Ho_Chi_Minh
     open-pull-requests-limit: 5
     groups:
-      npm-minor-patch:
-        update-types: [minor, patch]
-    commit-message:
-      prefix: "chore(deps)"
-
-  - package-ecosystem: cargo
-    directory: /src-tauri
-    schedule:
-      interval: weekly
-      day: monday
-      timezone: Asia/Ho_Chi_Minh
-    open-pull-requests-limit: 5
-    groups:
-      cargo-minor-patch:
+      pub-minor-patch:
         update-types: [minor, patch]
     commit-message:
       prefix: "chore(deps)"

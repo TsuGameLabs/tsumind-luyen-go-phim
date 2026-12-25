@@ -4,6 +4,12 @@
 
 ## [Chưa phát hành]
 
+### Gỡ bỏ
+- Bản máy tính Tauri (26/12/2026): gỡ `src-tauri/`, `client/`, `desktop-web/`, `.github/workflows/desktop.yml`, `packaging/package.json`,
+  `packaging/tools/phat-hanh.sh`. Lý do: bộ quy ước >= 13.125.0 bắt cổng cài đặt (`APP_INTEGRITY.md` mục 8.1) mà vỏ React cũ chưa có
+  cổng phiên bản; ADR-0002 game-kit định bản Windows dựng lại từ cùng mã Flutter. Bản cuối `v26.12.2601` vẫn ở repo phát hành.
+  Nội dung bài `app/lib/loi/noi_dung_sinh.dart` thành nguồn sự thật (bỏ bước sinh từ `client/`).
+
 ### Thêm
 - App Android `app/` (Flutter 3.50.3, `com.tsumind.luyengophim`, ADR-0002 game-kit Phase G6): 5 loại bài (Từ, Câu, Đoạn văn,
   Code, Sách) x 4 mức x 30/60/120 giây, nội dung sinh từ `client/` (CI kiểm khớp). Chạy với bàn phím ảo và bàn phím rời: chấm

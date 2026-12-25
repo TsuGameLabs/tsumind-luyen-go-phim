@@ -1,5 +1,5 @@
-// TỆP SINH TỰ ĐỘNG từ client/src/data/practiceContent.ts (bản web) - giữ đúng từng ký tự.
-// Đừng sửa tay: sửa nguồn rồi chạy `node app/tool/sinh-noi-dung.cjs .` ở gốc repo.
+// Nội dung bài luyện, chuyển nguyên văn từ bản web cũ (`client/src/data/practiceContent.ts`, nay chỉ còn trong lịch sử git).
+// Tệp này là nguồn sự thật: sửa trực tiếp ở đây.
 library;
 
 const vanBanLuyen = <String, Map<String, String>>{

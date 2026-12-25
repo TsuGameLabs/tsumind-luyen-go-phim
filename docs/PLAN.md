@@ -37,7 +37,12 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 
 - [x] (APK 1.0.0, 25/12/2026) Thư mục `app/`: Flutter 3.50.3, `applicationId` `com.tsumind.luyengophim`, lõi luật chơi Dart thuần ở `app/lib/loi/` (không import
       Flutter) + test đơn vị phủ mọi luật; giao diện: widget Flutter (văn bản, đo WPM); khung chung qua gói `tsumind_game_kit` chép một chiều vào `app/goi/` (`tools/dong-bo-goi-flutter.mjs` của game-kit; repo riêng tư nên CI không kéo git dependency được).
-- [ ] Bản Windows (Tauri, `src-tauri/`) giữ và bảo trì. Bản Android chạy cả bàn phím ảo và bàn phím rời; đo WPM, độ chính xác, tiến bộ cục bộ.
+- [x] Bản Android chạy cả bàn phím ảo và bàn phím rời; đo WPM, độ chính xác, tiến bộ cục bộ (APK 1.0.0).
+- [x] Bản máy tính Tauri NGỪNG 26/12/2026 (chủ dự án uỷ quyền chọn hướng): bộ quy ước >= 13.125.0 bắt cổng cài đặt `APP_INTEGRITY.md` 8.1,
+      vỏ React cũ chưa có cổng phiên bản; ADR-0002 mục 3.1 định Windows dựng từ cùng mã Flutter sau khi Android đạt cổng 3.4.
+      Gỡ `src-tauri/`, `client/`, `desktop-web/`, `desktop.yml`, `packaging/` (trừ `cong-khai/`). Bản cuối `v26.12.2601` giữ ở repo phát hành.
+- [ ] Bản Windows Flutter (sau cổng 3.4 của Android): cần cổng phiên bản `APP_INTEGRITY.md` (bản kê ký, modal khoá, cập nhật một chạm,
+      `app-integrity.json`) - làm chung ở khung game-kit cho mọi game.
 - [ ] Đủ màn: mở đầu, chọn cấp/chặng, hướng dẫn lần đầu, tạm dừng/tiếp tục (tự dừng khi rời app), kết quả + sao, kỷ lục, cài đặt âm thanh/rung,
       giới thiệu + quyền riêng tư; toàn bộ tiếng Việt.
 - [ ] Không quyền `INTERNET`; APK mỗi ABI tải ≤ 10 MiB (thô ≤ 20 MiB); khởi động lạnh ≤ 2 giây; 60 khung hình/giây không khung > 32 ms (ADR-0002 mục 3.3).

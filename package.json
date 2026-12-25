@@ -11,13 +11,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "node tools/serve.mjs desktop-web 4100",
     "kiem-tra": "node tools/kiem-tra.mjs --day-du",
     "check-standards": "./scripts/check-standards.sh",
-    "prepare": "git config core.hooksPath .githooks",
-    "client:dev": "npm --prefix client run dev",
-    "build": "npm --prefix client ci && npm --prefix client run build && node tools/chep-ban-build.mjs",
-    "desktop:dev": "npx -y @tauri-apps/cli@2.12.4 dev",
-    "desktop:build": "npx -y @tauri-apps/cli@2.12.4 build --bundles deb,rpm"
+    "prepare": "git config core.hooksPath .githooks"
   }
 }
