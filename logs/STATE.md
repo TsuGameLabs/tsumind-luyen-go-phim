@@ -12,8 +12,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] Chủ dự án: gỡ project Pages cũ `tsudev-luyen-go-phim` (chuyển hướng 301 đã chạy ở tầng zone; phiên agent bị chặn `wrangler ... delete`).
-- [ ] Chủ dự án: xoá token Cloudflare `tsumind-game-bulk-redirects-tam` trên Dashboard (bản trong keyring máy đã xoá; hết hạn 02/01/2027).
+- [ ] Chủ dự án: tạo lại bản ghi DNS `AAAA luyen-go-phim → 100::` (proxied) ở zone `tsumind.com` và `tsudev.com` - gỡ tên miền khỏi Pages đã
+  xoá CNAME nên 301 ngừng chạy (DoH 26/12/2026: không bản ghi). Xong thì kiểm curl 4 địa chỉ http/https.
 - [ ] Chơi thử app Android trên máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) - sửa thẳng ở bản kế tiếp.
 
 ## Đang thực hiện
@@ -23,6 +23,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 26/12/2026 - Chủ dự án xoá token `tsumind-game-bulk-redirects-tam` và gỡ project Pages `tsudev-luyen-go-phim` (pages.dev không còn trả lời).
 - 26/12/2026 - Ngừng bản máy tính Tauri (chủ dự án uỷ quyền chọn hướng): gỡ `src-tauri/`, `client/`, `desktop-web/`, `desktop.yml`,
   `packaging/package.json` + `phat-hanh.sh`; nâng bộ quy ước v13.161.2 (phiếu HD-0243 xong). Phiếu HD-0282 (`linux-packages`) huỷ;
   game-kit #40 bỏ nút Windows ở trang giới thiệu (đã triển khai, kiểm curl). Bản cuối `v26.12.2601` giữ ở repo phát hành.
