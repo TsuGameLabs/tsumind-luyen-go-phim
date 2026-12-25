@@ -12,10 +12,10 @@
 - [ ] **Phase G6 (ADR-0002 game-kit, chủ dự án 25/12/2026)**: bỏ chơi trên trình duyệt, game thành app Android Flutter - xem `docs/PLAN.md` Phase G6.
 - [ ] **Phase G6 (ADR-0002 game-kit, 25/12/2026)**: app Android `app/` - xong mã + 17 test + CI `android.yml` (PR `lm/feat/app-android-flutter`).
   Còn: thử với Gboard/Laban Key (Telex, VNI) và bàn phím rời trên máy thật, ảnh chụp app, khoá ký phát hành (chủ dự án).
-- [ ] **Phase G2 cho repo này (25/12/2026)**: ĐÃ GỠ CHẶN - bản SPA tách sang `desktop-web/` (PR `lm/feat/tach-desktop-web`:
-  `chep-ban-build.mjs`, `tauri.conf.json` `frontendDist: ../desktop-web`, `desktop.yml`, `npm run dev`). `desktop-web/` = đúng bản `web/` đã phát hành
-  (lưu ý: `npm run build` bây giờ ra mã băm khác vì PR #34 nâng phụ thuộc mà chưa build lại - build lại khi phát hành bản máy tính kế tiếp).
-  Còn: bản Windows/Linux qua CI trên nhánh xanh → gộp PR → sinh trang giới thiệu vào `web/` (`tsumind-game-kit/tools/sinh-gioi-thieu.mjs --chi luyen-go-phim`).
+- [ ] **Phase G2 cho repo này (ADR-0003 game-kit)**: KHÔNG sinh trang giới thiệu vào `web/` nữa - trang nằm ở `game.tsumind.com/luyen-go-phim/`
+  (game-kit `trang/luyen-go-phim/`, ảnh đã khớp). Còn lại ở repo này: gỡ `web/` SAU KHI có APK đầu tiên (khoá ký - chủ dự án) và
+  chuyển hướng 301 tên miền cũ đã chạy (game-kit ADR-0003 mục 4 bước 3-4, cần chủ dự án đặt secret triển khai).
+  Ghi chú: `npm run build` ra mã băm JS khác `desktop-web/` vì PR #34 nâng phụ thuộc mà chưa build lại - build lại khi phát hành bản máy tính kế tiếp.
   Ảnh app sẵn: `cd app && flutter test --update-goldens tool/chup_anh_test.dart`.
 > Kế hoạch chung của mảng game (CSP, deploy, danh mục, token): `../tsudev-game-kit/logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`.
 
@@ -32,6 +32,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 25/12/2026 - Gỡ chặn G2: bản SPA cho Tauri tách sang `desktop-web/` (PR #40); `desktop.yml` dựng thử Windows + Linux xanh (run 51811585291).
 - 01/12/2026 - TM7b B9 (phiếu game-kit 20261201-TM7H): tên miền chính `https://luyen-go-phim.tsumind.com` (canonical / og / og-image), khung đồng bộ game-kit 217011c, deploy Pages `tsudev-luyen-go-phim`; `luyen-go-phim.tsudev.com` giữ song song tới TM11.
 - 01/12/2026 - TM7 lên production: Pages `tsudev-luyen-go-phim` deploy từ main (token `~/.config/tsumind/cloudflare.env`); `https://luyen-go-phim.tsudev.com` tiêu đề `| TsuMIND`, chân trang TsuMIND, Chromium 0 CSP / 0 lỗi console. Ảnh: `docs/anh-chup/tm7-luyen-go-phim.webp`.
 - 01/12/2026 - TM7 (phiếu 20261130-TM7 mục 9): đổi tên TsuDEV → TsuMIND, khung `tsumind-*`, kiểm tên nghiêm 0; phần chờ ở `docs/PLAN.md` Phase TM7b.
