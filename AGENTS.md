@@ -41,7 +41,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ```bash
 cd app && flutter pub get && flutter analyze --fatal-infos && flutter test   # app Android (ADR-0002 game-kit)
-npm run prepare && npm run dev     # bản web cũ, http://127.0.0.1:4100/ (chờ thay bằng trang giới thiệu)
+npm run prepare && npm run dev     # bản SPA desktop-web/ (vỏ Tauri), http://127.0.0.1:4100/
 npm run kiem-tra && npm run check-standards
 ```
 
@@ -71,7 +71,7 @@ npm run kiem-tra && npm run check-standards
 - Không tải tài nguyên ngoài (CDN, phông web, analytics). Không thu dữ liệu cá nhân.
 - Đồ hoạ, âm thanh, tên gọi phải là của riêng mình: không dùng tên, nhân vật, hình ảnh, âm nhạc của trò chơi
   thương mại khác (cơ chế chơi theo thể loại thì được).
-- `desktop-web/` là bản build SPA cho Tauri: sửa `client/` rồi `npm run build`, đừng sửa tay `desktop-web/assets/`. `web/` không còn nhận bản build (sẽ thành trang giới thiệu, Phase G2). `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
+- `desktop-web/` là bản build SPA cho Tauri: sửa `client/` rồi `npm run build`, đừng sửa tay `desktop-web/assets/`. `web/` không còn nhận bản build; sẽ gỡ sau APK đầu tiên + chuyển hướng 301 (ADR-0003 game-kit, trang giới thiệu ở `game.tsumind.com/luyen-go-phim/`). `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
 - `src-tauri/`: KHÔNG thêm lệnh IPC hay quyền vào `capabilities/` nếu game chưa thật sự cần; giữ CSP trong
   `tauri.conf.json` khớp `desktop-web/_headers`. Đổi phiên bản thì sửa cả `tauri.conf.json` và `Cargo.toml`.
   Giữ `dangerousDisableAssetCspModification: true` (bỏ đi thì React không chạy trên WebKitGTK - README mục "Bản cài

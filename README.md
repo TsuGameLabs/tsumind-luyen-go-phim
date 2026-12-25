@@ -15,7 +15,7 @@ Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò ch�
 ## App Android (ADR-0002 game-kit: app cài đặt, Android trước)
 
 Từ 25/12/2026 bản dùng chính là **app Android** (`app/`, Flutter 3.50.3, `com.tsumind.luyengophim`); bản chơi trên trình duyệt
-sẽ thay bằng trang giới thiệu (Phase G2 game-kit). Bản cài Windows (Tauri, `src-tauri/`) giữ nguyên. App không quyền mạng.
+sẽ gỡ khi có APK đầu tiên; trang giới thiệu ở https://game.tsumind.com/luyen-go-phim/ (ADR-0003 game-kit). Bản cài Windows (Tauri, `src-tauri/`) giữ nguyên. App không quyền mạng.
 
 ```bash
 cd app
@@ -33,7 +33,7 @@ node tool/sinh-noi-dung.cjs ..                         # sau khi sửa client/sr
 | Khung chung (chép từ game-kit, KHÔNG sửa) | `app/goi/tsumind_game_kit/` |
 | CI | `.github/workflows/android.yml` - phân tích, test, APK tách ABI + AAB, kiểm quyền, tải ≤ 10 MiB |
 
-## Chạy trong 5 phút (bản web cũ, chờ thay bằng trang giới thiệu)
+## Chạy trong 5 phút (bản SPA cho vỏ máy tính)
 
 Yêu cầu: Node >= 22, `gitleaks` (hook pre-commit bắt buộc), bash.
 
@@ -64,7 +64,7 @@ tools/, .githooks/   công cụ + hook (đồng bộ từ tsumind-game-kit)
 
 ## Bản cài máy tính (Tauri 2)
 
-Bản SPA `desktop-web/` (tách khỏi `web/` ở Phase G2, để `web/` thành trang giới thiệu), gói thành app cài đặt. Yêu cầu: Rust (rustup), Linux thêm
+Bản SPA `desktop-web/` (tách khỏi `web/` ở Phase G2 để gỡ được `web/` sau này), gói thành app cài đặt. Yêu cầu: Rust (rustup), Linux thêm
 `libwebkit2gtk-4.1-dev librsvg2-dev patchelf`.
 
 ```bash
