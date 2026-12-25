@@ -14,7 +14,6 @@
 
 - [ ] Chủ dự án: gỡ project Pages cũ `tsudev-luyen-go-phim` (chuyển hướng 301 đã chạy ở tầng zone; phiên agent bị chặn `wrangler ... delete`).
 - [ ] Chủ dự án: xoá token Cloudflare `tsumind-game-bulk-redirects-tam` trên Dashboard (bản trong keyring máy đã xoá; hết hạn 02/01/2027).
-- [ ] Chờ `TsuGameLabs/tsumind-game-kit` bỏ `windows_url` của luyen-go-phim trong `danh-muc.json` (đã nhắn phiên game-kit).
 - [ ] Chơi thử app Android trên máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) - sửa thẳng ở bản kế tiếp.
 
 ## Đang thực hiện
@@ -26,7 +25,7 @@
 
 - 26/12/2026 - Ngừng bản máy tính Tauri (chủ dự án uỷ quyền chọn hướng): gỡ `src-tauri/`, `client/`, `desktop-web/`, `desktop.yml`,
   `packaging/package.json` + `phat-hanh.sh`; nâng bộ quy ước v13.161.2 (phiếu HD-0243 xong). Phiếu HD-0282 (`linux-packages`) huỷ;
-  nhờ game-kit bỏ nút Windows ở trang giới thiệu. Bản cuối `v26.12.2601` giữ ở repo phát hành.
+  game-kit #40 bỏ nút Windows ở trang giới thiệu (đã triển khai, kiểm curl). Bản cuối `v26.12.2601` giữ ở repo phát hành.
 - 26/12/2026 - Phiếu HD-0243 phần danh tính: `author` / `authors` `TsuMIND <contact@tsumind.com>` (#50).
 - 26/12/2026 - Trang giới thiệu: nút Windows trỏ `v26.12.2601` (game-kit #39, đã triển khai, kiểm curl).
 - 26/12/2026 - Phát hành bản máy tính `v26.12.2601` (định danh tsumind): https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v26.12.2601
