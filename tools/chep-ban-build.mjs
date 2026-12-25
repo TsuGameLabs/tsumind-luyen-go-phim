@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Chép bản build client/dist -> desktop-web/ (bản SPA cho vỏ máy tính Tauri, `frontendDist: ../desktop-web`).
-// web/ KHÔNG còn nhận bản build: nó sẽ thành trang giới thiệu (Phase G2, ADR-0002 game-kit).
+// web/ đã gỡ (ADR-0003 game-kit): trang giới thiệu ở https://game.tsumind.com/luyen-go-phim/.
 // Giữ desktop-web/_headers (CSP cho `npm run dev`, khớp CSP trong src-tauri/tauri.conf.json);
 // xoá desktop-web/assets cũ để không còn tệp băm mồ côi. Riêng repo luyen-go-phim (không thuộc khung đồng bộ).
 import { cpSync, existsSync, rmSync } from 'node:fs'

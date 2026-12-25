@@ -31,10 +31,10 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.1. Repo này là gì
 
-- **Loại**: website (game web tĩnh, chạy trọn trong trình duyệt)
-- **Stack**: React 18 + Vite + Tailwind (client/), bản build tĩnh trong web/; vỏ máy tính Tauri 2 (src-tauri/, Rust)
+- **Loại**: app Android (Flutter, `app/`) + bản máy tính Tauri; không còn bản chơi trên trình duyệt (ADR-0002/0003 game-kit)
+- **Stack**: React 18 + Vite + Tailwind (client/), bản build SPA trong desktop-web/ (chỉ cho Tauri); vỏ máy tính Tauri 2 (src-tauri/, Rust)
 - **Hạng sản phẩm**: C - ngoại tuyến. **Mức phân loại dữ liệu cao nhất**: D0 (không dữ liệu cá nhân; điểm chỉ ở `localStorage`)
-- **Hình trạng thư mục**: A - ứng dụng đơn, với `web/` là gốc phục vụ (xem B.4)
+- **Hình trạng thư mục**: A - ứng dụng đơn; trang giới thiệu ở `game.tsumind.com/luyen-go-phim/` (game-kit `trang/`)
 - **Người liên hệ khi có sự cố**: chủ project TsuMIND
 
 ### B.2. Chạy trong 5 phút
@@ -49,11 +49,11 @@ npm run kiem-tra && npm run check-standards
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `app/` (trừ `app/goi/`), `web/` (trừ `web/shared/`), `desktop-web/`, `client/`, `src-tauri/`, `packaging/`, `.github/workflows/desktop.yml`, `.github/workflows/android.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
+| `app/` (trừ `app/goi/`), `desktop-web/`, `client/`, `src-tauri/`, `packaging/`, `.github/workflows/desktop.yml`, `.github/workflows/android.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
 | `app/goi/tsumind_game_kit/` | `TsuGameLabs/tsumind-game-kit` (`goi/`) - chỉ đồng bộ bằng `tools/dong-bo-goi-flutter.mjs` |
 | `app/lib/loi/noi_dung_sinh.dart` | SINH từ `client/src/data/practiceContent.ts` bằng `node app/tool/sinh-noi-dung.cjs .` - không sửa tay |
-| `web/shared/`, `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsumind-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
-| `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/site.webmanifest` | sinh bởi `tsumind-game-kit/tools/sinh-thuong-hieu.mjs` - không sửa tay |
+| `client/public/shared/`, `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsumind-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
+| `client/public/favicon*`, `apple-touch-icon.png`, `android-chrome-*`, `og-image.png`, `site.webmanifest` | sinh bởi `tsumind-game-kit/tools/sinh-thuong-hieu.mjs` - không sửa tay |
 | `.standards/`, `scripts/*-standards.sh`, `.standards-version` | `tsumind-org/tsumind-standards` - chỉ đồng bộ |
 
 ### B.4. Điểm lệch chuẩn đã biết
@@ -61,7 +61,7 @@ npm run kiem-tra && npm run check-standards
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
 | Repo ở org `TsuGameLabs`, không ở `tsumind-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ; ghi nhận ở `tsumind-game-kit/README.md` |
-| Gốc phục vụ là `web/`, không phải `src/` (`PROJECT_STRUCTURE.md` mục 1) | Game tĩnh deploy thẳng thư mục, không bước build; mã nguồn SPA ở client/ | Giữ cho tới khi game cần bước build |
+| Bản SPA cho Tauri ở `desktop-web/` (bản build đã commit), không phải `src/` (`PROJECT_STRUCTURE.md` mục 1) | `desktop.yml` đóng gói thẳng bản đã commit, không build lại client | Giữ |
 | Giao diện game còn màu riêng ngoài token (`DESIGN_SYSTEM.md`) | Mã kế thừa; token TsuMIND đã nạp, nút chung (`shared/ui-system.css`) đã nối token | Chuyển dần màu cứng sang token - việc trong `logs/STATE.md` |
 | Chưa có bộ chọn giao diện Sáng / Ấm / Tối (`ECOSYSTEM_IDENTITY.md` mục 4.1, SHOULD) | Game có nền riêng; chân trang dùng chế độ Tối cố định | Đánh giá khi làm lại giao diện |
 
@@ -71,7 +71,7 @@ npm run kiem-tra && npm run check-standards
 - Không tải tài nguyên ngoài (CDN, phông web, analytics). Không thu dữ liệu cá nhân.
 - Đồ hoạ, âm thanh, tên gọi phải là của riêng mình: không dùng tên, nhân vật, hình ảnh, âm nhạc của trò chơi
   thương mại khác (cơ chế chơi theo thể loại thì được).
-- `desktop-web/` là bản build SPA cho Tauri: sửa `client/` rồi `npm run build`, đừng sửa tay `desktop-web/assets/`. `web/` không còn nhận bản build; sẽ gỡ sau APK đầu tiên + chuyển hướng 301 (ADR-0003 game-kit, trang giới thiệu ở `game.tsumind.com/luyen-go-phim/`). `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
+- `desktop-web/` là bản build SPA cho Tauri: sửa `client/` rồi `npm run build`, đừng sửa tay `desktop-web/assets/`. `web/` đã gỡ (ADR-0003 game-kit) - giữ trong lịch sử git. `client/public/` giữ bản sao `shared/` + tài sản thương hiệu để build ra đủ.
 - `src-tauri/`: KHÔNG thêm lệnh IPC hay quyền vào `capabilities/` nếu game chưa thật sự cần; giữ CSP trong
   `tauri.conf.json` khớp `desktop-web/_headers`. Đổi phiên bản thì sửa cả `tauri.conf.json` và `Cargo.toml`.
   Giữ `dangerousDisableAssetCspModification: true` (bỏ đi thì React không chạy trên WebKitGTK - README mục "Bản cài
