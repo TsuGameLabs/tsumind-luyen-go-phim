@@ -1,14 +1,18 @@
 # STATE.md - Trạng thái project
 
+> **Quyết định 26/12/2026 (chủ dự án):** chưa có người dùng thật ⇒ bỏ mọi ràng buộc tương thích (cầu nối, chuyển dữ liệu,
+> updater đã cài, giữ tên cũ). Xem `docs/PLAN.md` mục "Quyết định 26/12/2026". Khuôn thẻ/tên tệp mới áp NGAY ở bản kế tiếp.
+
 > **Phiên kế tiếp (phiếu toàn hệ 20261117-P2):** đọc `~/projects/logs/handover/20261117-P2_ke-hoach-phan-phoi-tin-cay-da-nen-tang.md` hàng 11 (`tsugamelabs`) ở mục 3
-> + `.standards/docs/DISTRIBUTION_TRUST.md` (chuẩn v3.7.0) + `.standards/docs/VERSIONING.md` mục 2. Khuôn thẻ/tên tệp mới chỉ áp
-> cho bản phát hành KẾ TIẾP, đọc mục 2.4 (updater đã cài) trước khi đổi.
+> + `.standards/docs/DISTRIBUTION_TRUST.md` (chuẩn v3.7.0) + `.standards/docs/VERSIONING.md` mục 2. Khuôn thẻ/tên tệp mới áp
+> ở bản phát hành KẾ TIẾP (không cần giữ tương thích updater - quyết định 26/12/2026 ở trên).
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **B8 + B10 đổi định danh bản máy tính sang `tsumind-*` (LÀM NGAY, không cầu nối)** - `docs/PLAN.md` Phase TM7b.
 - [ ] **Phase G6 (ADR-0002 game-kit, chủ dự án 25/12/2026)**: bỏ chơi trên trình duyệt, game thành app Android Flutter - xem `docs/PLAN.md` Phase G6.
 - [ ] **Phase G6 (ADR-0002 game-kit, 25/12/2026)**: app Android `app/` - xong mã + 17 test + CI `android.yml` (PR `lm/feat/app-android-flutter`).
   Còn: thử với Gboard/Laban Key (Telex, VNI) và bàn phím rời trên máy thật, ảnh chụp app, khoá ký phát hành (chủ dự án).
@@ -60,6 +64,7 @@
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
+- 26/12/2026 - Chủ dự án: chưa có người dùng thật, đổi thẳng không giữ tương thích (`docs/PLAN.md` mục Quyết định 26/12/2026).
 - 12/11/2026 - Game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp
   bằng liên kết. Khung dùng chung đồng bộ một chiều từ `TsuGameLabs/tsudev-game-kit`.
 

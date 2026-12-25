@@ -3,6 +3,15 @@
 > Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.2). Phase TM7 (đổi tên TsuDEV → TsuMIND) đã xong ở
 > PR `chore(brand): đổi tên TsuDEV → TsuMIND (TM7)`; phần dưới là phần chờ, làm ngay khi điều kiện đạt.
 
+## Quyết định 26/12/2026 (chủ dự án): CHƯA CÓ NGƯỜI DÙNG THẬT - bỏ mọi ràng buộc tương thích
+
+Mọi game TsuGameLabs chưa có người chơi thật. Từ nay KHÔNG giữ tương thích cho "người đã cài" và đổi thẳng, mỗi việc một PR:
+- Không làm bản cầu nối, không chuyển dữ liệu lần chạy đầu, không giữ tên gói / định danh / thư mục dữ liệu cũ.
+- Không chờ "có APK rồi mới chuyển hướng", không giữ project Pages cũ 12 tháng (gỡ khi chủ dự án tiện).
+- Cổng chất lượng (test, CI, chơi thử trên máy thật) VẪN giữ: cổng này bảo vệ chất lượng, không phải tương thích.
+Khi có người dùng thật đầu tiên (APK lên Google Play, hoặc có người ngoài cài) thì quay lại quy tắc tương thích của
+`TSUMIND_MIGRATION.md` mục 0.5 và ghi ngày vào đây.
+
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
 - [x] **B9 bật tên miền mới** (01/12/2026, phiếu game-kit TM7H: canonical/og/og-image sang `tsumind.com`, đã deploy) - mở khoá khi `curl -sI https://luyen-go-phim.tsumind.com` trả `200` VÀ game-kit đã đặt
@@ -13,18 +22,14 @@
       `khung/.github/workflows/standards.yml` của game-kit rồi đồng bộ về (không sửa tại đây). Repo này đã thoát 0 khi TM7 xong.
       - Xong 01/12/2026: game-kit #13 thêm bước nghiêm vào `khung/` CI, đồng bộ về repo này ở #27.
 - [ ] **Email `@tsumind.com`** - mở khoá khi TM10 báo xong; repo hiện không có địa chỉ email riêng.
-- [ ] **B8 + B10 định danh app / gói đã phát hành** - làm CÙNG MỘT bản (không đổi lẻ): `identifier`
-      `com.tsudev.luyengophim` → `com.tsumind.luyengophim`; `productName` / `mainBinaryName` / Cargo `name`
-      `tsudev-luyen-go-phim` → `tsumind-luyen-go-phim`; `publisher` / `startMenuFolder` (khoá registry NSIS
-      `Software\<publisher>\<sản phẩm>`); winget `tsudev.LuyenGoPhim` → `tsumind.LuyenGoPhim`; tên tệp phát hành trong
-      `packaging/package.json` + `desktop.yml` + `phat-hanh.sh`. Kèm: bước chuyển dữ liệu lần chạy đầu (Rust: thư mục dữ
-      liệu mới trống thì chép `localStorage` / WebView data từ thư mục `com.tsudev.luyengophim`, không xoá chỗ cũ tới TM11)
-      + test; bản cầu nối ở tên gói cũ (deb/rpm `Replaces/Provides`, winget manifest cũ trỏ ID mới) theo
-      `TSUMIND_MIGRATION.md` mục 0.5. Mở khoá khi kênh `pkg.tsumind.com` phục vụ được (TM9). Khoá ký: KHÔNG đổi.
-      Lý do chưa làm ở TM7: đổi `identifier` / `publisher` một mình làm bản cài mới không nhận ra bản cũ (Windows cài
-      song song, mất tiến độ đã lưu) - phải đi cùng cầu nối.
-- [ ] Repo công khai `TsuGameLabs/tsumind-luyen-go-phim-releases`: README đã đổi chữ trong
-      `packaging/cong-khai/README.md`, đẩy sang ở lần `phat-hanh.sh --that` kế tiếp.
+- [ ] **B8 + B10 định danh bản máy tính - LÀM NGAY, một PR (rút gọn theo quyết định 26/12/2026)**: `identifier`
+      `com.tsudev.luyengophim` → `com.tsumind.luyengophim`; `productName` / `mainBinaryName` / Cargo `name` → `tsumind-luyen-go-phim`;
+      `publisher` TsuMIND, `startMenuFolder` `TsuMIND`, `homepage` → `https://game.tsumind.com/luyen-go-phim/`; tên tệp phát hành trong
+      `packaging/package.json` + `desktop.yml` + `phat-hanh.sh`; winget `tsumind.LuyenGoPhim`. BỎ: bản cầu nối, bước chuyển dữ liệu,
+      chờ TM9 `pkg.tsumind.com`. Kèm build lại `desktop-web/` (PR #34 nâng phụ thuộc). Dựng thử Windows + Linux qua `desktop.yml`,
+      rồi phát hành bản máy tính mới. Báo `tsumind-org/linux-packages` tên gói mới bằng phiếu (gói chưa lên kho).
+- [ ] Repo công khai `TsuGameLabs/tsumind-luyen-go-phim-releases`: README (`packaging/cong-khai/README.md`) viết lại theo app Android +
+      bản máy tính, bỏ dòng "chơi trên trình duyệt", đẩy sang ở lần `phat-hanh.sh --that` kế tiếp (cùng B8 + B10).
 
 ## Phase G6 - App Android, bỏ chơi trên trình duyệt (ADR-0002 game-kit, chủ dự án 25/12/2026)
 
@@ -41,4 +46,5 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 - [x] Trang giới thiệu: ở site chung `https://game.tsumind.com/luyen-go-phim/`, sinh trong game-kit `trang/luyen-go-phim/` (ADR-0003 game-kit thay G2 cũ "trang ở từng repo").
 - [ ] Gỡ `web/` khỏi repo (ADR-0003 mục 4 bước 4): CHỈ sau khi có APK đầu tiên + chuyển hướng 301 `luyen-go-phim.tsumind.com` / `.tsudev.com` → `game.tsumind.com/luyen-go-phim/` đã chạy; giữ trong lịch sử git.
 - [ ] Cổng phát hành (ADR-0002 mục 3.4): chơi thử trên máy thật/giả lập, ảnh chụp app thật, `app-integrity.json` `platforms: ["android"]`,
-      ghi ngày đạt cổng vào `docs/ARCHITECTURE.md`. Khoá ký phát hành: chỉ chủ dự án (Environment duyệt tay).
+      ghi ngày đạt cổng vào `docs/ARCHITECTURE.md`. Khoá ký phát hành: chỉ chủ dự án (ký ngoại tuyến, `tsumind-game-kit/docs/PHAT_HANH.md`).
+      APK 1.0.0 đã phát hành 25/12/2026; chơi thử máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) làm ở bản kế tiếp, sửa thẳng không cần giữ tương thích.
