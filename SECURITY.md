@@ -14,7 +14,7 @@ hoặc kênh nêu trong `.standards/SECURITY.md`. Kèm mô tả, bước tái hi
 - Webapp TĨNH, hạng C (ngoại tuyến): không máy chủ, không tài khoản, không thu dữ liệu cá nhân. Điểm / lịch sử chỉ ở
   `localStorage` của người chơi. Mức phân loại dữ liệu cao nhất: D0.
 - Không tải tài nguyên từ máy chủ ngoài (CDN, phông web, analytics); mọi tệp đi kèm repo.
-- CSP nghiêm trong `web/_headers`: không `unsafe-eval`, không nới CSP để chữa lỗi.
+- CSP nghiêm trong `desktop-web/_headers` (khớp `src-tauri/tauri.conf.json`): không `unsafe-eval`, không nới CSP để chữa lỗi.
 - Bí mật không bao giờ vào repo. Org gói Free nên repo private KHÔNG có secret scanning / push protection phía
   GitHub: lớp chặn là hook `.githooks/pre-commit` + CI (gitleaks binary ghim sha256, không chấp nhận `gitleaks:allow`).
 - Phụ thuộc npm (nếu có) ghim bằng lockfile, cài bằng `npm ci`; `npm audit` trước phát hành.

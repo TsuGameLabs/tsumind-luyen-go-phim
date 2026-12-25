@@ -1,4 +1,4 @@
-<img src="web/shared/tsumind-symbol-128.webp" alt="TsuMIND" width="48" height="48" />
+<img src="desktop-web/shared/tsumind-symbol-128.webp" alt="TsuMIND" width="48" height="48" />
 
 # Luyện Gõ Phím
 
@@ -15,7 +15,7 @@ Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò ch�
 ## App Android (ADR-0002 game-kit: app cài đặt, Android trước)
 
 Từ 25/12/2026 bản dùng chính là **app Android** (`app/`, Flutter 3.50.3, `com.tsumind.luyengophim`); bản chơi trên trình duyệt
-sẽ gỡ khi có APK đầu tiên; trang giới thiệu ở https://game.tsumind.com/luyen-go-phim/ (ADR-0003 game-kit). Bản cài Windows (Tauri, `src-tauri/`) giữ nguyên. App không quyền mạng.
+đã gỡ (APK 1.0.0, 25/12/2026); trang giới thiệu ở https://game.tsumind.com/luyen-go-phim/ (ADR-0003 game-kit). Bản cài Windows (Tauri, `src-tauri/`) giữ nguyên. App không quyền mạng.
 
 ```bash
 cd app
@@ -49,10 +49,8 @@ npm run build         # npm ci + build client/ rồi chép bản build vào desk
 ## Cấu trúc
 
 ```
-web/                 gốc phục vụ - deploy thẳng thư mục này (Cloudflare Pages)
-web/_headers         CSP + tiêu đề bảo mật
-web/shared/          token TsuMIND, chân trang TsuMIND, style chung game (đồng bộ từ tsumind-game-kit - đừng sửa tại đây)
-client/              mã nguồn React + Vite + Tailwind
+app/                 app Android (Flutter) - bản dùng chính
+client/              mã nguồn React + Vite + Tailwind (client/public/shared/ đồng bộ từ tsumind-game-kit - đừng sửa tại đây)
 desktop-web/         bản SPA cho vỏ máy tính (Tauri frontendDist); _headers giữ CSP khớp tauri.conf.json
 src-tauri/           vỏ máy tính Tauri 2 - nạp nguyên desktop-web/, không lệnh IPC
 packaging/           package.json khai báo gói (PACKAGING.md mục 3), tools/phat-hanh.sh, cong-khai/ (README repo công khai)
@@ -91,7 +89,7 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
 
 ## Phát hành
 
-Pages project riêng cho game; deploy `web/` từ đúng `origin/main` sau khi `npm run kiem-tra` và
-`npm run check-standards` đạt. Phiên bản và CHANGELOG theo `.standards/docs/VERSIONING.md`.
+Không còn bản web để deploy: `luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 sang `https://game.tsumind.com/luyen-go-phim/`
+(Single Redirect, ADR-0003 game-kit; project Pages cũ giữ tối thiểu 12 tháng). APK: `tsumind-game-kit/docs/PHAT_HANH.md`; bản máy tính: `desktop.yml`. Phiên bản và CHANGELOG theo `.standards/docs/VERSIONING.md`.
 
 Bảo mật: `SECURITY.md`. Ghi công: `NOTICE.md`. Giấy phép: `LICENSE`.
