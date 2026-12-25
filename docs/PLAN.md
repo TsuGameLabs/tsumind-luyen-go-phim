@@ -44,7 +44,7 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 - [ ] Workflow CI `android.yml`: phân tích, test, dựng APK tách ABI + AAB ở mọi PR, kiểm quyền và kích thước; action ghim SHA.
 - [x] Bản SPA cho Tauri tách sang `desktop-web/` (PR #40, 25/12/2026) - `web/` không còn đi vào bản cài.
 - [x] Trang giới thiệu: ở site chung `https://game.tsumind.com/luyen-go-phim/`, sinh trong game-kit `trang/luyen-go-phim/` (ADR-0003 game-kit thay G2 cũ "trang ở từng repo").
-- [ ] Gỡ `web/` khỏi repo (ADR-0003 mục 4 bước 4): CHỈ sau khi có APK đầu tiên + chuyển hướng 301 `luyen-go-phim.tsumind.com` / `.tsudev.com` → `game.tsumind.com/luyen-go-phim/` đã chạy; giữ trong lịch sử git.
+- [x] Gỡ `web/` khỏi repo (ADR-0003 mục 4 bước 4, 26/12/2026): CHỈ sau khi có APK đầu tiên + chuyển hướng 301 `luyen-go-phim.tsumind.com` / `.tsudev.com` → `game.tsumind.com/luyen-go-phim/` đã chạy; giữ trong lịch sử git.
 - [ ] Cổng phát hành (ADR-0002 mục 3.4): chơi thử trên máy thật/giả lập, ảnh chụp app thật, `app-integrity.json` `platforms: ["android"]`,
       ghi ngày đạt cổng vào `docs/ARCHITECTURE.md`. Khoá ký phát hành: chỉ chủ dự án (ký ngoại tuyến, `tsumind-game-kit/docs/PHAT_HANH.md`).
       APK 1.0.0 đã phát hành 25/12/2026; chơi thử máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) làm ở bản kế tiếp, sửa thẳng không cần giữ tương thích.
