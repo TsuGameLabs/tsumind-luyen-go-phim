@@ -2,7 +2,7 @@
 name = "tsumind-luyen-go-phim"
 version = "26.12.2601"
 description = "Luyện Gõ Phím - bản cài máy tính (TsuMIND)"
-authors = ["TsuMIND"]
+authors = ["TsuMIND <contact@tsumind.com>"]
 license = "MIT"
 homepage = "https://game.tsumind.com/luyen-go-phim/"
 edition = "2021"

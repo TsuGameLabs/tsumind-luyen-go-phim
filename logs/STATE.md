@@ -18,10 +18,10 @@
 - [ ] Chủ dự án: xoá token Cloudflare `tsumind-game-bulk-redirects-tam` trên Dashboard (bản trong keyring máy đã xoá; hết hạn 02/01/2027).
 - [ ] Chơi thử app Android trên máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) - sửa thẳng ở bản kế tiếp.
 - [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
-- [ ] Chờ `linux-packages` thêm `products.json` + CI cài thử xanh (phiếu
-  `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md` mục 4), rồi chuyển `apt` / `rpm`
-  từ `planned` sang `channels` trong `packaging/package.json` và phát hành lại manifest (`phat-hanh.sh` đồng bộ khi có bản mới,
-  hoặc sửa thẳng `packaging/package.json` ở repo công khai qua PR). Winget / Scoop / macOS: chưa làm (`planned`).
+- [ ] **Chủ dự án chọn hướng** - bộ quy ước >= 13.125.0 (phiếu HD-0243) bắt cổng cài đặt `APP_INTEGRITY.md` mục 8.1 với bản Tauri
+  (`src-tauri/tauri.conf.json`): cần `app-integrity.json` + cổng phiên bản (bản kê ký, modal khoá, huy hiệu, cập nhật một chạm, tự mở lại,
+  `version_raise`). Bản 13.161.2 đã đồng bộ thử ở nhánh cục bộ `chore/standards-v13.161.2`: chỉ trượt đúng cổng này. Hai hướng:
+  (a) dựng cổng phiên bản cho bản máy tính (việc lớn, nên làm ở khung game-kit); (b) ngừng bản máy tính, chỉ giữ APK (ADR-0002).
 
 ## Đang thực hiện
 
