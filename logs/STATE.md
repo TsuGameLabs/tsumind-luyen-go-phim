@@ -9,6 +9,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **Phase G6 (ADR-0002 game-kit, chủ dự án 25/12/2026)**: bỏ chơi trên trình duyệt, game thành app Android Flutter - xem `docs/PLAN.md` Phase G6.
 - [ ] **Phase G6 (ADR-0002 game-kit, 25/12/2026)**: app Android `app/` - xong mã + 17 test + CI `android.yml` (PR `lm/feat/app-android-flutter`).
   Còn: thử với Gboard/Laban Key (Telex, VNI) và bàn phím rời trên máy thật, ảnh chụp app, khoá ký phát hành (chủ dự án).
 - [ ] **Phase G2 cho repo này (CHẶN, 25/12/2026)**: chưa thay `web/` bằng trang giới thiệu vì Tauri đóng gói `frontendDist: ../web` và
