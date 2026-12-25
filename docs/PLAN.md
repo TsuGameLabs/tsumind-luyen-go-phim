@@ -22,7 +22,7 @@ Khi có người dùng thật đầu tiên (APK lên Google Play, hoặc có ng�
       `khung/.github/workflows/standards.yml` của game-kit rồi đồng bộ về (không sửa tại đây). Repo này đã thoát 0 khi TM7 xong.
       - Xong 01/12/2026: game-kit #13 thêm bước nghiêm vào `khung/` CI, đồng bộ về repo này ở #27.
 - [ ] **Email `@tsumind.com`** - mở khoá khi TM10 báo xong; repo hiện không có địa chỉ email riêng.
-- [ ] **B8 + B10 định danh bản máy tính - LÀM NGAY, một PR (rút gọn theo quyết định 26/12/2026)**: `identifier`
+- [x] **B8 + B10 định danh bản máy tính - LÀM NGAY, một PR (rút gọn theo quyết định 26/12/2026)**: `identifier`
       `com.tsudev.luyengophim` → `com.tsumind.luyengophim`; `productName` / `mainBinaryName` / Cargo `name` → `tsumind-luyen-go-phim`;
       `publisher` TsuMIND, `startMenuFolder` `TsuMIND`, `homepage` → `https://game.tsumind.com/luyen-go-phim/`; tên tệp phát hành trong
       `packaging/package.json` + `desktop.yml` + `phat-hanh.sh`; winget `tsumind.LuyenGoPhim`. BỎ: bản cầu nối, bước chuyển dữ liệu,

@@ -34,7 +34,7 @@ for f in $(node -p "Object.values(require('./packaging/package.json').assets).ma
   [ -f "$T/phat/$f" ] || { echo "LỖI thiếu $f"; exit 1; }
 done
 (cd "$T/phat" && sha256sum -- * > SHA256SUMS.txt && cat SHA256SUMS.txt)
-tar -tzf "$T/phat/tsudev-luyen-go-phim-$V-linux-x86-64.tar.gz"
+tar -tzf "$T/phat/tsumind-luyen-go-phim-$V-linux-x86-64.tar.gz"
 
 if [ "$THAT" != --that ]; then echo "CHẠY THỬ: thêm --that để công bố."; exit 0; fi
 [ "$(gh api user -q .login)" ] || exit 1
@@ -53,6 +53,6 @@ mkdir -p "$T/pub/packaging" && cp packaging/package.json "$T/pub/packaging/packa
     git commit -q -m "chore: đồng bộ từ $SRC@${sha:0:7} ($TAG)"; git push -q origin HEAD; fi )
 
 gh release create "$TAG" -R "$PUB" --target main --title "Luyện Gõ Phím $V" \
-  --notes "Bản cài máy tính Luyện Gõ Phím $V (build từ commit \`${sha:0:7}\`, lượt chạy CI $RUN). Kiểm tệp tải về: \`sha256sum -c SHA256SUMS.txt --ignore-missing\`. Windows chưa ký Authenticode nên SmartScreen có thể cảnh báo - hãy kiểm SHA-256. Chơi trên trình duyệt: https://luyen-go-phim.tsudev.com" \
+  --notes "Bản cài máy tính Luyện Gõ Phím $V (build từ commit \`${sha:0:7}\`, lượt chạy CI $RUN). Kiểm tệp tải về: \`sha256sum -c SHA256SUMS.txt --ignore-missing\`. Windows chưa ký Authenticode nên SmartScreen có thể cảnh báo - hãy kiểm SHA-256. App Android và giới thiệu: https://game.tsumind.com/luyen-go-phim/" \
   "$T"/phat/*
 echo "Đã phát hành: https://github.com/$PUB/releases/tag/$TAG"

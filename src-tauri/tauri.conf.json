@@ -1,9 +1,9 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "tsudev-luyen-go-phim",
-  "mainBinaryName": "tsudev-luyen-go-phim",
-  "version": "26.11.1201",
-  "identifier": "com.tsudev.luyengophim",
+  "productName": "tsumind-luyen-go-phim",
+  "mainBinaryName": "tsumind-luyen-go-phim",
+  "version": "26.12.2601",
+  "identifier": "com.tsumind.luyengophim",
   "build": {
     "frontendDist": "../desktop-web",
     "devUrl": "http://127.0.0.1:4100"
@@ -40,9 +40,9 @@
     ],
     "category": "Education",
     "shortDescription": "Luyện gõ phím ngoại tuyến",
-    "longDescription": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Một sản phẩm của TsuMIND (https://tsudev.com).",
-    "publisher": "TsuDEV",
-    "homepage": "https://luyen-go-phim.tsudev.com",
+    "longDescription": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Một sản phẩm của TsuMIND (https://game.tsumind.com/luyen-go-phim/).",
+    "publisher": "TsuMIND",
+    "homepage": "https://game.tsumind.com/luyen-go-phim/",
     "copyright": "© TsuMIND",
     "license": "MIT",
     "icon": [
@@ -69,7 +69,7 @@
           "Vietnamese",
           "English"
         ],
-        "startMenuFolder": "tsudev"
+        "startMenuFolder": "TsuMIND"
       }
     }
   }
