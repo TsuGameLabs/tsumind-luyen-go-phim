@@ -19,17 +19,3 @@
 ^brand/nguon/mo-ta.json:2:
 # SPA: bản sao khung trong client/public/ (token sinh tự động).
 ^client/public/shared/tokens.css:2:
-# Tên gói / winget / tệp phát hành đã công bố: đổi ở B10/TM9 cùng bản cầu nối (docs/PLAN.md Phase TM7b).
-^packaging/package.json:
-^packaging/tools/phat-hanh.sh:[0-9]*:.*https://luyen-go-phim\.tsudev\.com
-^packaging/tools/phat-hanh.sh:[0-9]*:.*tsudev-luyen-go-phim-
-# Tauri: tên gói deb/rpm, tệp chạy, định danh app, publisher (khoá registry NSIS Software\<publisher>\<sản phẩm>) và thư mục
-# Start Menu của bản ĐÃ CÀI - đổi ở B8/B10 cùng bước chuyển dữ liệu + bản cầu nối (docs/PLAN.md Phase TM7b), không đổi lẻ.
-^src-tauri/Cargo.toml:2:name = "tsudev-luyen-go-phim"
-^src-tauri/tauri.conf.json:[0-9]*: *"productName": "tsudev-luyen-go-phim"
-^src-tauri/tauri.conf.json:[0-9]*: *"mainBinaryName": "tsudev-luyen-go-phim"
-^src-tauri/tauri.conf.json:[0-9]*: *"identifier": "com\.tsudev\.luyengophim"
-^src-tauri/tauri.conf.json:[0-9]*: *"publisher": "TsuDEV"
-^src-tauri/tauri.conf.json:[0-9]*: *"startMenuFolder": "tsudev"
-^src-tauri/tauri.conf.json:[0-9]*: *"homepage": "https://luyen-go-phim\.tsudev\.com"
-^src-tauri/tauri.conf.json:[0-9]*: *"longDescription": .*(https://tsudev\.com)

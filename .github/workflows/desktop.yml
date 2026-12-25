@@ -1,5 +1,5 @@
 # Bản cài máy tính (Tauri 2) - thí điểm ADR-0001 của tsumind-game-kit. Riêng repo này, KHÔNG thuộc khung đồng bộ.
-# Bản Linux build trên ubuntu-22.04 (glibc 2.35) để chạy được trên mọi bản phân phối kho pkg.tsudev.com cài thử. (TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối)
+# Bản Linux build trên ubuntu-22.04 (glibc 2.35) để chạy được trên mọi bản phân phối kho gói Linux TsuMIND cài thử.
 # Chạy tay (Actions -> Bản cài máy tính -> Run workflow) hoặc khi đẩy nhãn v*. Không tự chạy trên mỗi push để tiết
 # kiệm phút Actions của repo private (macOS tính gấp 10 lần).
 # Đầu vào là bản build desktop-web/ đã commit (không build lại client; `frontendDist: ../desktop-web`). web/ là trang giới thiệu
@@ -49,11 +49,11 @@ jobs:
       - name: Đặt tên tệp phát hành + SHA256SUMS
         shell: bash
         # Tên tệp theo packaging/package.json (assets.*.file). Linux: tar.gz chứa tệp chạy + icon cho kho
-        # pkg.tsudev.com tự dựng deb / rpm (tsumind-org/linux-packages), kèm AppImage chạy liền. (TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối)
+        # kho gói Linux TsuMIND tự dựng deb / rpm (tsumind-org/linux-packages), kèm AppImage chạy liền.
         run: |
           set -euo pipefail
           v=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          g=tsudev-luyen-go-phim  # TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối
+          g=tsumind-luyen-go-phim
           b=src-tauri/target/release
           mkdir -p dist-desktop
           case "${{ matrix.ten }}" in

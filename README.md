@@ -8,7 +8,7 @@ Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò ch�
 
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
-- **Tên miền**: https://luyen-go-phim.tsumind.com (Cloudflare Pages `tsudev-luyen-go-phim`; `luyen-go-phim.tsudev.com` vẫn chạy song song tới TM11) <!-- TMNC-EXCEPTION: tên miền cũ song song + tên Pages project đang chạy (D-07) -->
+- **Trang giới thiệu**: https://game.tsumind.com/luyen-go-phim/ (`luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 về đây) <!-- TMNC-EXCEPTION: nêu tên miền cũ đang chuyển hướng 301 -->
 - **Bản cài máy tính**: thí điểm Tauri 2 (ADR-0001 của `tsumind-game-kit`) - mục "Bản cài máy tính" bên dưới
 - **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
@@ -75,7 +75,8 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
   nếu để Tauri tự chèn nonce / hash vào CSP thì trên WebKitGTK bundle React (`<script type="module">`) KHÔNG chạy
   (màn hình trống). App không có IPC nên phần Tauri chèn không cần. Đừng bật `freezePrototype`. Liên kết ra ngoài (trang chủ TsuMIND, chân trang) mở bằng
   trình duyệt hệ thống.
-- Tiến độ lưu `localStorage` trong thư mục dữ liệu app (`com.tsudev.luyengophim`), tách khỏi bản web. <!-- TMNC-EXCEPTION: định danh app đã phát hành, đổi ở B8 cùng bước chuyển dữ liệu + bản cầu nối (docs/PLAN.md TM7b) -->
+- Tiến độ lưu `localStorage` trong thư mục dữ liệu app (`com.tsumind.luyengophim`). Từ bản 26.12.2601 định danh đổi thẳng từ
+  `com.tsudev.luyengophim`, không chuyển dữ liệu cũ (chưa có người dùng thật - quyết định 26/12/2026). <!-- TMNC-EXCEPTION: nêu định danh cũ đã bỏ -->
 - Windows / macOS / AppImage: workflow `Bản cài máy tính` (`.github/workflows/desktop.yml`, chạy tay hoặc khi đẩy
   nhãn `v*`), tải bản cài ở mục Artifacts kèm `SHA256SUMS-<hệ>`.
 - Phát hành công khai (phương án A, phiếu `linux-packages` 20261112-01): Releases nằm ở repo CÔNG KHAI

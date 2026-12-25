@@ -4066,8 +4066,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e421abadd41a4225275504ea4d6566923418b7f05506fbc9c0fe86ba7396114b"
 
 [[package]]
-name = "tsudev-luyen-go-phim"
-version = "26.11.1201"
+name = "tsumind-luyen-go-phim"
+version = "26.12.2601"
 dependencies = [
  "tauri",
  "tauri-build",

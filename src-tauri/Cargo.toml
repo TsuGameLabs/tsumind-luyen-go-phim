@@ -1,10 +1,10 @@
 [package]
-name = "tsudev-luyen-go-phim"
-version = "26.11.1201"
+name = "tsumind-luyen-go-phim"
+version = "26.12.2601"
 description = "Luyện Gõ Phím - bản cài máy tính (TsuMIND)"
 authors = ["TsuMIND"]
 license = "MIT"
-homepage = "https://luyen-go-phim.tsudev.com"  # TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6)
+homepage = "https://game.tsumind.com/luyen-go-phim/"
 edition = "2021"
 rust-version = "1.80"
 publish = false
