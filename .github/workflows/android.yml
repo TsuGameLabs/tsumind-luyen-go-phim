@@ -4,10 +4,10 @@ name: App Android
 on:
   workflow_dispatch:
   pull_request:
-    paths: ['app/**', 'client/src/data/practiceContent.ts', '.github/workflows/android.yml']
+    paths: ['app/**', '.github/workflows/android.yml']
   push:
     branches: [main]
-    paths: ['app/**', 'client/src/data/practiceContent.ts', '.github/workflows/android.yml']
+    paths: ['app/**', '.github/workflows/android.yml']
 
 permissions:
   contents: read
@@ -66,12 +66,6 @@ jobs:
 
       - name: Bản sao gói khung có ghi nguồn (NGUON.txt)
         run: test -f goi/tsumind_game_kit/NGUON.txt
-
-      - name: Nội dung bài sinh từ client/ còn khớp nguồn
-        working-directory: .
-        run: |
-          node app/tool/sinh-noi-dung.cjs .
-          git diff --exit-code -- app/lib/loi/noi_dung_sinh.dart || { echo "::error::Chạy node app/tool/sinh-noi-dung.cjs . rồi commit"; exit 1; }
 
       - name: Phân tích (cảnh báo và info đều chặn)
         run: flutter analyze --fatal-infos

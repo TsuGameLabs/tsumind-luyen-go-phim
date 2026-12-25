@@ -4,7 +4,7 @@
 /// bàn phím ảo) sửa lại chữ trước đó: "toi" + "s" thành "tói", "tooi" thành "tôi". Vì vậy một ký tự chỉ được CHẤM khi từ
 /// chứa nó đã chốt (người dùng gõ dấu cách/xuống dòng sau nó), và không chấm phần đang soạn của bộ gõ.
 ///
-/// Chấm như bản web (`client/src/components/TypingTest`) mặc định: bỏ dấu, không phân biệt hoa thường; dấu cách và xuống dòng
+/// Chấm như bản web cũ (`client/src/components/TypingTest`, nay trong lịch sử git) mặc định: bỏ dấu, không phân biệt hoa thường; dấu cách và xuống dòng
 /// phải đúng. Chế độ "bắt buộc gõ dấu" so khớp nguyên ký tự.
 library;
 

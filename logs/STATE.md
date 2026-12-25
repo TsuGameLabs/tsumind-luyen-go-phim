@@ -12,16 +12,10 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] Chờ `tsumind-org/linux-packages` xử lý **HD-0282** (đổi gói `tsudev-luyen-go-phim` → `tsumind-luyen-go-phim`, ghim `v26.12.2601`;
-  phiếu ở nhánh `lm/phieu/HD-0282` của repo đó). Khi kênh chạy thật: chuyển `apt`/`rpm` từ `planned` sang `channels` trong `packaging/package.json`.
 - [ ] Chủ dự án: gỡ project Pages cũ `tsudev-luyen-go-phim` (chuyển hướng 301 đã chạy ở tầng zone; phiên agent bị chặn `wrangler ... delete`).
 - [ ] Chủ dự án: xoá token Cloudflare `tsumind-game-bulk-redirects-tam` trên Dashboard (bản trong keyring máy đã xoá; hết hạn 02/01/2027).
+- [ ] Chờ `TsuGameLabs/tsumind-game-kit` bỏ `windows_url` của luyen-go-phim trong `danh-muc.json` (đã nhắn phiên game-kit).
 - [ ] Chơi thử app Android trên máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) - sửa thẳng ở bản kế tiếp.
-- [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).
-- [ ] **Chủ dự án chọn hướng** - bộ quy ước >= 13.125.0 (phiếu HD-0243) bắt cổng cài đặt `APP_INTEGRITY.md` mục 8.1 với bản Tauri
-  (`src-tauri/tauri.conf.json`): cần `app-integrity.json` + cổng phiên bản (bản kê ký, modal khoá, huy hiệu, cập nhật một chạm, tự mở lại,
-  `version_raise`). Bản 13.161.2 đã đồng bộ thử ở nhánh cục bộ `chore/standards-v13.161.2`: chỉ trượt đúng cổng này. Hai hướng:
-  (a) dựng cổng phiên bản cho bản máy tính (việc lớn, nên làm ở khung game-kit); (b) ngừng bản máy tính, chỉ giữ APK (ADR-0002).
 
 ## Đang thực hiện
 
@@ -30,6 +24,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 26/12/2026 - Ngừng bản máy tính Tauri (chủ dự án uỷ quyền chọn hướng): gỡ `src-tauri/`, `client/`, `desktop-web/`, `desktop.yml`,
+  `packaging/package.json` + `phat-hanh.sh`; nâng bộ quy ước v13.161.2 (phiếu HD-0243 xong). Phiếu HD-0282 (`linux-packages`) huỷ;
+  nhờ game-kit bỏ nút Windows ở trang giới thiệu. Bản cuối `v26.12.2601` giữ ở repo phát hành.
+- 26/12/2026 - Phiếu HD-0243 phần danh tính: `author` / `authors` `TsuMIND <contact@tsumind.com>` (#50).
 - 26/12/2026 - Trang giới thiệu: nút Windows trỏ `v26.12.2601` (game-kit #39, đã triển khai, kiểm curl).
 - 26/12/2026 - Phát hành bản máy tính `v26.12.2601` (định danh tsumind): https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v26.12.2601
   (Windows setup + zip, Linux tar.gz + AppImage, SHA256SUMS; CI run 51825727677). README repo phát hành đồng bộ bản mới.
@@ -72,6 +70,7 @@
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
+- 26/12/2026 - Ngừng bản máy tính Tauri; Windows dựng lại từ mã Flutter (ADR-0002 game-kit 3.1) - `docs/PLAN.md` Phase G6.
 - 26/12/2026 - Chủ dự án: chưa có người dùng thật, đổi thẳng không giữ tương thích (`docs/PLAN.md` mục Quyết định 26/12/2026).
 - 12/11/2026 - Game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp
   bằng liên kết. Khung dùng chung đồng bộ một chiều từ `TsuGameLabs/tsudev-game-kit`.
