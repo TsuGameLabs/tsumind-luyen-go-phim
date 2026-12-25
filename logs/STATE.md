@@ -12,9 +12,10 @@
 - [ ] **Phase G6 (ADR-0002 game-kit, chủ dự án 25/12/2026)**: bỏ chơi trên trình duyệt, game thành app Android Flutter - xem `docs/PLAN.md` Phase G6.
 - [ ] **Phase G6 (ADR-0002 game-kit, 25/12/2026)**: app Android `app/` - xong mã + 17 test + CI `android.yml` (PR `lm/feat/app-android-flutter`).
   Còn: thử với Gboard/Laban Key (Telex, VNI) và bàn phím rời trên máy thật, ảnh chụp app, khoá ký phát hành (chủ dự án).
-- [ ] **Phase G2 cho repo này (CHẶN, 25/12/2026)**: chưa thay `web/` bằng trang giới thiệu vì Tauri đóng gói `frontendDist: ../web` và
-  `desktop.yml` lấy bản build ở `web/`. Làm trước: tách bản SPA sang `desktop-web/` (sửa `tools/chep-ban-build.mjs`, `src-tauri/tauri.conf.json`,
-  `desktop.yml`, `npm run dev`), dựng thử bản Windows qua CI; rồi mới sinh trang giới thiệu (`tsumind-game-kit/tools/sinh-gioi-thieu.mjs --chi luyen-go-phim`).
+- [ ] **Phase G2 cho repo này (25/12/2026)**: ĐÃ GỠ CHẶN - bản SPA tách sang `desktop-web/` (PR `lm/feat/tach-desktop-web`:
+  `chep-ban-build.mjs`, `tauri.conf.json` `frontendDist: ../desktop-web`, `desktop.yml`, `npm run dev`). `desktop-web/` = đúng bản `web/` đã phát hành
+  (lưu ý: `npm run build` bây giờ ra mã băm khác vì PR #34 nâng phụ thuộc mà chưa build lại - build lại khi phát hành bản máy tính kế tiếp).
+  Còn: bản Windows/Linux qua CI trên nhánh xanh → gộp PR → sinh trang giới thiệu vào `web/` (`tsumind-game-kit/tools/sinh-gioi-thieu.mjs --chi luyen-go-phim`).
   Ảnh app sẵn: `cd app && flutter test --update-goldens tool/chup_anh_test.dart`.
 > Kế hoạch chung của mảng game (CSP, deploy, danh mục, token): `../tsudev-game-kit/logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`.
 

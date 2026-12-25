@@ -2,7 +2,8 @@
 # Bản Linux build trên ubuntu-22.04 (glibc 2.35) để chạy được trên mọi bản phân phối kho pkg.tsudev.com cài thử. (TMNC-EXCEPTION: tên gói/kho đã phát hành, đổi ở B10/TM9 cùng bản cầu nối)
 # Chạy tay (Actions -> Bản cài máy tính -> Run workflow) hoặc khi đẩy nhãn v*. Không tự chạy trên mỗi push để tiết
 # kiệm phút Actions của repo private (macOS tính gấp 10 lần).
-# Đầu vào là bản build web/ đã commit (không build lại client), giống hệt bản đang chạy ở luyen-go-phim.tsudev.com. (TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6))
+# Đầu vào là bản build desktop-web/ đã commit (không build lại client; `frontendDist: ../desktop-web`). web/ là trang giới thiệu
+# (Phase G2, ADR-0002 game-kit), không còn đi vào bản cài.
 name: Bản cài máy tính
 
 on:
@@ -37,6 +38,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - name: Kiểm bản SPA desktop-web/
+        shell: bash
+        run: |
+          test -f desktop-web/index.html || { echo "Thiếu desktop-web/index.html (npm run build)"; exit 1; }
+          test "$(node -p "require('./src-tauri/tauri.conf.json').build.frontendDist")" = "../desktop-web"
       - name: Build
         shell: bash
         run: npx -y @tauri-apps/cli@2.12.4 build --ci --bundles ${{ matrix.bundles }}
