@@ -89,7 +89,7 @@ npm run desktop:build     # bản cài Linux deb + rpm -> src-tauri/target/relea
 
 ## Phát hành
 
-Không còn bản web để deploy: `luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 sang `https://game.tsumind.com/luyen-go-phim/`
+Không còn bản web để deploy: `luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 sang `https://game.tsumind.com/luyen-go-phim/` <!-- TMNC-EXCEPTION: nêu tên miền cũ đang chuyển hướng 301 -->
 (Single Redirect, ADR-0003 game-kit; project Pages cũ giữ tối thiểu 12 tháng). APK: `tsumind-game-kit/docs/PHAT_HANH.md`; bản máy tính: `desktop.yml`. Phiên bản và CHANGELOG theo `.standards/docs/VERSIONING.md`.
 
 Bảo mật: `SECURITY.md`. Ghi công: `NOTICE.md`. Giấy phép: `LICENSE`.
