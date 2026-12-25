@@ -9,8 +9,5 @@
 # Bản sao kịch bản của bộ quy ước trung tâm (đổi ở tsumind-standards, đồng bộ về).
 ^scripts/sync-standards.sh:
 ^scripts/check-standards.sh:
-# Tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (B9; game-kit danh-muc.json mien.hien_hanh). JSON / giấy phép
-# không ghi được chú thích tại chỗ.
-^LICENSE:[0-9]*:(https://tsudev\.com)
 # Lệnh chạy từ ~/projects/tsugamelabs: thư mục máy của game-kit vẫn tên cũ tới đợt TM-L (JSON không có chú thích).
 ^brand/nguon/mo-ta.json:2:
