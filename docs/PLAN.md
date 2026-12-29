@@ -57,5 +57,6 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 ## Phase G8 - Giao diện riêng, bản 1.1.0 (phiếu game-kit BG-0043, chủ dự án duyệt 29/12/2026)
 
 - [x] Giao diện bàn phím cơ + test: 5 cỡ màn x 3 cỡ chữ, bàn phím ảo mở ở cỡ chữ 2,0, vùng chạm, nhãn trợ năng, giảm chuyển động (29/12/2026).
+- [x] Chạy bản phát hành trên giả lập Android 7.0: thao tác ngẫu nhiên, 0 lỗi (29/12/2026).
 - [ ] Máy thật (chủ dự án): khởi động lạnh ≤ 2 giây, 60 khung hình/giây, TalkBack.
 - [ ] Chủ dự án ký + đăng 1.1.0, rồi ảnh mới lên `game.tsumind.com`.
