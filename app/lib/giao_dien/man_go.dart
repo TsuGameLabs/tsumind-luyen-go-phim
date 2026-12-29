@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:tsumind_game_kit/tsumind_game_kit.dart';
 
 import '../loi/phien_go.dart';
+import 'ban_phim.dart';
 import 'tuy_chon.dart';
 
 /// Màn gõ: văn bản mẫu tô màu theo từng ký tự, ô nhập thật (bàn phím ảo hoặc bàn phím rời, mọi bộ gõ tiếng Việt).
@@ -31,6 +32,10 @@ class _ManGoState extends State<ManGo> {
   bool _dangMoHop = false;
   bool _daKhoiTao = false;
   DateTime? _lanTic;
+
+  /// Đầu mỗi dòng của văn bản mẫu ở khổ hiện tại; chỉ tính lại khi đổi bài, bề ngang hoặc cỡ chữ.
+  List<int> _dauDong = const [0];
+  (String, double, double)? _khoaDong;
 
   @override
   void didChangeDependencies() {
@@ -166,8 +171,7 @@ class _ManGoState extends State<ManGo> {
 
   @override
   Widget build(BuildContext context) {
-    final tt = Theme.of(context).textTheme;
-    final mau = Theme.of(context).colorScheme;
+    final mau = MauPhim.cua(context);
     final dangGo = _phien.daBatDau && !_phien.xong;
     return TuTamDung(
       khiAn: () {
@@ -178,12 +182,13 @@ class _ManGoState extends State<ManGo> {
         onPopInvokedWithResult: (daPop, _) {
           if (!daPop) unawaited(_moTamDung());
         },
-        child: Scaffold(
+        child: VoMay(
           appBar: AppBar(
             title: Column(
               children: [
                 Text('${tenLoaiBai[_tc.loai]} · ${_tc.loai == LoaiBai.sach ? 'Sách' : tenMucDo[_tc.muc]}'),
-                Text('${_tc.giay} giây · ${_tc.batBuocDau ? 'bắt buộc gõ dấu' : 'không cần dấu'}', style: tt.bodySmall),
+                Text('${_tc.giay} giây · ${_tc.batBuocDau ? 'bắt buộc gõ dấu' : 'không cần dấu'}',
+                    textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 13, color: mau.chu)),
               ],
             ),
             actions: [
@@ -191,70 +196,89 @@ class _ManGoState extends State<ManGo> {
             ],
           ),
           body: SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 6),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      OSoLieu(nhan: 'Còn', giaTri: dinhDangGiay(_phien.giayConLai), bieuTuong: Icons.timer_outlined),
-                      OSoLieu(nhan: 'WPM', giaTri: '${_phien.wpm}', bieuTuong: Icons.speed_rounded),
-                      OSoLieu(nhan: 'Chính xác', giaTri: '${(_phien.chinhXac * 100).round()}%', bieuTuong: Icons.gps_fixed_rounded),
-                      OSoLieu(nhan: 'Lỗi', giaTri: '${_phien.soLoi}', bieuTuong: Icons.error_outline_rounded),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(4),
-                    child: LinearProgressIndicator(
-                      value: _phien.msConLai / (_tc.giay * 1000),
-                      minHeight: 5,
-                      semanticsLabel: 'Thời gian còn lại ${_phien.giayConLai} giây',
-                      semanticsValue: '${(_phien.msConLai * 100 / (_tc.giay * 1000)).round()}',
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 760),
+                child: Column(
+                  children: [
+                    // Chữ quá lớn ở đây lấn hết chỗ của văn bản mẫu khi bàn phím ảo mở.
+                    MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: 1.3,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(children: [
+                          SoManHinh(nhan: 'Còn', so: dinhDangGiay(_phien.giayConLai)),
+                          SoManHinh(nhan: 'WPM', so: '${_phien.wpm}'),
+                          SoManHinh(nhan: 'Chính xác', so: '${(_phien.chinhXac * 100).round()}%'),
+                          SoManHinh(nhan: 'Lỗi', so: '${_phien.soLoi}'),
+                        ]),
+                      ),
                     ),
-                  ),
-                ),
-                Expanded(
-                  child: GestureDetector(
-                    onTap: () => _tieuDiem.requestFocus(),
-                    child: Container(
-                      width: double.infinity,
-                      margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(color: mau.surfaceContainerLow, borderRadius: BorderRadius.circular(16)),
-                      child: SingleChildScrollView(child: _vanBanMau(tt, mau)),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(4),
+                        child: LinearProgressIndicator(
+                          value: _phien.msConLai / (_tc.giay * 1000),
+                          minHeight: 8,
+                          color: _phien.daBatDau && _phien.giayConLai <= 10 ? mau.sai : MauPhim.vang.$1,
+                          backgroundColor: mau.phimToi.$1,
+                          semanticsLabel: 'Thời gian còn lại ${_phien.giayConLai} giây',
+                          semanticsValue: '${(_phien.msConLai * 100 / (_tc.giay * 1000)).round()}',
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-                  child: TextField(
-                    key: const ValueKey('o-nhap'),
-                    controller: _o,
-                    focusNode: _tieuDiem,
-                    autofocus: true,
-                    enabled: !_phien.xong && !_tamDung,
-                    autocorrect: false,
-                    enableSuggestions: false,
-                    enableIMEPersonalizedLearning: false,
-                    smartDashesType: SmartDashesType.disabled,
-                    smartQuotesType: SmartQuotesType.disabled,
-                    textCapitalization: TextCapitalization.none,
-                    keyboardType: _tc.loai == LoaiBai.ma ? TextInputType.multiline : TextInputType.text,
-                    maxLines: _tc.loai == LoaiBai.ma ? 3 : 1,
-                    minLines: 1,
-                    style: tt.titleMedium,
-                    decoration: InputDecoration(
-                      hintText: _phien.daBatDau ? null : 'Gõ vào đây để bắt đầu - đồng hồ chạy từ ký tự đầu',
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-                      prefixIcon: const Icon(Icons.keyboard_rounded),
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () => _tieuDiem.requestFocus(),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+                          child: SizedBox.expand(
+                            child: VungLom(
+                              dem: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                              child: LayoutBuilder(builder: (context, k) => _vanBanMau(k.biggest, mau)),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
-                  ),
+                    Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: _hangPhim(mau)),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                      child: MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.5,
+                        child: TextField(
+                          key: const ValueKey('o-nhap'),
+                          controller: _o,
+                          focusNode: _tieuDiem,
+                          autofocus: true,
+                          enabled: !_phien.xong && !_tamDung,
+                          autocorrect: false,
+                          enableSuggestions: false,
+                          enableIMEPersonalizedLearning: false,
+                          smartDashesType: SmartDashesType.disabled,
+                          smartQuotesType: SmartQuotesType.disabled,
+                          textCapitalization: TextCapitalization.none,
+                          keyboardType: _tc.loai == LoaiBai.ma ? TextInputType.multiline : TextInputType.text,
+                          maxLines: _tc.loai == LoaiBai.ma ? 2 : 1,
+                          minLines: 1,
+                          style: TextStyle(fontSize: 18, color: mau.chu),
+                          decoration: InputDecoration(
+                            hintText: _phien.daBatDau ? null : 'Gõ vào đây để bắt đầu',
+                            hintStyle: TextStyle(color: mau.chuCho),
+                            filled: true,
+                            fillColor: mau.lom,
+                            isDense: true,
+                            contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                            prefixIcon: Icon(Icons.keyboard_rounded, color: mau.chu),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),
@@ -262,43 +286,135 @@ class _ManGoState extends State<ManGo> {
     );
   }
 
-  /// Văn bản mẫu: chỉ dựng một cửa sổ quanh vị trí đang gõ (bài dài vẫn nhẹ), tô đúng/sai từng ký tự.
-  Widget _vanBanMau(TextTheme tt, ColorScheme mau) {
-    final go = _phien.go;
-    final mauVb = _phien.mau;
-    final viTri = go.length;
-    var dau = max(0, viTri - 80);
-    if (dau > 0) {
-      final k = mauVb.lastIndexOf(RegExp(r'[ \n]'), dau);
-      dau = k < 0 ? 0 : k + 1;
+  /// Từ đang gõ thành một hàng phím: đã gõ thì phím hạ xuống (sai thì đỏ và có dấu gạch), phím kế tiếp màu vàng.
+  Widget _hangPhim(MauPhim mau) {
+    final vb = _phien.mau;
+    final viTri = _phien.go.length;
+    if (viTri >= vb.length) return const SizedBox(height: 48);
+    bool cach(int i) => vb[i] == ' ' || vb[i] == '\n';
+    var dau = viTri;
+    while (dau > 0 && !cach(dau - 1)) {
+      dau--;
     }
-    final cuoi = min(mauVb.length, viTri + 260);
-    final kieu = (tt.headlineSmall ?? const TextStyle(fontSize: 24)).copyWith(height: 1.5, fontFamily: _tc.loai == LoaiBai.ma ? 'monospace' : null);
-    final cho = kieu.copyWith(color: mau.onSurfaceVariant.withValues(alpha: 0.75));
-    final dung = kieu.copyWith(color: mau.onSurface, fontWeight: FontWeight.w600);
-    final sai = kieu.copyWith(color: mau.onError, backgroundColor: mau.error);
-    final hienTai = kieu.copyWith(color: mau.primary, fontWeight: FontWeight.w800, decoration: TextDecoration.underline, decorationThickness: 2);
-    final doan = <InlineSpan>[];
-    var i = dau;
-    while (i < cuoi) {
-      // Gộp các ký tự liên tiếp cùng trạng thái thành một đoạn để ít span.
-      final tt0 = i < viTri ? (_phien.khop(i) ? 0 : 1) : (i == viTri ? 2 : 3);
-      var j = i + 1;
-      while (j < cuoi && tt0 != 2) {
-        final t = j < viTri ? (_phien.khop(j) ? 0 : 1) : (j == viTri ? 2 : 3);
-        if (t != tt0) break;
-        j++;
-      }
-      var chu = mauVb.substring(i, j);
-      if (tt0 == 1) chu = chu.replaceAll(' ', '·').replaceAll('\n', '↵\n');
-      if (tt0 == 2 && chu == ' ') chu = '␣';
-      if (tt0 == 2 && chu == '\n') chu = '↵\n';
-      doan.add(TextSpan(text: chu, style: [dung, sai, hienTai, cho][tt0]));
-      i = j;
+    var cuoi = viTri;
+    while (cuoi < vb.length && !cach(cuoi)) {
+      cuoi++;
     }
+    // Từ rất dài (mã nguồn): chỉ hiện cửa sổ 14 phím quanh chỗ đang gõ.
+    if (cuoi - dau > 14) {
+      dau = max(dau, min(viTri - 6, cuoi - 14));
+      cuoi = min(cuoi, dau + 14);
+    }
+    final tenKe = vb[viTri] == ' ' ? 'phím cách' : (vb[viTri] == '\n' ? 'phím xuống dòng' : vb[viTri]);
     return Semantics(
-      label: 'Văn bản cần gõ: ${mauVb.substring(viTri, min(mauVb.length, viTri + 60))}',
-      child: ExcludeSemantics(child: Text.rich(TextSpan(children: doan))),
+      label: 'Phím kế tiếp: $tenKe',
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: 48,
+          width: double.infinity,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Row(children: [
+              for (var i = dau; i < min(cuoi + 1, vb.length); i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: _phimChu(i, viTri, mau),
+                ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _phimChu(int i, int viTri, MauPhim mau) {
+    final k = _phien.mau[i];
+    final daGo = i < viTri, sai = daGo && !_phien.khop(i);
+    final chu = i == viTri ? MauPhim.muc : (sai ? Colors.white : mau.chu);
+    return Phim(
+      key: ValueKey('phim-$i'),
+      cao: 46,
+      rong: k == ' ' ? 92 : (k == '\n' ? 64 : 40),
+      bo: 9,
+      nhan: daGo,
+      mau: sai ? (mau.sai, const Color(0xFF7A1414)) : (i == viTri ? MauPhim.vang : (daGo ? mau.phimToi : mau.phim)),
+      child: switch (k) {
+        ' ' => Icon(Icons.space_bar_rounded, size: 22, color: chu),
+        '\n' => Icon(Icons.keyboard_return_rounded, size: 22, color: chu),
+        _ => Text(k, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 21, height: 1, fontWeight: FontWeight.w800, color: chu, decoration: sai ? TextDecoration.lineThrough : null, decorationColor: chu)),
+      },
+    );
+  }
+
+  /// Văn bản mẫu theo dòng cố định: dòng đang gõ luôn ở hàng thứ hai, chữ không chạy lại chỗ sau mỗi phím.
+  Widget _vanBanMau(Size vung, MauPhim mau) {
+    final vb = _phien.mau;
+    final viTri = _phien.go.length;
+    final phongTo = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6);
+    final kieu = Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 24, height: 1.5, fontWeight: FontWeight.w600, letterSpacing: 0, fontFamily: _tc.loai == LoaiBai.ma ? 'monospace' : null);
+    final khoa = (vb, vung.width, phongTo.scale(24));
+    if (_khoaDong != khoa && vung.width > 0) {
+      _khoaDong = khoa;
+      final tp = TextPainter(text: TextSpan(text: vb, style: kieu), textDirection: TextDirection.ltr, textScaler: phongTo)..layout(maxWidth: vung.width);
+      final ds = <int>[0];
+      while (true) {
+        var ke = tp.getLineBoundary(TextPosition(offset: ds.last)).end;
+        if (ke < vb.length && vb[ke] == '\n') ke++;
+        if (ke <= ds.last || ke >= vb.length) break;
+        ds.add(ke);
+      }
+      tp.dispose();
+      _dauDong = ds;
+    }
+    final caoDong = phongTo.scale(24) * 1.5;
+    final soDong = max(1, (vung.height / caoDong).floor());
+    var dong = 0;
+    while (dong + 1 < _dauDong.length && _dauDong[dong + 1] <= viTri) {
+      dong++;
+    }
+    final tuDong = soDong > 1 ? max(0, dong - 1) : dong;
+
+    final mauChu = [
+      kieu.copyWith(color: mau.chu),
+      kieu.copyWith(color: Colors.white, backgroundColor: mau.sai, decoration: TextDecoration.lineThrough, decorationColor: Colors.white),
+      kieu.copyWith(color: MauPhim.muc, backgroundColor: MauPhim.vang.$1),
+      kieu.copyWith(color: mau.chuCho),
+    ];
+    int loai(int i) => i < viTri ? (_phien.khop(i) ? 0 : 1) : (i == viTri ? 2 : 3);
+    Widget veDong(int d) {
+      final cuoi = d + 1 < _dauDong.length ? _dauDong[d + 1] : vb.length;
+      final doan = <InlineSpan>[];
+      var i = _dauDong[d];
+      while (i < cuoi) {
+        final l = loai(i);
+        var j = i + 1;
+        while (j < cuoi && loai(j) == l) {
+          j++;
+        }
+        doan.add(TextSpan(text: vb.substring(i, j).replaceAll('\n', ''), style: mauChu[l]));
+        i = j;
+      }
+      return SizedBox(
+        height: caoDong,
+        child: Text.rich(TextSpan(children: doan, style: kieu), softWrap: false, overflow: TextOverflow.clip, maxLines: 1, textScaler: phongTo),
+      );
+    }
+
+    return Semantics(
+      label: 'Văn bản cần gõ: ${vb.substring(viTri, min(vb.length, viTri + 60))}',
+      child: ExcludeSemantics(
+        child: ClipRect(
+          child: OverflowBox(
+            alignment: Alignment.topLeft,
+            maxHeight: double.infinity,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [for (var d = tuDong; d < min(_dauDong.length, tuDong + soDong); d++) veDong(d)],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

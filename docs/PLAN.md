@@ -53,3 +53,9 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 - [ ] Cổng phát hành (ADR-0002 mục 3.4): chơi thử trên máy thật/giả lập, ảnh chụp app thật, `app-integrity.json` `platforms: ["android"]`,
       ghi ngày đạt cổng vào `docs/ARCHITECTURE.md`. Khoá ký phát hành: chỉ chủ dự án (ký ngoại tuyến, `tsumind-game-kit/docs/PHAT_HANH.md`).
       APK 1.0.0 đã phát hành 25/12/2026; chơi thử máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) làm ở bản kế tiếp, sửa thẳng không cần giữ tương thích.
+
+## Phase G8 - Giao diện riêng, bản 1.1.0 (phiếu game-kit BG-0043, chủ dự án duyệt 29/12/2026)
+
+- [x] Giao diện bàn phím cơ + test: 5 cỡ màn x 3 cỡ chữ, bàn phím ảo mở ở cỡ chữ 2,0, vùng chạm, nhãn trợ năng, giảm chuyển động (29/12/2026).
+- [ ] Máy thật (chủ dự án): khởi động lạnh ≤ 2 giây, 60 khung hình/giây, TalkBack.
+- [ ] Chủ dự án ký + đăng 1.1.0, rồi ảnh mới lên `game.tsumind.com`.
