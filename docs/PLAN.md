@@ -45,7 +45,7 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
       `app-integrity.json`) - làm chung ở khung game-kit cho mọi game.
 - [ ] Đủ màn: mở đầu, chọn cấp/chặng, hướng dẫn lần đầu, tạm dừng/tiếp tục (tự dừng khi rời app), kết quả + sao, kỷ lục, cài đặt âm thanh/rung,
       giới thiệu + quyền riêng tư; toàn bộ tiếng Việt.
-- [ ] Không quyền `INTERNET`; APK mỗi ABI tải ≤ 10 MiB (thô ≤ 20 MiB); khởi động lạnh ≤ 2 giây; 60 khung hình/giây không khung > 32 ms (ADR-0002 mục 3.3).
+- [ ] (rà 29/12/2026: quyền và kích thước ĐẠT, CI kiểm ở mọi PR; còn khởi động lạnh và khung hình, cần máy thật) Không quyền `INTERNET`; APK mỗi ABI tải ≤ 10 MiB (thô ≤ 20 MiB); khởi động lạnh ≤ 2 giây; 60 khung hình/giây không khung > 32 ms (ADR-0002 mục 3.3).
 - [x] Workflow CI `android.yml`: phân tích, test, dựng APK tách ABI + AAB ở mọi PR, kiểm quyền và kích thước; action ghim SHA.
 - [x] Bản SPA cho Tauri tách sang `desktop-web/` (PR #40, 25/12/2026) - `web/` không còn đi vào bản cài.
 - [x] Trang giới thiệu: ở site chung `https://game.tsumind.com/luyen-go-phim/`, sinh trong game-kit `trang/luyen-go-phim/` (ADR-0003 game-kit thay G2 cũ "trang ở từng repo").
@@ -53,3 +53,10 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 - [ ] Cổng phát hành (ADR-0002 mục 3.4): chơi thử trên máy thật/giả lập, ảnh chụp app thật, `app-integrity.json` `platforms: ["android"]`,
       ghi ngày đạt cổng vào `docs/ARCHITECTURE.md`. Khoá ký phát hành: chỉ chủ dự án (ký ngoại tuyến, `tsumind-game-kit/docs/PHAT_HANH.md`).
       APK 1.0.0 đã phát hành 25/12/2026; chơi thử máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) làm ở bản kế tiếp, sửa thẳng không cần giữ tương thích.
+
+## Phase G8 - Giao diện riêng, bản 1.1.0 (phiếu game-kit BG-0043, chủ dự án duyệt 29/12/2026)
+
+- [x] Giao diện bàn phím cơ + test: 5 cỡ màn x 3 cỡ chữ, bàn phím ảo mở ở cỡ chữ 2,0, vùng chạm, nhãn trợ năng, giảm chuyển động (29/12/2026).
+- [x] Chạy bản phát hành trên giả lập Android 7.0: thao tác ngẫu nhiên, 0 lỗi (29/12/2026).
+- [ ] Máy thật (chủ dự án): khởi động lạnh ≤ 2 giây, 60 khung hình/giây, TalkBack.
+- [ ] Chủ dự án ký + đăng 1.1.0, rồi ảnh mới lên `game.tsumind.com`.

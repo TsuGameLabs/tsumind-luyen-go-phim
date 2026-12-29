@@ -32,7 +32,7 @@ void main() {
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noi(), manDau: (_) => const ManChinh()));
     await t.pumpAndSettle();
     await choAnh(t);
-    await expectLater(find.byType(UngDungGame), matchesGoldenFile('anh/1-man-chinh.png'));
+    await chup(t, 'anh/1-man-chinh.png');
   });
 
   testWidgets('2-dang-go', (t) async {
@@ -51,7 +51,7 @@ void main() {
       gio = gio.add(const Duration(milliseconds: 200));
       await t.pump(const Duration(milliseconds: 200));
     }
-    await expectLater(find.byType(UngDungGame), matchesGoldenFile('anh/2-dang-go.png'));
+    await chup(t, 'anh/2-dang-go.png');
   });
 
   testWidgets('3-tien-bo', (t) async {
@@ -71,6 +71,46 @@ void main() {
     }
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManTienBo()));
     await t.pumpAndSettle();
-    await expectLater(find.byType(UngDungGame), matchesGoldenFile('anh/3-tien-bo.png'));
+    await chup(t, 'anh/3-tien-bo.png');
   });
+
+  // Ảnh rà soát (không đưa lên trang): Tối, cỡ chữ lớn, màn nhỏ, máy tính bảng ngang.
+  Future<void> raSoat(WidgetTester t, String ten, Widget man, {bool toi = false, Size co = const Size(1080, 2340), double dpr = 2.625, double chu = 1}) async {
+    t.view.physicalSize = co;
+    t.view.devicePixelRatio = dpr;
+    t.view.padding = FakeViewPadding(top: 24 * dpr, bottom: 24 * dpr);
+    t.platformDispatcher.textScaleFactorTestValue = chu;
+    addTearDown(t.view.reset);
+    addTearDown(t.platformDispatcher.clearAllTestValues);
+    final n = noi();
+    CaiDat(n, thongTinGame.id).cheDoSang = toi ? CheDoSang.toi : CheDoSang.sang;
+    for (var i = 0; i < 3; i++) {
+      await SoKyLuc(n, thongTinGame.id).ghi(i, KetQuaLuot(diem: 320 - i * 40, sao: 3 - i, giay: 65, luot: 9, ngay: DateTime(2026, 12, 27)));
+    }
+    await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => man));
+    await t.pumpAndSettle();
+    await choAnh(t);
+    await chup(t, 'anh/ra-soat/$ten.png');
+  }
+
+  testWidgets('rs chinh-toi', (t) => raSoat(t, 'chinh-toi', const ManChinh(), toi: true));
+  testWidgets('rs chinh-chu-2', (t) => raSoat(t, 'chinh-chu-2', const ManChinh(), co: const Size(750, 1334), dpr: 2, chu: 2));
+  testWidgets('rs chinh-ngang', (t) => raSoat(t, 'chinh-ngang', const ManChinh(), co: const Size(1280, 800), dpr: 1));
+  testWidgets('rs chon', (t) => raSoat(t, 'chon', const ManChonBai()));
+  testWidgets('rs chon-toi-chu-2', (t) => raSoat(t, 'chon-toi-chu-2', const ManChonBai(), toi: true, chu: 2));
+  testWidgets('rs go-toi', (t) => raSoat(t, 'go-toi', const ManGo(hatGiong: 1), toi: true));
+}
+
+/// Chụp có bóng đổ thật (flutter test mặc định vẽ bóng thành khối đen).
+Future<void> chup(WidgetTester t, String tep) async {
+  debugDisableShadows = false;
+  void veLai(RenderObject o) {
+    o.markNeedsPaint();
+    o.visitChildren(veLai);
+  }
+
+  veLai(t.binding.renderViews.first);
+  await t.pump();
+  await expectLater(find.byType(UngDungGame), matchesGoldenFile(tep));
+  debugDisableShadows = true;
 }

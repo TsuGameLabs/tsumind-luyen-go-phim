@@ -4,6 +4,17 @@
 
 ## [Chưa phát hành]
 
+## [1.1.0] - chờ ký và đăng
+
+### Đổi
+- Giao diện riêng (phiếu game-kit BG-0043): bàn phím cơ. Tên app ghép bằng phím tự gõ một lần, mọi lựa chọn là phím nổi bấm xuống được.
+- Khi gõ: hàng phím cho biết phím kế tiếp (vàng) và phím gõ sai (đỏ, gạch ngang). Văn bản mẫu giữ nguyên dòng, dòng đang gõ luôn ở hàng thứ hai, không nhảy chỗ sau mỗi phím.
+- Màu con trỏ và màu lỗi tách hẳn nhau; lỗi có thêm nét gạch để không chỉ dựa vào màu.
+- Địa chỉ trang trong mục Giới thiệu là `game.tsumind.com/luyen-go-phim/`.
+
+### Sửa
+- Chế độ Tối: chữ và nút màu nhấn đạt tương phản 4,5:1. Cỡ chữ hệ thống 2,0 không còn tràn, kể cả khi bàn phím ảo mở.
+
 ### Gỡ bỏ
 - Bản máy tính Tauri (26/12/2026): gỡ `src-tauri/`, `client/`, `desktop-web/`, `.github/workflows/desktop.yml`, `packaging/package.json`,
   `packaging/tools/phat-hanh.sh`. Lý do: bộ quy ước >= 13.125.0 bắt cổng cài đặt (`APP_INTEGRITY.md` mục 8.1) mà vỏ React cũ chưa có

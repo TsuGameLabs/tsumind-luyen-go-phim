@@ -5,6 +5,7 @@ import 'package:tsumind_game_kit/tsumind_game_kit.dart';
 
 import '../loi/noi_dung_sinh.dart';
 import '../loi/phien_go.dart';
+import 'ban_phim.dart';
 import 'man_go.dart';
 import 'tuy_chon.dart';
 
@@ -15,25 +16,204 @@ class ManChinh extends StatefulWidget {
   State<ManChinh> createState() => _ManChinhState();
 }
 
-class _ManChinhState extends State<ManChinh> {
-  Future<void> _mo(Widget man) async {
+class _ManChinhState extends State<ManChinh> with SingleTickerProviderStateMixin {
+  /// Tên app được "gõ" ra một lần khi mở màn.
+  late final _mo = AnimationController(vsync: this, duration: const Duration(milliseconds: 1900));
+  bool _daChay = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_daChay) return;
+    _daChay = true;
+    final giam = DichVuGame.cua(context).caiDat.giamChuyenDong || MediaQuery.of(context).disableAnimations;
+    giam ? _mo.value = 1 : _mo.forward();
+  }
+
+  @override
+  void dispose() {
+    _mo.dispose();
+    super.dispose();
+  }
+
+  Future<void> _sang(Widget man) async {
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => man));
     if (mounted) setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    final tc = TuyChon.cua(DichVuGame.cua(context).noi);
+    final dv = DichVuGame.cua(context);
+    final tc = TuyChon.cua(dv.noi);
     final ls = tc.lichSu;
-    final tot = ls.isEmpty ? null : ls.map((b) => b.wpm).reduce(max);
-    return ManMoDau(
-      nutChinh: ls.isEmpty ? 'Bắt đầu luyện' : 'Luyện tiếp · ${tenLoaiBai[tc.loai]}',
-      khiChoi: () => _mo(const ManGo()),
-      dongTrangThai: tot == null ? null : '${ls.length} phiên · tốt nhất $tot WPM',
-      nutPhu: [
-        ('Chọn bài', Icons.tune_rounded, () => _mo(const ManChonBai())),
-        ('Tiến bộ', Icons.insights_rounded, () => _mo(const ManTienBo())),
-      ],
+    final mau = MauPhim.cua(context);
+    TextStyle chu(double co, Color m) => TextStyle(fontSize: co, height: 1.2, fontWeight: FontWeight.w900, color: m);
+    Widget phimPhu(String nhan, IconData bt, Widget man) => Expanded(
+          child: NutPhim(
+            mau: mau.phim,
+            cao: 72,
+            khiCham: () => _sang(man),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(children: [Icon(bt, color: mau.chu), const SizedBox(width: 8), Text(nhan, style: chu(17, mau.chu))]),
+              ),
+            ),
+          ),
+        );
+
+    final dau = Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+      for (final (nhan, bt, ham) in <(String, IconData, VoidCallback)>[
+        ('Cách luyện', Icons.help_rounded, () => moHuongDan(context)),
+        ('Cài đặt', Icons.settings_rounded, () => _sang(ManCaiDat(khiXoaTienDo: () async {
+              await dv.kyLuc.xoaHet();
+              tc.xoaLichSu();
+            }))),
+        ('Giới thiệu', Icons.info_rounded, () => _sang(const ManGioiThieu())),
+      ])
+        IconButton(tooltip: nhan, onPressed: ham, icon: Icon(bt), color: mau.chu, constraints: const BoxConstraints(minWidth: 48, minHeight: 48)),
+    ]);
+    final ten = Semantics(
+      header: true,
+      label: 'Luyện Gõ Phím',
+      excludeSemantics: true,
+      child: FittedBox(child: _TenPhim(tienDo: _mo)),
+    );
+    final nut = MediaQuery.withClampedTextScaling(
+      maxScaleFactor: 1.5,
+      child: Column(children: [
+        VungLom(
+          dem: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Column(children: [
+            Text('${tenLoaiBai[tc.loai]} · ${tc.loai == LoaiBai.sach ? dsSach[tc.sach].ten : tenMucDo[tc.muc]} · ${tc.giay} giây',
+                textAlign: TextAlign.center, style: chu(16, mau.chu)),
+            if (ls.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Row(children: [
+                SoManHinh(nhan: 'Số phiên', so: '${ls.length}'),
+                SoManHinh(nhan: 'WPM gần nhất', so: '${ls.last.wpm}'),
+                SoManHinh(nhan: 'WPM tốt nhất', so: '${ls.map((b) => b.wpm).reduce(max)}'),
+              ]),
+            ],
+          ]),
+        ),
+        const SizedBox(height: 12),
+        NutPhim(
+          mau: MauPhim.vang,
+          cao: 78,
+          khiCham: () => _sang(const ManGo()),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14),
+            child: SizedBox(
+              width: double.infinity,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(children: [
+                  Text(ls.isEmpty ? 'Bắt đầu luyện' : 'Luyện tiếp', style: chu(22, MauPhim.muc)),
+                  const SizedBox(width: 12),
+                  const Icon(Icons.keyboard_return_rounded, size: 30, color: MauPhim.muc),
+                ]),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(children: [
+          phimPhu('Chọn bài', Icons.tune_rounded, const ManChonBai()),
+          const SizedBox(width: 10),
+          phimPhu('Tiến bộ', Icons.insights_rounded, const ManTienBo()),
+        ]),
+      ]),
+    );
+    return VoMay(
+      body: SafeArea(
+        child: LayoutBuilder(builder: (context, k) {
+          if (k.maxWidth > k.maxHeight) {
+            return Padding(
+              padding: const EdgeInsets.all(24),
+              child: Row(children: [
+                Expanded(child: Padding(padding: const EdgeInsets.all(16), child: ten)),
+                const SizedBox(width: 32),
+                Expanded(child: Center(child: SingleChildScrollView(child: Column(children: [dau, const SizedBox(height: 24), nut])))),
+              ]),
+            );
+          }
+          return CustomScrollView(slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 560),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                    child: Column(children: [
+                      dau,
+                      Expanded(child: Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: SizedBox(width: double.infinity, child: ten))),
+                      nut,
+                    ]),
+                  ),
+                ),
+              ),
+            ),
+          ]);
+        }),
+      ),
+    );
+  }
+}
+
+/// Tên app ghép bằng phím; các phím lần lượt bị nhấn xuống rồi bật lên.
+class _TenPhim extends StatelessWidget {
+  const _TenPhim({required this.tienDo});
+  final Animation<double> tienDo;
+
+  static const _hang = ['LUYỆN', 'GÕ', 'PHÍM'];
+
+  @override
+  Widget build(BuildContext context) {
+    final mau = MauPhim.cua(context);
+    var thuTu = 0;
+    final hang = <List<(String, int)>>[
+      for (final h in _hang) [for (final c in h.split('')) (c, thuTu++)],
+    ];
+    final tong = thuTu;
+    return AnimatedBuilder(
+      animation: tienDo,
+      builder: (context, _) {
+        Widget phim(String c, int i, (Color, Color) m, Color chu) {
+          final t = tienDo.value * (tong + 1) - i;
+          return Padding(
+            padding: const EdgeInsets.all(3),
+            child: Phim(
+              cao: 66,
+              rong: 60,
+              bo: 13,
+              nhan: t > 0 && t < 1,
+              mau: t > 0 && t < 1 ? MauPhim.vang : m,
+              child: Text(c, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 36, height: 1.1, fontWeight: FontWeight.w900, color: t > 0 && t < 1 ? MauPhim.muc : chu)),
+            ),
+          );
+        }
+
+        Widget trong(double rong) => Padding(
+              padding: const EdgeInsets.all(3),
+              child: Phim(cao: 66, rong: rong, bo: 13, mau: mau.phimToi, child: const SizedBox()),
+            );
+        return Container(
+          padding: const EdgeInsets.all(9),
+          decoration: BoxDecoration(color: mau.phimToi.$2, borderRadius: BorderRadius.circular(22)),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(mainAxisSize: MainAxisSize.min, children: [for (final (c, i) in hang[0]) phim(c, i, mau.phim, mau.chu)]),
+            Row(mainAxisSize: MainAxisSize.min, children: [
+              trong(93),
+              for (final (c, i) in hang[1]) phim(c, i, MauPhim.vang, MauPhim.muc),
+              trong(93),
+            ]),
+            Row(mainAxisSize: MainAxisSize.min, children: [for (final (c, i) in hang[2]) phim(c, i, MauPhim.xanh, Colors.white), trong(60)]),
+          ]),
+        );
+      },
     );
   }
 }
@@ -46,95 +226,124 @@ class ManChonBai extends StatefulWidget {
 }
 
 class _ManChonBaiState extends State<ManChonBai> {
+  static const _bieuTuong = {
+    LoaiBai.tu: Icons.abc_rounded,
+    LoaiBai.cau: Icons.short_text_rounded,
+    LoaiBai.doanVan: Icons.subject_rounded,
+    LoaiBai.ma: Icons.code_rounded,
+    LoaiBai.sach: Icons.menu_book_rounded,
+  };
+
   @override
   Widget build(BuildContext context) {
     final dv = DichVuGame.cua(context);
     final tc = TuyChon.cua(dv.noi);
-    final tt = Theme.of(context).textTheme;
-    Widget tieuDe(String s) => Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 8), child: Text(s, style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)));
+    final mau = MauPhim.cua(context);
+    final chuLon = MediaQuery.textScalerOf(context).scale(10) > 14;
     void doi(VoidCallback f) => setState(() {
           f();
           tc.luu();
         });
+    Widget tieuDe(String s) => Padding(
+          padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
+          child: Semantics(header: true, child: Text(s, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: mau.chu))),
+        );
+    Widget phim(String nhan, bool chon, VoidCallback f, {IconData? bt, String? phu}) => NutPhim(
+          mau: chon ? MauPhim.vang : mau.phim,
+          chon: chon,
+          khiCham: f,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              if (bt != null) ...[Icon(bt, color: chon ? MauPhim.muc : mau.chu), const SizedBox(width: 8)],
+              Flexible(
+                child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: phu == null ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
+                  Text(nhan, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: chon ? MauPhim.muc : mau.chu)),
+                  if (phu != null) Text(phu, style: TextStyle(fontSize: 14, color: chon ? MauPhim.muc : mau.chu)),
+                ]),
+              ),
+              if (chon) ...[const SizedBox(width: 6), const Icon(Icons.check_rounded, size: 20, color: MauPhim.muc)],
+            ]),
+          ),
+        );
+    // Hàng phím chia đều; chữ rất lớn thì mỗi phím một hàng.
+    Widget hang(List<Widget> ds) => chuLon
+        ? Column(children: [for (final d in ds) Padding(padding: const EdgeInsets.only(bottom: 8), child: SizedBox(width: double.infinity, child: d))])
+        : Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Row(children: [
+              for (final (i, d) in ds.indexed) ...[if (i > 0) const SizedBox(width: 8), Expanded(child: d)],
+            ]),
+          );
+    Widget loai(LoaiBai l) => phim(tenLoaiBai[l]!, tc.loai == l, () => doi(() => tc.loai = l), bt: _bieuTuong[l]);
+    Widget muc(MucDo m) => phim(tenMucDo[m]!, tc.muc == m, () => doi(() => tc.muc = m));
     final tot = dv.kyLuc.tot(oKyLuc(tc.loai, tc.muc));
-    return Scaffold(
+    return VoMay(
       appBar: AppBar(title: const Text('Chọn bài')),
-      body: ListView(
-        padding: const EdgeInsets.only(bottom: 24),
-        children: [
-          tieuDe('Nội dung'),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final l in LoaiBai.values)
-                  ChoiceChip(label: Text(tenLoaiBai[l]!), selected: tc.loai == l, onSelected: (_) => doi(() => tc.loai = l)),
-              ],
-            ),
-          ),
-          if (tc.loai == LoaiBai.sach) ...[
-            tieuDe('Sách'),
-            RadioGroup<int>(
-              groupValue: tc.sach,
-              onChanged: (v) => doi(() => tc.sach = v ?? 0),
-              child: Column(
-                children: [
-                  for (final (i, s) in dsSach.indexed)
-                    RadioListTile<int>(value: i, title: Text(s.ten), subtitle: Text('${s.tacGia} · ${s.moTa}')),
-                ],
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 640),
+            child: Column(children: [
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  children: [
+                    tieuDe('Nội dung'),
+                    hang([loai(LoaiBai.tu), loai(LoaiBai.cau)]),
+                    hang([loai(LoaiBai.doanVan), loai(LoaiBai.ma)]),
+                    hang([loai(LoaiBai.sach)]),
+                    if (tc.loai == LoaiBai.sach) ...[
+                      tieuDe('Sách'),
+                      for (final (i, s) in dsSach.indexed)
+                        hang([phim(s.ten, tc.sach == i, () => doi(() => tc.sach = i), phu: '${s.tacGia} · ${s.moTa}')]),
+                    ] else ...[
+                      tieuDe('Mức độ'),
+                      hang([muc(MucDo.moi), muc(MucDo.trungCap)]),
+                      hang([muc(MucDo.nangCao), muc(MucDo.chuyenNghiep)]),
+                    ],
+                    tieuDe('Thời lượng'),
+                    hang([for (final g in thoiLuongCho) phim(g < 60 ? '$g giây' : '${g ~/ 60} phút', tc.giay == g, () => doi(() => tc.giay = g))]),
+                    SwitchListTile(
+                      contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                      title: const Text('Bắt buộc gõ dấu tiếng Việt'),
+                      subtitle: Text('Tắt: bỏ qua dấu và chữ hoa khi chấm. Bật: phải gõ đúng dấu bằng Telex hoặc VNI.', style: TextStyle(color: mau.chu)),
+                      value: tc.batBuocDau,
+                      onChanged: (v) => setState(() => tc.batBuocDau = v),
+                    ),
+                    if (tot != null)
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+                        leading: Icon(Icons.emoji_events_rounded, color: mau.chu),
+                        title: Text('Tốt nhất ở bài này: ${tot.diem} WPM'),
+                        subtitle: Text('Chính xác ${100 - tot.luot}% · ${dinhDangGiay(tot.giay)}', style: TextStyle(color: mau.chu)),
+                        trailing: HangSao(sao: tot.sao, co: 18),
+                      ),
+                  ],
+                ),
               ),
-            ),
-          ] else ...[
-            tieuDe('Mức độ'),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final m in MucDo.values)
-                    ChoiceChip(label: Text(tenMucDo[m]!), selected: tc.muc == m, onSelected: (_) => doi(() => tc.muc = m)),
-                ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.5,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: NutPhim(
+                      mau: MauPhim.vang,
+                      cao: 64,
+                      khiCham: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const ManGo())),
+                      child: const Row(mainAxisSize: MainAxisSize.min, children: [
+                        Text('Bắt đầu', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: MauPhim.muc)),
+                        SizedBox(width: 10),
+                        Icon(Icons.keyboard_return_rounded, color: MauPhim.muc),
+                      ]),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ],
-          tieuDe('Thời lượng'),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SegmentedButton<int>(
-              segments: [for (final g in thoiLuongCho) ButtonSegment(value: g, label: Text(g < 60 ? '$g giây' : '${g ~/ 60} phút'))],
-              selected: {tc.giay},
-              onSelectionChanged: (s) => doi(() => tc.giay = s.first),
-            ),
+            ]),
           ),
-          const SizedBox(height: 8),
-          SwitchListTile(
-            title: const Text('Bắt buộc gõ dấu tiếng Việt'),
-            subtitle: const Text('Tắt: chấm như bản web - bỏ qua dấu và chữ hoa. Bật: phải gõ đúng dấu (dùng bộ gõ Telex/VNI của bàn phím).'),
-            value: tc.batBuocDau,
-            onChanged: (v) => setState(() => tc.batBuocDau = v),
-          ),
-          if (tot != null)
-            ListTile(
-              leading: const Icon(Icons.emoji_events_outlined),
-              title: Text('Tốt nhất ở bài này: ${tot.diem} WPM'),
-              subtitle: Text('Chính xác ${100 - tot.luot}% · ${dinhDangGiay(tot.giay)}'),
-              trailing: HangSao(sao: tot.sao, co: 18),
-            ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-            child: FilledButton.icon(
-              onPressed: () async {
-                await Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const ManGo()));
-              },
-              icon: const Icon(Icons.play_arrow_rounded),
-              label: const Text('Bắt đầu'),
-              style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -158,7 +367,7 @@ class _ManTienBoState extends State<ManTienBo> {
     final gan = ls.length > 10 ? ls.sublist(ls.length - 10) : ls;
     final tbWpm = gan.isEmpty ? 0 : (gan.map((b) => b.wpm).reduce((a, b) => a + b) / gan.length).round();
     final tbCx = gan.isEmpty ? 0.0 : gan.map((b) => b.chinhXac).reduce((a, b) => a + b) / gan.length;
-    return Scaffold(
+    return VoMay(
       appBar: AppBar(
         title: const Text('Tiến bộ'),
         actions: [
@@ -182,20 +391,28 @@ class _ManTienBoState extends State<ManTienBo> {
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    OSoLieu(nhan: 'Số phiên', giaTri: '${ls.length}', bieuTuong: Icons.history_rounded),
-                    OSoLieu(nhan: 'WPM (10 gần)', giaTri: '$tbWpm', bieuTuong: Icons.speed_rounded),
-                    OSoLieu(nhan: 'Chính xác', giaTri: '${(tbCx * 100).round()}%', bieuTuong: Icons.gps_fixed_rounded),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                Text('WPM ${ls.length} phiên gần nhất', style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                const SizedBox(height: 8),
-                Semantics(
-                  label: 'Biểu đồ WPM: từ ${ls.first.wpm} tới ${ls.last.wpm}, cao nhất ${ls.map((b) => b.wpm).reduce(max)}',
-                  child: SizedBox(height: 180, child: CustomPaint(painter: _BieuDo([for (final b in ls) b.wpm], mau.primary, mau.outlineVariant, tt.labelSmall!))),
+                VungLom(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: 1.5,
+                      child: Row(children: [
+                        SoManHinh(nhan: 'Số phiên', so: '${ls.length}'),
+                        SoManHinh(nhan: 'WPM (10 gần)', so: '$tbWpm'),
+                        SoManHinh(nhan: 'Chính xác', so: '${(tbCx * 100).round()}%'),
+                      ]),
+                    ),
+                    const SizedBox(height: 18),
+                    Text('WPM ${ls.length} phiên gần nhất', style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                    const SizedBox(height: 12),
+                    Semantics(
+                      label: 'Biểu đồ WPM: từ ${ls.first.wpm} tới ${ls.last.wpm}, cao nhất ${ls.map((b) => b.wpm).reduce(max)}',
+                      child: SizedBox(
+                        height: 200,
+                        width: double.infinity,
+                        child: CustomPaint(painter: _BieuDo([for (final b in ls) b.wpm], Theme.of(context).brightness == Brightness.light ? MauPhim.xanh.$1 : MauPhim.vang.$1, mau.outlineVariant, tt.labelMedium!)),
+                      ),
+                    ),
+                  ]),
                 ),
                 const SizedBox(height: 16),
                 Text('Gần đây', style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
@@ -203,7 +420,7 @@ class _ManTienBoState extends State<ManTienBo> {
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
-                    leading: CircleAvatar(child: Text('${b.wpm}')),
+                    leading: Phim(cao: 44, rong: 48, bo: 9, mau: MauPhim.cua(context).phim, child: Text('${b.wpm}', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: MauPhim.cua(context).chu))),
                     title: Text('${tenLoaiBai[b.loai]} · ${b.loai == LoaiBai.sach ? 'Sách' : tenMucDo[b.muc]} · ${dinhDangGiay(b.giay)}'),
                     subtitle: Text(
                       'Chính xác ${(b.chinhXac * 100).toStringAsFixed(1)}% · '
