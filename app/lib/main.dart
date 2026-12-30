@@ -9,7 +9,7 @@ const thongTinGame = ThongTinGame(
   id: 'luyen-go-phim',
   ten: 'Luyện Gõ Phím',
   moTa: 'Luyện gõ phím ngoại tuyến bằng bàn phím ảo hoặc bàn phím rời: đo WPM, độ chính xác, độ ổn định và theo dõi tiến bộ.',
-  phienBan: '1.1.0',
+  phienBan: '1.1.1',
   logo: 'assets/logo.png',
   mauNhan: Color(0xFF1B4F8F),
   trangWeb: 'game.tsumind.com/luyen-go-phim/',
