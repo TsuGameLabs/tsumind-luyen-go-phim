@@ -23,6 +23,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 30/12/2026 - Nâng cấp thêm vào bản 1.1.0 (chưa ký, chưa đăng): Thống kê tỉ lệ gõ đúng của từng phím, xem trên bản đồ phím ở mục Tiến bộ; loại bài mới "Phím hay sai" ra các từ có phím đó. Âm thanh từ gói chung. Chi tiết ở `CHANGELOG.md`.
 - 26/12/2026 - Chủ dự án xoá token `tsumind-game-bulk-redirects-tam` và gỡ project Pages `tsudev-luyen-go-phim` (pages.dev không còn trả lời).
 - 26/12/2026 - Ngừng bản máy tính Tauri (chủ dự án uỷ quyền chọn hướng): gỡ `src-tauri/`, `client/`, `desktop-web/`, `desktop.yml`,
   `packaging/package.json` + `phat-hanh.sh`; nâng bộ quy ước v13.161.2 (phiếu HD-0243 xong). Phiếu HD-0282 (`linux-packages`) huỷ;

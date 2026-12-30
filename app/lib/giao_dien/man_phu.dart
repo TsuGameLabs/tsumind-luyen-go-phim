@@ -232,6 +232,7 @@ class _ManChonBaiState extends State<ManChonBai> {
     LoaiBai.doanVan: Icons.subject_rounded,
     LoaiBai.ma: Icons.code_rounded,
     LoaiBai.sach: Icons.menu_book_rounded,
+    LoaiBai.phimSai: Icons.gps_fixed_rounded,
   };
 
   @override
@@ -292,7 +293,17 @@ class _ManChonBaiState extends State<ManChonBai> {
                     tieuDe('Nội dung'),
                     hang([loai(LoaiBai.tu), loai(LoaiBai.cau)]),
                     hang([loai(LoaiBai.doanVan), loai(LoaiBai.ma)]),
-                    hang([loai(LoaiBai.sach)]),
+                    hang([loai(LoaiBai.sach), loai(LoaiBai.phimSai)]),
+                    if (tc.loai == LoaiBai.phimSai)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(4, 2, 4, 4),
+                        child: Text(
+                          phimHaySai(tc.phim).isEmpty
+                              ? 'Chưa đủ số liệu. Luyện vài bài trước, app sẽ tìm ra phím bạn hay gõ sai.'
+                              : 'Bài gồm các từ có phím bạn hay sai: ${tenPhim(phimHaySai(tc.phim), ', ')}.',
+                          style: TextStyle(fontSize: 14, color: mau.chu),
+                        ),
+                      ),
                     if (tc.loai == LoaiBai.sach) ...[
                       tieuDe('Sách'),
                       for (final (i, s) in dsSach.indexed)
@@ -414,6 +425,39 @@ class _ManTienBoState extends State<ManTienBo> {
                     ),
                   ]),
                 ),
+                if (tc.phim.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  VungLom(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      Text('Tỉ lệ gõ đúng từng phím (%)', style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 10),
+                      _BanDoPhim(tc.phim),
+                      const SizedBox(height: 12),
+                      if (phimHaySai(tc.phim).isEmpty)
+                        Text('Chưa có phím nào sai nhiều. Luyện thêm để có số liệu rõ hơn.', style: tt.bodyMedium)
+                      else
+                        NutPhim(
+                          mau: MauPhim.vang,
+                          khiCham: () async {
+                            tc.loai = LoaiBai.phimSai;
+                            tc.luu();
+                            await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ManGo()));
+                            if (mounted) setState(() {});
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                'Luyện phím hay sai: ${tenPhim(phimHaySai(tc.phim), '  ')}',
+                                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w900, color: MauPhim.muc),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ]),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 Text('Gần đây', style: tt.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
                 for (final b in ls.reversed.take(15))
@@ -430,6 +474,52 @@ class _ManTienBoState extends State<ManTienBo> {
                   ),
               ],
             ),
+    );
+  }
+}
+
+/// Bàn phím nhỏ: mỗi phím ghi phần trăm gõ đúng; hay sai màu đỏ, khá màu vàng, vững màu thường, chưa gõ thì mờ.
+class _BanDoPhim extends StatelessWidget {
+  const _BanDoPhim(this.phim);
+  final ThongKePhim phim;
+
+  @override
+  Widget build(BuildContext context) {
+    final mau = MauPhim.cua(context);
+    Widget nut(String c) {
+      final tk = phim[c.codeUnitAt(0)];
+      final dung = tk == null || tk.$1 == 0 ? null : 1 - tk.$2 / tk.$1;
+      final (nen, chu) = switch (dung) {
+        null => (mau.phimToi, mau.chu),
+        < 0.9 => ((mau.sai, const Color(0xFF7A1414)), Colors.white),
+        < 0.97 => (MauPhim.vang, MauPhim.muc),
+        _ => (mau.phim, mau.chu),
+      };
+      return Padding(
+        padding: const EdgeInsets.all(2),
+        child: Phim(
+          cao: 50,
+          rong: 36,
+          bo: 8,
+          mau: nen,
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(c.toUpperCase(), textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 17, height: 1.1, fontWeight: FontWeight.w900, color: chu)),
+            Text(dung == null ? '-' : '${(dung * 100).floor()}', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 12, height: 1.1, fontWeight: FontWeight.w700, color: chu)),
+          ]),
+        ),
+      );
+    }
+
+    final yeu = tenPhim(phimHaySai(phim), ', ');
+    return Semantics(
+      container: true,
+      label: yeu.isEmpty ? 'Bản đồ phím: chưa có phím nào sai nhiều' : 'Bản đồ phím. Phím hay sai: $yeu',
+      excludeSemantics: true,
+      child: FittedBox(
+        child: Column(children: [
+          for (final h in const ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']) Row(mainAxisSize: MainAxisSize.min, children: h.split('').map(nut).toList()),
+        ]),
+      ),
     );
   }
 }

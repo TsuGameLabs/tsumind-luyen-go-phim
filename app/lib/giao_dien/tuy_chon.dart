@@ -39,7 +39,7 @@ class BanGhi {
   }
 }
 
-/// Tuỳ chọn riêng của Luyện Gõ Phím: bài gần nhất, chế độ chấm dấu, lịch sử 50 phiên.
+/// Tuỳ chọn riêng của Luyện Gõ Phím: bài gần nhất, chế độ chấm dấu, lịch sử 50 phiên, thống kê từng phím.
 class TuyChon {
   TuyChon._(this._kho) {
     final d = _kho.doc();
@@ -49,9 +49,19 @@ class TuyChon {
     sach = d['sach'] as int? ?? 0;
     _batBuocDau = d['bat_buoc_dau'] as bool? ?? false;
     _lichSu = [for (final m in (d['lich_su'] as List<Object?>? ?? const [])) ?BanGhi.tuMap(m)];
+    if (d['phim'] case final Map<String, Object?> p) {
+      for (final MapEntry(:key, :value) in p.entries) {
+        if (key.length != 1 || value is! List || value.length != 2) continue;
+        final g = value.first, s = value.last;
+        if (g is int && s is int && s >= 0 && g >= s) _phim[key.codeUnitAt(0)] = (g, s);
+      }
+    }
   }
 
   static const soLichSu = 50;
+
+  /// Quá số lần gõ này thì chia đôi thống kê của phím, để số liệu theo sát tay nghề hiện tại.
+  static const tranPhim = 300;
   static final _bo = Expando<TuyChon>();
 
   static TuyChon cua(NoiLuu noi) => _bo[noi] ??= TuyChon._(KhoLuu(noi: noi, tienTo: 'luyen-go-phim.tuy-chon', phienBan: 1));
@@ -63,6 +73,9 @@ class TuyChon {
   late int sach;
   late bool _batBuocDau;
   late List<BanGhi> _lichSu;
+  final ThongKePhim _phim = {};
+
+  ThongKePhim get phim => Map.unmodifiable(_phim);
 
   bool get batBuocDau => _batBuocDau;
   set batBuocDau(bool v) {
@@ -72,7 +85,12 @@ class TuyChon {
 
   List<BanGhi> get lichSu => List.unmodifiable(_lichSu);
 
-  void them(BanGhi b) {
+  void them(BanGhi b, {ThongKePhim phim = const {}}) {
+    for (final MapEntry(key: k, value: (g, s)) in phim.entries) {
+      final (g0, s0) = _phim[k] ?? (0, 0);
+      final gm = g0 + g, sm = s0 + s;
+      _phim[k] = gm > tranPhim ? (gm ~/ 2, sm ~/ 2) : (gm, sm);
+    }
     _lichSu = [..._lichSu, b];
     if (_lichSu.length > soLichSu) _lichSu = _lichSu.sublist(_lichSu.length - soLichSu);
     luu();
@@ -80,6 +98,8 @@ class TuyChon {
 
   void xoaLichSu() {
     _lichSu = [];
+    _phim.clear();
+    if (loai == LoaiBai.phimSai) loai = LoaiBai.tu;
     luu();
   }
 
@@ -89,9 +109,10 @@ class TuyChon {
         'giay': giay,
         'sach': sach,
         'bat_buoc_dau': _batBuocDau,
+        'phim': {for (final e in _phim.entries) String.fromCharCode(e.key): [e.value.$1, e.value.$2]},
         'lich_su': [for (final b in _lichSu) b.thanhMap()],
       });
 }
 
-/// Ô kỷ lục của một tổ hợp (loại, mức): 5 loại x 4 mức.
+/// Ô kỷ lục của một tổ hợp (loại, mức): 6 loại x 4 mức.
 int oKyLuc(LoaiBai loai, MucDo muc) => loai.index * MucDo.values.length + muc.index;
