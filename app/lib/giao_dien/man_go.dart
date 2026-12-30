@@ -137,7 +137,7 @@ class _ManGoState extends State<ManGo> {
         ('Ổn định', '${_phien.onDinh}%'),
         ('Thời gian', dinhDangGiay(giayDaGo)),
         if (chuY.isNotEmpty) ('Phím cần chú ý', tenPhim(chuY, '  ')),
-        ('2 sao', '≥ 95% và ≥ ${wpmMucTieu[_tc.muc]} WPM'),
+        ?mocSaoToi(sao, _tc.muc),
       ],
     );
     _dangMoHop = false;
