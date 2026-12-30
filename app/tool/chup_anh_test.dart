@@ -12,6 +12,13 @@ import 'package:tsumind_game_kit/tsumind_game_kit.dart';
 
 import 'phong_chup.dart';
 
+/// Thống kê phím mẫu: phần lớn vững, Y và K hay sai, vài phím chưa gõ.
+final phimMau = <int, (int, int)>{
+  for (final (i, c) in 'qertyuiopasdghklxcvbnm'.codeUnits.indexed) c: (90, i % 5 == 4 ? 5 : i % 3),
+  'y'.codeUnitAt(0): (60, 11),
+  'k'.codeUnitAt(0): (50, 7),
+};
+
 void main() {
   setUpAll(napPhong);
 
@@ -45,7 +52,7 @@ void main() {
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => ManGo(hatGiong: 2, bayGio: () => gio)));
     await t.pumpAndSettle();
     final mau = taoVanBan(tc.loai, tc.muc, giay: 60, ngauNhien: Random(2));
-    final go = '${mau.substring(0, 60)}x${mau.substring(61, 96)}';
+    final go = '${mau.substring(0, 62)}x${mau.substring(63, 96)}';
     await t.enterText(find.byKey(const ValueKey('o-nhap')), go);
     for (var i = 0; i < 90; i++) {
       gio = gio.add(const Duration(milliseconds: 200));
@@ -67,7 +74,7 @@ void main() {
         giay: 60,
         wpm: 14 + i + r.nextInt(5),
         chinhXac: 0.9 + i * 0.005,
-      ));
+      ), phim: i == 0 ? phimMau : const {});
     }
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManTienBo()));
     await t.pumpAndSettle();
@@ -87,6 +94,7 @@ void main() {
     for (var i = 0; i < 3; i++) {
       await SoKyLuc(n, thongTinGame.id).ghi(i, KetQuaLuot(diem: 320 - i * 40, sao: 3 - i, giay: 65, luot: 9, ngay: DateTime(2026, 12, 27)));
     }
+    TuyChon.cua(n).them(BanGhi(ngay: DateTime(2026, 12, 27), loai: LoaiBai.cau, muc: MucDo.moi, giay: 60, wpm: 24, chinhXac: 0.95), phim: phimMau);
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => man));
     await t.pumpAndSettle();
     await choAnh(t);
@@ -99,6 +107,7 @@ void main() {
   testWidgets('rs chon', (t) => raSoat(t, 'chon', const ManChonBai()));
   testWidgets('rs chon-toi-chu-2', (t) => raSoat(t, 'chon-toi-chu-2', const ManChonBai(), toi: true, chu: 2));
   testWidgets('rs go-toi', (t) => raSoat(t, 'go-toi', const ManGo(hatGiong: 1), toi: true));
+  testWidgets('rs tien-bo-toi', (t) => raSoat(t, 'tien-bo-toi', const ManTienBo(), toi: true));
 }
 
 /// Chụp có bóng đổ thật (flutter test mặc định vẽ bóng thành khối đen).

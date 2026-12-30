@@ -12,11 +12,11 @@ import 'dart:math';
 
 import 'noi_dung_sinh.dart';
 
-enum LoaiBai { tu, cau, doanVan, ma, sach }
+enum LoaiBai { tu, cau, doanVan, ma, sach, phimSai }
 
 enum MucDo { moi, trungCap, nangCao, chuyenNghiep }
 
-const tenLoaiBai = {LoaiBai.tu: 'Từ', LoaiBai.cau: 'Câu', LoaiBai.doanVan: 'Đoạn văn', LoaiBai.ma: 'Code', LoaiBai.sach: 'Sách'};
+const tenLoaiBai = {LoaiBai.tu: 'Từ', LoaiBai.cau: 'Câu', LoaiBai.doanVan: 'Đoạn văn', LoaiBai.ma: 'Code', LoaiBai.sach: 'Sách', LoaiBai.phimSai: 'Phím hay sai'};
 const tenMucDo = {MucDo.moi: 'Người mới', MucDo.trungCap: 'Trung cấp', MucDo.nangCao: 'Nâng cao', MucDo.chuyenNghiep: 'Chuyên nghiệp'};
 const _khoaLoai = {LoaiBai.tu: 'words', LoaiBai.cau: 'sentences', LoaiBai.doanVan: 'paragraphs', LoaiBai.ma: 'code'};
 const _khoaMuc = {MucDo.moi: 'beginner', MucDo.trungCap: 'intermediate', MucDo.nangCao: 'advanced', MucDo.chuyenNghiep: 'professional'};
@@ -48,35 +48,62 @@ int boDau(int ma) {
 
 bool _laKhoang(int ma) => ma == 0x20 || ma == 0x0A;
 
-/// Văn bản bài luyện đủ dài cho thời lượng (người gõ rất nhanh ~150 WPM vẫn không hết bài).
-String taoVanBan(LoaiBai loai, MucDo muc, {required int giay, Random? ngauNhien, int chiSoSach = 0}) {
+/// Số lần gõ và số lần sai của từng chữ cái (đã bỏ dấu), khoá là mã ký tự thường.
+typedef ThongKePhim = Map<int, (int go, int sai)>;
+
+bool _laChu(int ma) => ma >= 0x61 && ma <= 0x7A;
+
+/// Tối đa [soPhim] chữ cái có tỉ lệ sai cao nhất, chỉ xét phím đã gõ đủ nhiều để con số có nghĩa.
+List<int> phimHaySai(ThongKePhim tk, {int soPhim = 4, int toiThieu = 8}) {
+  final ds = tk.entries.where((e) => e.value.$1 >= toiThieu && e.value.$2 > 0).toList();
+  ds.sort((a, b) {
+    final s = (b.value.$2 / b.value.$1).compareTo(a.value.$2 / a.value.$1);
+    return s != 0 ? s : a.key - b.key;
+  });
+  return ds.take(soPhim).map((e) => e.key).toList();
+}
+
+String tenPhim(Iterable<int> ds, String noi) => ds.map((c) => String.fromCharCode(c).toUpperCase()).join(noi);
+
+/// Văn bản bài luyện đủ dài cho thời lượng (người gõ rất nhanh ~150 WPM vẫn không hết bài). Các mẩu được xáo và chỉ lặp lại khi
+/// đã dùng hết. [phimYeu]: chữ cái cần luyện cho bài "Phím hay sai"; trống thì ra từ của mức đang chọn.
+String taoVanBan(LoaiBai loai, MucDo muc, {required int giay, Random? ngauNhien, int chiSoSach = 0, List<int> phimYeu = const []}) {
   final r = ngauNhien ?? Random();
   final can = max(400, giay * 15);
   final b = StringBuffer();
+
+  // Ghép các mẩu theo thứ tự xáo; vòng sau không mở đầu bằng mẩu vừa kết thúc vòng trước.
+  void ghep(List<String> manh, String noi) {
+    String? cuoi;
+    while (b.length < can) {
+      final ds = List.of(manh);
+      ds.shuffle(r);
+      if (ds.length > 1 && ds.first == cuoi) ds.add(ds.removeAt(0));
+      for (final m in ds) {
+        if (b.length >= can) break;
+        if (b.isNotEmpty) b.write(noi);
+        b.write(m);
+        cuoi = m;
+      }
+    }
+  }
+
   switch (loai) {
     case LoaiBai.tu:
-      final tu = vanBanLuyen[_khoaLoai[loai]]![_khoaMuc[muc]]!.split(' ');
-      while (b.length < can) {
-        if (b.isNotEmpty) b.write(' ');
-        b.write(tu[r.nextInt(tu.length)]);
-      }
+      ghep(_tuCua(muc), ' ');
+    case LoaiBai.phimSai:
+      final hop = MucDo.values.expand(_tuCua).toSet().where((t) => t.codeUnits.any((c) => phimYeu.contains(boDau(c)))).toList();
+      ghep(hop.length < 6 ? _tuCua(muc) : hop, ' ');
     case LoaiBai.cau:
     case LoaiBai.doanVan:
-      final vb = vanBanLuyen[_khoaLoai[loai]]![_khoaMuc[muc]]!;
-      while (b.length < can) {
-        if (b.isNotEmpty) b.write(' ');
-        b.write(vb);
-      }
+      ghep(vanBanLuyen[_khoaLoai[loai]]![_khoaMuc[muc]]!, ' ');
     case LoaiBai.ma:
       // Bàn phím ảo không có Tab: bỏ thụt lề đầu dòng, bỏ dòng trống.
-      final dong = vanBanLuyen['code']![_khoaMuc[muc]]!.split('\n').map((d) => d.trim()).where((d) => d.isNotEmpty).join('\n');
-      while (b.length < can) {
-        if (b.isNotEmpty) b.write('\n');
-        b.write(dong);
-      }
+      final manh = vanBanLuyen['code']![_khoaMuc[muc]]!;
+      ghep(manh.map((m) => m.split('\n').map((d) => d.trim()).where((d) => d.isNotEmpty).join('\n')).toList(), '\n');
     case LoaiBai.sach:
-      final s = dsSach[chiSoSach % dsSach.length];
-      final noi = s.chuong.map((c) => c.$2).join(' ');
+      // Sách đọc theo đúng thứ tự chương.
+      final noi = dsSach[chiSoSach % dsSach.length].chuong.map((c) => c.$2).join(' ');
       while (b.length < can) {
         if (b.isNotEmpty) b.write(' ');
         b.write(noi);
@@ -84,6 +111,8 @@ String taoVanBan(LoaiBai loai, MucDo muc, {required int giay, Random? ngauNhien,
   }
   return b.toString();
 }
+
+List<String> _tuCua(MucDo m) => vanBanLuyen['words']![_khoaMuc[m]]!.expand((d) => d.split(' ')).toSet().toList();
 
 class PhienGo {
   PhienGo({required this.mau, required this.giay, this.batBuocDau = false});
@@ -97,6 +126,9 @@ class PhienGo {
   /// Ranh giới đã chốt xa nhất (số ký tự đầu đã chấm). Sửa lùi rồi gõ lại không chấm lại phần đã chấm.
   int _daChot = 0;
   int soLoi = 0;
+
+  /// Thống kê theo chữ cái của phiên này, để tìm phím hay sai.
+  final ThongKePhim theoPhim = {};
   int msDaChoi = 0;
   bool daBatDau = false;
   bool xong = false;
@@ -161,7 +193,13 @@ class PhienGo {
 
   void _chotToi(int ranh) {
     for (var i = _daChot; i < ranh; i++) {
-      if (!khop(i)) soLoi++;
+      final dung = khop(i);
+      if (!dung) soLoi++;
+      final c = boDau(mau.codeUnitAt(i));
+      if (_laChu(c)) {
+        final (g, s) = theoPhim[c] ?? (0, 0);
+        theoPhim[c] = (g + 1, s + (dung ? 0 : 1));
+      }
     }
     _daChot = max(_daChot, ranh);
   }

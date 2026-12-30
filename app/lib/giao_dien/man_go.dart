@@ -54,7 +54,7 @@ class _ManGoState extends State<ManGo> {
 
   void _batDau() {
     _phien = PhienGo(
-      mau: taoVanBan(_tc.loai, _tc.muc, giay: _tc.giay, chiSoSach: _tc.sach, ngauNhien: widget.hatGiong == null ? null : Random(widget.hatGiong)),
+      mau: taoVanBan(_tc.loai, _tc.muc, giay: _tc.giay, chiSoSach: _tc.sach, phimYeu: phimHaySai(_tc.phim), ngauNhien: widget.hatGiong == null ? null : Random(widget.hatGiong)),
       giay: _tc.giay,
       batBuocDau: _tc.batBuocDau,
     );
@@ -118,7 +118,8 @@ class _ManGoState extends State<ManGo> {
     final cx = _phien.chinhXac;
     final sao = tinhSao(wpm: wpm, chinhXac: cx, muc: _tc.muc);
     final giayDaGo = max(1, (_phien.msDaChoi / 1000).round());
-    _tc.them(BanGhi(ngay: DateTime.now(), loai: _tc.loai, muc: _tc.muc, giay: giayDaGo, wpm: wpm, chinhXac: cx));
+    _tc.them(BanGhi(ngay: DateTime.now(), loai: _tc.loai, muc: _tc.muc, giay: giayDaGo, wpm: wpm, chinhXac: cx), phim: _phien.theoPhim);
+    final chuY = phimHaySai(_phien.theoPhim, soPhim: 3, toiThieu: 3);
     final kq = KetQuaLuot(diem: wpm, sao: sao, giay: giayDaGo, luot: 100 - (cx * 100).round(), ngay: DateTime.now());
     final moi = await dv.kyLuc.ghi(oKyLuc(_tc.loai, _tc.muc), kq);
     if (!mounted) return;
@@ -135,6 +136,7 @@ class _ManGoState extends State<ManGo> {
         ('Lỗi', '${_phien.soLoi}'),
         ('Ổn định', '${_phien.onDinh}%'),
         ('Thời gian', dinhDangGiay(giayDaGo)),
+        if (chuY.isNotEmpty) ('Phím cần chú ý', tenPhim(chuY, '  ')),
         ('2 sao', '≥ 95% và ≥ ${wpmMucTieu[_tc.muc]} WPM'),
       ],
     );

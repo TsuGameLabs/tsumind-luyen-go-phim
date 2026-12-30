@@ -6,6 +6,11 @@
 
 ## [1.1.0] - chờ ký và đăng
 
+### Thêm
+- Thống kê tỉ lệ gõ đúng của từng phím, xem trên bản đồ phím ở mục Tiến bộ; loại bài mới "Phím hay sai" ra các từ có phím đó.
+- Nội dung nhiều hơn hẳn: 56 câu, 14 đoạn văn, hơn 250 từ và thêm mẫu mã; mỗi lần ra bài một thứ tự khác, không lặp câu trước khi dùng hết.
+- Bộ âm thanh riêng tự tổng hợp cho chạm, đúng, sai, thắng thay tiếng "tách" của hệ thống; tắt được trong Cài đặt.
+
 ### Đổi
 - Giao diện riêng (phiếu game-kit BG-0043): bàn phím cơ. Tên app ghép bằng phím tự gõ một lần, mọi lựa chọn là phím nổi bấm xuống được.
 - Khi gõ: hàng phím cho biết phím kế tiếp (vàng) và phím gõ sai (đỏ, gạch ngang). Văn bản mẫu giữ nguyên dòng, dòng đang gõ luôn ở hàng thứ hai, không nhảy chỗ sau mỗi phím.

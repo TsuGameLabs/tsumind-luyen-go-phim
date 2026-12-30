@@ -35,6 +35,8 @@ void main() {
     await t.scrollUntilVisible(find.text('30 giây'), 80, scrollable: find.byType(Scrollable).first);
     await t.tap(find.text('30 giây'));
     await t.scrollUntilVisible(find.text('Bắt buộc gõ dấu tiếng Việt'), 80, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(find.text('Bắt buộc gõ dấu tiếng Việt'));
+    await t.pumpAndSettle();
     await t.tap(find.text('Bắt buộc gõ dấu tiếng Việt'));
     await t.pumpAndSettle();
     final tc = TuyChon.cua(n);
@@ -123,6 +125,26 @@ void main() {
       });
     }
   }
+
+  testWidgets('tiến bộ: bản đồ phím và nút luyện đúng phím hay sai', (t) async {
+    final n = noiDaXemHuongDan();
+    TuyChon.cua(n).them(
+      BanGhi(ngay: DateTime(2026), loai: LoaiBai.cau, muc: MucDo.moi, giay: 60, wpm: 20, chinhXac: 0.9),
+      phim: {'k'.codeUnitAt(0): (20, 6), 'a'.codeUnitAt(0): (40, 0)},
+    );
+    await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManTienBo()));
+    await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.text('Luyện phím hay sai: K'), 200);
+    expect(find.bySemanticsLabel('Bản đồ phím. Phím hay sai: K'), findsOneWidget);
+    await t.ensureVisible(find.text('Luyện phím hay sai: K'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Luyện phím hay sai: K'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const ValueKey('o-nhap')), findsOneWidget);
+    expect(TuyChon.cua(n).loai, LoaiBai.phimSai);
+    await t.pumpWidget(const SizedBox());
+  });
 
   testWidgets('giảm chuyển động: màn chính hiện đủ ngay, không chờ hoạt ảnh', (t) async {
     final n = noiDaXemHuongDan();

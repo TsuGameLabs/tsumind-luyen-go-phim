@@ -127,4 +127,27 @@ void main() {
     }
     expect(p.onDinh, greaterThanOrEqualTo(90));
   });
+
+  test('câu: không lặp câu nào trước khi dùng hết danh sách, mỗi lần ra bài một khác', () {
+    for (final (khoa, muc) in const [('beginner', MucDo.moi), ('intermediate', MucDo.trungCap), ('advanced', MucDo.nangCao), ('professional', MucDo.chuyenNghiep)]) {
+      final vb = taoVanBan(LoaiBai.cau, muc, giay: 30, ngauNhien: Random(1));
+      for (final c in vanBanLuyen['sentences']![khoa]!) {
+        expect(c.allMatches(vb).length, lessThanOrEqualTo(1), reason: c);
+      }
+    }
+    expect(taoVanBan(LoaiBai.cau, MucDo.moi, giay: 30, ngauNhien: Random(1)), isNot(taoVanBan(LoaiBai.cau, MucDo.moi, giay: 30, ngauNhien: Random(2))));
+  });
+
+  test('thống kê phím: bỏ dấu, đếm sai, tìm phím hay sai, ra bài đúng phím', () {
+    final d = 'd'.codeUnitAt(0);
+    final p = PhienGo(mau: 'đi đi đi gà gà ', giay: 30)..capNhat('di xi xi ga ga ');
+    expect(p.theoPhim[d], (3, 2));
+    expect(p.theoPhim['g'.codeUnitAt(0)], (2, 0));
+    expect(phimHaySai(p.theoPhim, toiThieu: 2), [d]);
+    expect(phimHaySai(p.theoPhim), isEmpty, reason: 'chưa gõ đủ nhiều');
+    final vb = taoVanBan(LoaiBai.phimSai, MucDo.moi, giay: 60, ngauNhien: Random(1), phimYeu: [d]);
+    for (final t in vb.split(' ')) {
+      expect(t.codeUnits.map(boDau), contains(d), reason: t);
+    }
+  });
 }
