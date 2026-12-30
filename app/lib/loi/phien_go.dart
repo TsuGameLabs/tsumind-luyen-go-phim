@@ -33,6 +33,13 @@ int tinhSao({required int wpm, required double chinhXac, required MucDo muc}) {
   return chinhXac >= 0.9 && wpm > 0 ? 1 : 0;
 }
 
+/// Mốc sao kế tiếp để hiện ở hộp kết quả; đã đủ ba sao thì không còn mốc.
+(String, String)? mocSaoToi(int sao, MucDo muc) {
+  final t = wpmMucTieu[muc]!;
+  if (sao >= 3) return null;
+  return sao == 2 ? ('3 sao', '≥ 98% và ≥ ${(t * 1.5).ceil()} WPM') : ('2 sao', '≥ 95% và ≥ $t WPM');
+}
+
 const _coDau = 'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ'
     'ÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ';
 const _khongDau = 'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd'

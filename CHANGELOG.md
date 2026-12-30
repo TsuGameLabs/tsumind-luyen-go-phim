@@ -19,6 +19,8 @@
 
 ### Sửa
 - Chế độ Tối: chữ và nút màu nhấn đạt tương phản 4,5:1. Cỡ chữ hệ thống 2,0 không còn tràn, kể cả khi bàn phím ảo mở.
+- Gõ bằng bàn phím rời: không còn viền xanh của hệ thống quanh màn hình.
+- Hộp kết quả ghi mốc sao kế tiếp (2 sao, rồi 3 sao); đã đủ ba sao thì không nhắc mốc nữa.
 
 ### Gỡ bỏ
 - Bản máy tính Tauri (26/12/2026): gỡ `src-tauri/`, `client/`, `desktop-web/`, `.github/workflows/desktop.yml`, `packaging/package.json`,
