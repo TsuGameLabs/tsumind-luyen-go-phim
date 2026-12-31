@@ -92,7 +92,9 @@ class _ManChinhState extends State<ManChinh> with SingleTickerProviderStateMixin
               const SizedBox(height: 6),
               Row(children: [
                 SoManHinh(nhan: 'Số phiên', so: '${ls.length}'),
+                const SizedBox(width: 8),
                 SoManHinh(nhan: 'WPM gần nhất', so: '${ls.last.wpm}'),
+                const SizedBox(width: 8),
                 SoManHinh(nhan: 'WPM tốt nhất', so: '${ls.map((b) => b.wpm).reduce(max)}'),
               ]),
             ],
@@ -102,6 +104,7 @@ class _ManChinhState extends State<ManChinh> with SingleTickerProviderStateMixin
         NutPhim(
           mau: MauPhim.vang,
           cao: 78,
+          tuTieuDiem: true,
           khiCham: () => _sang(const ManGo()),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 14),
@@ -130,13 +133,22 @@ class _ManChinhState extends State<ManChinh> with SingleTickerProviderStateMixin
       body: SafeArea(
         child: LayoutBuilder(builder: (context, k) {
           if (k.maxWidth > k.maxHeight) {
-            return Padding(
-              padding: const EdgeInsets.all(24),
-              child: Row(children: [
-                Expanded(child: Padding(padding: const EdgeInsets.all(16), child: ten)),
-                const SizedBox(width: 32),
-                Expanded(child: Center(child: SingleChildScrollView(child: Column(children: [dau, const SizedBox(height: 24), nut])))),
-              ]),
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1200),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Row(children: [
+                    Expanded(child: Padding(padding: EdgeInsets.all(k.maxWidth < 800 ? 0 : 16), child: ten)),
+                    const SizedBox(width: 32),
+                    Expanded(
+                      child: Center(
+                        child: SingleChildScrollView(clipBehavior: Clip.none, child: Column(children: [dau, const SizedBox(height: 24), nut])),
+                      ),
+                    ),
+                  ]),
+                ),
+              ),
             );
           }
           return CustomScrollView(slivers: [
@@ -342,6 +354,7 @@ class _ManChonBaiState extends State<ManChonBai> {
                     child: NutPhim(
                       mau: MauPhim.vang,
                       cao: 64,
+                      tuTieuDiem: true,
                       khiCham: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => const ManGo())),
                       child: const Row(mainAxisSize: MainAxisSize.min, children: [
                         Text('Bắt đầu', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: MauPhim.muc)),
@@ -400,7 +413,8 @@ class _ManTienBoState extends State<ManTienBo> {
       body: ls.isEmpty
           ? Center(child: Text('Chưa có phiên nào - luyện một bài để xem tiến bộ', style: tt.bodyLarge, textAlign: TextAlign.center))
           : ListView(
-              padding: const EdgeInsets.all(16),
+              // Cửa sổ rộng: nội dung giữa màn, không rộng quá 860 dp.
+              padding: EdgeInsets.symmetric(vertical: 16, horizontal: max(16, (MediaQuery.sizeOf(context).width - 860) / 2)),
               children: [
                 VungLom(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

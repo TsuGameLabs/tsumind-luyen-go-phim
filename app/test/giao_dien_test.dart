@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:luyen_go_phim/giao_dien/ban_phim.dart';
 import 'package:luyen_go_phim/giao_dien/man_go.dart';
@@ -16,8 +17,15 @@ NoiLuuBoNho noiDaXemHuongDan() {
   return n;
 }
 
+/// Vùng vẽ nhỏ nhất của cửa sổ, khớp `kMinWidth`, `kMinHeight` trong `windows/runner/win32_window.cpp`.
+const cuaSoNhoNhat = Size(640, 520);
+
+/// App chỉ chạy trên Windows: mọi test giao diện chạy với nền tảng Windows (phím tắt, tiêu điểm, cỡ nút).
+void thu(String ten, WidgetTesterCallback f) =>
+    testWidgets(ten, f, variant: const TargetPlatformVariant(<TargetPlatform>{TargetPlatform.windows}));
+
 void main() {
-  testWidgets('màn chính: tên app, nút luyện, nút phụ', (t) async {
+  thu('màn chính: tên app, nút luyện, nút phụ', (t) async {
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noiDaXemHuongDan(), manDau: (_) => const ManChinh()));
     await t.pumpAndSettle();
     expect(find.bySemanticsLabel('Luyện Gõ Phím'), findsOneWidget);
@@ -26,7 +34,7 @@ void main() {
     expect(find.text('Tiến bộ'), findsOneWidget);
   });
 
-  testWidgets('chọn bài: đổi loại, mức, thời lượng, chế độ dấu được lưu', (t) async {
+  thu('chọn bài: đổi loại, mức, thời lượng, chế độ dấu được lưu', (t) async {
     final n = noiDaXemHuongDan();
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManChonBai()));
     await t.pumpAndSettle();
@@ -46,13 +54,11 @@ void main() {
     expect(tc.batBuocDau, isTrue);
   });
 
-  testWidgets('bàn phím ảo mở, chữ 2,0: vẫn thấy dòng đang gõ và phím kế tiếp', (t) async {
+  thu('cửa sổ nhỏ nhất, chữ 2,0: vẫn thấy dòng đang gõ và phím kế tiếp', (t) async {
     addTearDown(t.view.reset);
     addTearDown(t.platformDispatcher.clearAllTestValues);
     t.view.devicePixelRatio = 1;
-    t.view.physicalSize = const Size(375, 667);
-    t.view.padding = const FakeViewPadding(top: 24);
-    t.view.viewInsets = const FakeViewPadding(bottom: 260);
+    t.view.physicalSize = cuaSoNhoNhat;
     t.platformDispatcher.textScaleFactorTestValue = 2;
     final n = noiDaXemHuongDan();
     final tc = TuyChon.cua(n);
@@ -64,23 +70,23 @@ void main() {
     await t.pump();
     expect(t.takeException(), isNull);
     expect(find.bySemanticsLabel(RegExp('^Phím kế tiếp: ')), findsOneWidget);
-    // Ký tự đang gõ được tô nền vàng, nằm trên bàn phím ảo, không mang kiểu chữ lỗi mặc định (gạch chân vàng).
+    // Ký tự đang gõ được tô nền vàng, nằm trong cửa sổ, không mang kiểu chữ lỗi mặc định (gạch chân vàng).
     var thay = false;
     for (final e in find.byWidgetPredicate((w) => w is Text && w.textSpan != null).evaluate()) {
       (e.widget as Text).textSpan!.visitChildren((sp) {
         if (sp is TextSpan && sp.style?.backgroundColor == MauPhim.vang.$1) {
           thay = true;
           expect(sp.style?.decoration, isNot(TextDecoration.underline));
-          expect(t.getRect(find.byWidget(e.widget)).bottom, lessThan(667 - 260));
+          expect(t.getRect(find.byWidget(e.widget)).bottom, lessThan(cuaSoNhoNhat.height));
         }
         return true;
       });
     }
     expect(thay, isTrue);
-    expect(t.getRect(find.byKey(const ValueKey('phim-101'))).bottom, lessThan(667 - 260));
+    expect(t.getRect(find.byKey(const ValueKey('phim-101'))).bottom, lessThan(cuaSoNhoNhat.height));
   });
 
-  testWidgets('gõ hết thời gian: kết quả, lưu lịch sử và kỷ lục', (t) async {
+  thu('gõ hết thời gian: kết quả, lưu lịch sử và kỷ lục', (t) async {
     final n = noiDaXemHuongDan();
     final tc = TuyChon.cua(n)..giay = 30;
     var gio = DateTime(2026, 12, 25, 8);
@@ -101,13 +107,12 @@ void main() {
     expect(SoKyLuc(n, thongTinGame.id).tot(oKyLuc(tc.loai, tc.muc))?.diem, 16);
   });
 
-  // Cổng ADR-0002 mục 3.3: 4,7 inch, máy tính bảng dọc/ngang, cỡ chữ hệ thống 1,3 và 2,0, Sáng/Tối.
-  for (final (ten, co) in const [('4,7 inch', Size(375, 667)), ('nhỏ 320', Size(320, 568)), ('dài', Size(412, 915)), ('bảng dọc', Size(800, 1280)), ('bảng ngang', Size(1280, 800))]) {
+  // Cỡ cửa sổ máy tính (trừ thanh tiêu đề): nhỏ nhất cho phép, mặc định, nửa màn hình, toàn màn; cỡ chữ Windows 1,0/1,3/2,0; Sáng/Tối.
+  for (final (ten, co) in const [('nhỏ nhất', cuaSoNhoNhat), ('mặc định', Size(1100, 720)), ('nửa màn Full HD', Size(960, 1040)), ('laptop', Size(1366, 728)), ('toàn màn Full HD', Size(1920, 1040))]) {
     for (final chu in const [1.0, 1.3, 2.0]) {
-      testWidgets('không tràn: $ten, chữ $chu', (t) async {
+      thu('không tràn: $ten, chữ $chu', (t) async {
         t.view.devicePixelRatio = 1;
         t.view.physicalSize = co;
-        t.view.padding = const FakeViewPadding(top: 24, bottom: 24);
         t.platformDispatcher.textScaleFactorTestValue = chu;
         t.platformDispatcher.platformBrightnessTestValue = chu == 1.3 ? Brightness.dark : Brightness.light;
         addTearDown(t.view.reset);
@@ -118,15 +123,14 @@ void main() {
           await t.pumpWidget(UngDungGame(key: UniqueKey(), thongTin: thongTinGame, noi: n, manDau: (_) => man));
           await t.pumpAndSettle();
           expect(t.takeException(), isNull, reason: '${man.runtimeType}');
-          // Màn 320 dp nhỏ hơn mức hỗ trợ (4,7 inch): chỉ cần không tràn.
-          if (co.width >= 360) await expectLater(t, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(t, meetsGuideline(androidTapTargetGuideline));
           await expectLater(t, meetsGuideline(labeledTapTargetGuideline));
         }
       });
     }
   }
 
-  testWidgets('tiến bộ: bản đồ phím và nút luyện đúng phím hay sai', (t) async {
+  thu('tiến bộ: bản đồ phím và nút luyện đúng phím hay sai', (t) async {
     final n = noiDaXemHuongDan();
     TuyChon.cua(n).them(
       BanGhi(ngay: DateTime(2026), loai: LoaiBai.cau, muc: MucDo.moi, giay: 60, wpm: 20, chinhXac: 0.9),
@@ -146,7 +150,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
   });
 
-  testWidgets('giảm chuyển động: màn chính hiện đủ ngay, không chờ hoạt ảnh', (t) async {
+  thu('giảm chuyển động: màn chính hiện đủ ngay, không chờ hoạt ảnh', (t) async {
     final n = noiDaXemHuongDan();
     CaiDat(n, thongTinGame.id).giamChuyenDong = true;
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManChinh()));
@@ -155,13 +159,56 @@ void main() {
     expect(t.binding.hasScheduledFrame, isFalse);
   });
 
-  testWidgets('màn 384x592: nút chơi thấy ngay, không phải cuộn', (t) async {
+  thu('cửa sổ nhỏ nhất: nút chính và nút phụ thấy ngay, không phải cuộn', (t) async {
     t.view.devicePixelRatio = 1;
-    t.view.physicalSize = const Size(384, 592);
-    t.view.padding = const FakeViewPadding(top: 24);
+    t.view.physicalSize = cuaSoNhoNhat;
     addTearDown(t.view.reset);
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noiDaXemHuongDan(), manDau: (_) => const ManChinh()));
     await t.pumpAndSettle();
-    expect(t.getRect(find.text('Tiến bộ')).bottom, lessThanOrEqualTo(592));
+    expect(t.getRect(find.text('Tiến bộ')).bottom, lessThanOrEqualTo(cuaSoNhoNhat.height));
+  });
+
+  thu('chỉ dùng bàn phím: Enter bắt đầu, F5 bài mới, Esc tạm dừng rồi gõ tiếp, Esc về màn chính', (t) async {
+    final n = noiDaXemHuongDan();
+    final oNhap = find.byKey(const ValueKey('o-nhap'));
+    String chu() => t.widget<TextField>(oNhap).controller!.text;
+    bool coTieuDiem() => t.widget<TextField>(oNhap).focusNode!.hasFocus;
+    await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManChinh()));
+    await t.pumpAndSettle();
+    // Nút chính nhận tiêu điểm sẵn và có vòng viền cho biết Enter sẽ bấm nút nào.
+    expect(find.byKey(const ValueKey('vien-tieu-diem')), findsOneWidget);
+    await t.sendKeyEvent(LogicalKeyboardKey.enter);
+    await t.pumpAndSettle();
+    expect(oNhap, findsOneWidget);
+    expect(coTieuDiem(), isTrue);
+
+    await t.enterText(oNhap, 'abc');
+    await t.pump();
+    // Enter ở bài một dòng không làm mất tiêu điểm.
+    await t.testTextInput.receiveAction(TextInputAction.done);
+    await t.pump();
+    expect(coTieuDiem(), isTrue);
+
+    await t.sendKeyEvent(LogicalKeyboardKey.escape);
+    await t.pumpAndSettle();
+    expect(find.text('Tạm dừng'), findsOneWidget);
+    await t.sendKeyEvent(LogicalKeyboardKey.escape);
+    await t.pumpAndSettle();
+    expect(find.text('Tạm dừng'), findsNothing);
+    expect(chu(), 'abc');
+    expect(coTieuDiem(), isTrue);
+    // Con trỏ ở cuối, không bôi đen: phím kế tiếp nối vào chứ không xoá phần đã gõ.
+    expect(t.widget<TextField>(oNhap).controller!.selection, const TextSelection.collapsed(offset: 3));
+
+    await t.sendKeyEvent(LogicalKeyboardKey.f5);
+    await t.pumpAndSettle();
+    expect(chu(), '');
+    expect(coTieuDiem(), isTrue);
+    expect(TuyChon.cua(n).lichSu, isEmpty);
+
+    await t.sendKeyEvent(LogicalKeyboardKey.escape);
+    await t.pumpAndSettle();
+    expect(oNhap, findsNothing);
+    expect(find.text('Bắt đầu luyện'), findsOneWidget);
   });
 }

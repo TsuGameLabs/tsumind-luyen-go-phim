@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tsumind_game_kit/tsumind_game_kit.dart';
 
@@ -71,12 +70,14 @@ class Phim extends StatelessWidget {
   }
 }
 
-/// Phím bấm được: hạ xuống theo ngón tay. [chon] giữ phím ở thế đã nhấn (lựa chọn đang bật).
+/// Phím bấm được: hạ xuống khi nhấn chuột, có vòng viền khi đang có tiêu điểm bàn phím (Tab), Enter hoặc phím cách để bấm.
+/// [chon] giữ phím ở thế đã nhấn (lựa chọn đang bật); [tuTieuDiem]: nhận tiêu điểm ngay khi mở màn.
 class NutPhim extends StatefulWidget {
-  const NutPhim({super.key, required this.child, required this.mau, required this.khiCham, this.chon, this.cao = 56});
+  const NutPhim({super.key, required this.child, required this.mau, required this.khiCham, this.chon, this.cao = 56, this.tuTieuDiem = false});
   final Widget child;
   final (Color, Color) mau;
   final VoidCallback khiCham;
+  final bool tuTieuDiem;
   final bool? chon;
   final double cao;
 
@@ -86,6 +87,7 @@ class NutPhim extends StatefulWidget {
 
 class _NutPhimState extends State<NutPhim> {
   bool _an = false;
+  bool _vien = false;
 
   void _dat(bool v) {
     if (_an != v) setState(() => _an = v);
@@ -97,7 +99,9 @@ class _NutPhimState extends State<NutPhim> {
           button: true,
           selected: widget.chon,
           child: FocusableActionDetector(
+            autofocus: widget.tuTieuDiem,
             mouseCursor: SystemMouseCursors.click,
+            onShowFocusHighlight: (v) => setState(() => _vien = v),
             actions: {
               ActivateIntent: CallbackAction<ActivateIntent>(onInvoke: (_) {
                 widget.khiCham();
@@ -113,7 +117,26 @@ class _NutPhimState extends State<NutPhim> {
                 DichVuGame.cua(context).phanHoi.cham();
                 widget.khiCham();
               },
-              child: Phim(mau: widget.mau, nhan: _an || (widget.chon ?? false), cao: widget.cao, child: widget.child),
+              child: Stack(
+                clipBehavior: Clip.none,
+                fit: StackFit.passthrough,
+                children: [
+                  Phim(mau: widget.mau, nhan: _an || (widget.chon ?? false), cao: widget.cao, child: widget.child),
+                  if (_vien)
+                    Positioned.fill(
+                      left: -4,
+                      top: -4,
+                      right: -4,
+                      bottom: -4,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          key: const ValueKey('vien-tieu-diem'),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), border: Border.all(color: MauPhim.cua(context).chu, width: 2.5)),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
@@ -167,9 +190,5 @@ class VoMay extends StatelessWidget {
   final Widget body;
 
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: (Theme.of(context).brightness == Brightness.light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light)
-            .copyWith(statusBarColor: Colors.transparent),
-        child: Scaffold(backgroundColor: MauPhim.cua(context).vo, appBar: appBar, body: body),
-      );
+  Widget build(BuildContext context) => Scaffold(backgroundColor: MauPhim.cua(context).vo, appBar: appBar, body: body);
 }

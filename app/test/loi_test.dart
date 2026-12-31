@@ -101,14 +101,14 @@ void main() {
   test('sao theo chính xác và WPM mục tiêu của mức', () {
     expect(tinhSao(wpm: 10, chinhXac: 0.85, muc: MucDo.moi), 0);
     expect(tinhSao(wpm: 10, chinhXac: 0.92, muc: MucDo.moi), 1);
-    expect(tinhSao(wpm: 15, chinhXac: 0.96, muc: MucDo.moi), 2);
-    expect(tinhSao(wpm: 23, chinhXac: 0.99, muc: MucDo.moi), 3);
-    expect(tinhSao(wpm: 23, chinhXac: 0.99, muc: MucDo.chuyenNghiep), 1);
+    expect(tinhSao(wpm: 20, chinhXac: 0.96, muc: MucDo.moi), 2);
+    expect(tinhSao(wpm: 30, chinhXac: 0.99, muc: MucDo.moi), 3);
+    expect(tinhSao(wpm: 30, chinhXac: 0.99, muc: MucDo.chuyenNghiep), 1);
   });
 
   test('mốc sao kế tiếp khớp cách tính sao, đủ ba sao thì không còn mốc', () {
-    expect(mocSaoToi(1, MucDo.moi), ('2 sao', '≥ 95% và ≥ 15 WPM'));
-    expect(mocSaoToi(2, MucDo.moi), ('3 sao', '≥ 98% và ≥ 23 WPM'));
+    expect(mocSaoToi(1, MucDo.moi), ('2 sao', '≥ 95% và ≥ 20 WPM'));
+    expect(mocSaoToi(2, MucDo.moi), ('3 sao', '≥ 98% và ≥ 30 WPM'));
     expect(mocSaoToi(3, MucDo.moi), isNull);
   });
 

@@ -2,30 +2,32 @@
   "v": 1,
   "product": "luyen-go-phim",
   "channels": [
-    "github"
+    "windows"
   ],
   "platforms": [
-    "android"
+    "windows"
   ],
   "update_gate": {
-    "since": "1.1.1",
+    "since": "1.2.0",
     "test": "app/goi/tsumind_game_kit/test/cap_nhat_test.dart",
     "badge": {
       "na": "Game không có thanh tiêu đề/menu để ghép huy hiệu; bản cũ bị khoá hẳn bằng modal (mục 2.2), không có trạng thái chấm than"
     },
-    "silent_test": "app/goi/tsumind_game_kit/test/cap_nhat_test.dart",
+    "silent_test": "app/goi/tsumind_game_kit/test/may_cai_windows_test.dart",
     "no_skip_test": {
       "test": "app/goi/tsumind_game_kit/test/cap_nhat_test.dart",
       "case": "có bản mới: khoá, không có nút bỏ qua, đúng câu chữ, game bị gỡ khỏi cây"
     },
-    "unofficial_test": "app/goi/tsumind_game_kit/test/cap_nhat_test.dart",
+    "unofficial_test": {
+      "na": "Bộ cài và exe chưa ký Authenticode nên app không có chữ ký để tự so; trang tải công bố SHA-256, gói cập nhật kiểm chữ ký Ed25519 và SHA-256 trước khi cài (docs/PLAN.md Phase G9)"
+    },
     "relaunch": {
-      "test": "app/goi/tsumind_game_kit/test/mo_lai_test.dart",
-      "device_check": "31/12/2026 - máy ảo Android 16, bản thử Luyện Gõ Phím 1.1.1 lên 1.1.2 (mã chung của 5 game, tải giả lập từ tệp trên máy): hệ điều hành chặn tự mở, thông báo 'Đã cập nhật - Chạm để mở lại' hiện và chạm vào mở đúng bản mới. Chưa thử trên máy thật"
+      "test": "packaging/windows/kiem-bo-cai.ps1",
+      "device_check": "01/01/2027 - máy GitHub Windows Server 2025 (windows.yml): bộ cài /CAPNHAT=1 chờ app thoát, cài im lặng, mở lại đúng một lần. Chưa thử trên máy người dùng thật"
     }
   },
   "legacy_mechanism": null,
-  "install_scope": "sandbox",
+  "install_scope": "per-user",
   "silent_update": true,
   "version_raise": {
     "environment": "versions",
