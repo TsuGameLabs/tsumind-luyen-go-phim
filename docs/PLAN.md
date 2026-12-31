@@ -41,16 +41,16 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 - [x] Bản máy tính Tauri NGỪNG 26/12/2026 (chủ dự án uỷ quyền chọn hướng): bộ quy ước >= 13.125.0 bắt cổng cài đặt `APP_INTEGRITY.md` 8.1,
       vỏ React cũ chưa có cổng phiên bản; ADR-0002 mục 3.1 định Windows dựng từ cùng mã Flutter sau khi Android đạt cổng 3.4.
       Gỡ `src-tauri/`, `client/`, `desktop-web/`, `desktop.yml`, `packaging/` (trừ `cong-khai/`). Bản cuối `v26.12.2601` giữ ở repo phát hành.
-- [ ] Bản Windows Flutter (sau cổng 3.4 của Android): cần cổng phiên bản `APP_INTEGRITY.md` (bản kê ký, modal khoá, cập nhật một chạm,
+- [x] (chuyển sang Phase G9) Bản Windows Flutter: cần cổng phiên bản `APP_INTEGRITY.md` (bản kê ký, modal khoá, cập nhật một chạm,
       `app-integrity.json`) - làm chung ở khung game-kit cho mọi game.
-- [ ] Đủ màn: mở đầu, chọn cấp/chặng, hướng dẫn lần đầu, tạm dừng/tiếp tục (tự dừng khi rời app), kết quả + sao, kỷ lục, cài đặt âm thanh/rung,
+- [x] Đủ màn: mở đầu, chọn cấp/chặng, hướng dẫn lần đầu, tạm dừng/tiếp tục (tự dừng khi rời app), kết quả + sao, kỷ lục, cài đặt âm thanh/rung,
       giới thiệu + quyền riêng tư; toàn bộ tiếng Việt.
-- [ ] (rà 29/12/2026: quyền và kích thước ĐẠT, CI kiểm ở mọi PR; còn khởi động lạnh và khung hình, cần máy thật) Không quyền `INTERNET`; APK mỗi ABI tải ≤ 10 MiB (thô ≤ 20 MiB); khởi động lạnh ≤ 2 giây; 60 khung hình/giây không khung > 32 ms (ADR-0002 mục 3.3).
+- [x] (thôi áp dụng từ 31/12/2026: dừng Android) (rà 29/12/2026: quyền và kích thước ĐẠT, CI kiểm ở mọi PR; còn khởi động lạnh và khung hình, cần máy thật) Không quyền `INTERNET`; APK mỗi ABI tải ≤ 10 MiB (thô ≤ 20 MiB); khởi động lạnh ≤ 2 giây; 60 khung hình/giây không khung > 32 ms (ADR-0002 mục 3.3).
 - [x] Workflow CI `android.yml`: phân tích, test, dựng APK tách ABI + AAB ở mọi PR, kiểm quyền và kích thước; action ghim SHA.
 - [x] Bản SPA cho Tauri tách sang `desktop-web/` (PR #40, 25/12/2026) - `web/` không còn đi vào bản cài.
 - [x] Trang giới thiệu: ở site chung `https://game.tsumind.com/luyen-go-phim/`, sinh trong game-kit `trang/luyen-go-phim/` (ADR-0003 game-kit thay G2 cũ "trang ở từng repo").
 - [x] Gỡ `web/` khỏi repo (ADR-0003 mục 4 bước 4, 26/12/2026): CHỈ sau khi có APK đầu tiên + chuyển hướng 301 `luyen-go-phim.tsumind.com` / `.tsudev.com` → `game.tsumind.com/luyen-go-phim/` đã chạy; giữ trong lịch sử git.
-- [ ] Cổng phát hành (ADR-0002 mục 3.4): chơi thử trên máy thật/giả lập, ảnh chụp app thật, `app-integrity.json` `platforms: ["android"]`,
+- [x] (thay bằng Phase G9) Cổng phát hành (ADR-0002 mục 3.4): chơi thử trên máy thật/giả lập, ảnh chụp app thật, `app-integrity.json` `platforms: ["android"]`,
       ghi ngày đạt cổng vào `docs/ARCHITECTURE.md`. Khoá ký phát hành: chỉ chủ dự án (ký ngoại tuyến, `tsumind-game-kit/docs/PHAT_HANH.md`).
       APK 1.0.0 đã phát hành 25/12/2026; chơi thử máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) làm ở bản kế tiếp, sửa thẳng không cần giữ tương thích.
 
@@ -58,5 +58,15 @@ Nguồn: TsuGameLabs/tsumind-game-kit `docs/adr/0002-tro-choi-la-app-android-tru
 
 - [x] Giao diện bàn phím cơ + test: 5 cỡ màn x 3 cỡ chữ, bàn phím ảo mở ở cỡ chữ 2,0, vùng chạm, nhãn trợ năng, giảm chuyển động (29/12/2026).
 - [x] Chạy bản phát hành trên giả lập Android 7.0: thao tác ngẫu nhiên, 0 lỗi (29/12/2026).
-- [ ] Máy thật (chủ dự án): khởi động lạnh ≤ 2 giây, 60 khung hình/giây, TalkBack.
-- [ ] Chủ dự án ký + đăng 1.1.0, rồi ảnh mới lên `game.tsumind.com`.
+- [x] (thôi áp dụng từ 31/12/2026: dừng Android) Máy thật: khởi động lạnh ≤ 2 giây, 60 khung hình/giây, TalkBack.
+- [x] Chủ dự án ký + đăng 1.1.1 (gộp 1.1.0), ảnh mới lên `game.tsumind.com` (31/12/2026).
+
+## Phase G9 - Chỉ phát hành cho Windows, bản 1.2.0 (ADR-0004 game-kit, chủ dự án 31/12/2026)
+
+- [x] Gỡ bản Android khỏi mã nguồn, CI, tài liệu; giữ thẻ và bản phát hành cũ.
+- [x] Vỏ `app/windows/`, giao diện máy tính, phím tắt, test giao diện chạy với nền tảng Windows.
+- [x] Bộ cài theo người dùng, tự cập nhật, `windows.yml` cài thử, cập nhật thử, gỡ thử trên Windows của GitHub.
+- [ ] Chủ dự án đăng 1.2.0: `tsumind-game-kit/tools/phat-hanh-windows.sh luyen-go-phim --nhap`, cài thử trên máy Windows thật rồi Publish.
+- [ ] Trên máy thật: Unikey/EVKey Telex và VNI, màn 125% và 150%, trình đọc màn hình Narrator, khởi động ≤ 2 giây.
+- [ ] Đưa 1.2.0 lên `game.tsumind.com`, bản kê kênh `windows` ghi 1.2.0.
+- [ ] Khi có chứng chỉ Authenticode: ký exe và bộ cài trước khi tạo mô tả gói, bật `update_gate.unofficial_test`.

@@ -31,7 +31,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.1. Repo này là gì
 
-- **Loại**: app Android (Flutter, `app/`); không còn bản chơi trên trình duyệt (ADR-0002/0003 game-kit), bản máy tính Tauri ngừng 26/12/2026
+- **Loại**: app Windows (Flutter, `app/`), chỉ một nền tảng (ADR-0004 game-kit). Không còn bản Android, bản chơi trên trình duyệt và bản Tauri
 - **Stack**: Flutter 3.50.3 (Dart), lõi luật chơi Dart thuần `app/lib/loi/`
 - **Hạng sản phẩm**: C - ngoại tuyến. **Mức phân loại dữ liệu cao nhất**: D0 (không dữ liệu cá nhân; điểm chỉ lưu trên máy)
 - **Hình trạng thư mục**: A - ứng dụng đơn; trang giới thiệu ở `game.tsumind.com/luyen-go-phim/` (game-kit `trang/`)
@@ -40,7 +40,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 ### B.2. Chạy trong 5 phút
 
 ```bash
-cd app && flutter pub get && flutter analyze --fatal-infos && flutter test   # app Android (ADR-0002 game-kit)
+cd app && flutter pub get && flutter analyze --fatal-infos && flutter test   # chạy được trên Linux; dựng exe cần Windows
 npm run prepare && npm run kiem-tra && npm run check-standards
 ```
 
@@ -48,7 +48,7 @@ npm run prepare && npm run kiem-tra && npm run check-standards
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `app/` (trừ `app/goi/`), `packaging/cong-khai/`, `.github/workflows/android.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
+| `app/` (trừ `app/goi/`), `packaging/cong-khai/`, `packaging/windows/`, `.github/workflows/windows.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
 | `app/goi/tsumind_game_kit/` | `TsuGameLabs/tsumind-game-kit` (`goi/`) - chỉ đồng bộ bằng `tools/dong-bo-goi-flutter.mjs` |
 | `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsumind-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
 | `.standards/`, `scripts/*-standards.sh`, `.standards-version` | `tsumind-org/tsumind-standards` - chỉ đồng bộ |
@@ -66,6 +66,10 @@ npm run prepare && npm run kiem-tra && npm run check-standards
 - Đồ hoạ, âm thanh, tên gọi phải là của riêng mình: không dùng tên, nhân vật, hình ảnh, âm nhạc của trò chơi
   thương mại khác (cơ chế chơi theo thể loại thì được).
 - `client/`, `web/`, `desktop-web/`, `src-tauri/` đã gỡ (ADR-0002/0003 game-kit; Tauri ngừng 26/12/2026 vì cổng cài đặt
-  `APP_INTEGRITY.md` 8.1) - còn trong lịch sử git. Bản Windows sau này dựng từ cùng mã Flutter, cổng phiên bản làm ở khung game-kit.
+  `APP_INTEGRITY.md` 8.1) - còn trong lịch sử git. Bản Windows hiện tại dựng từ mã Flutter, cổng phiên bản ở gói khung game-kit.
+- Máy Linux không dựng được exe: `windows.yml` dựng bộ cài, cài thử, cập nhật thử và gỡ thử ở mọi PR (`packaging/windows/kiem-bo-cai.ps1`).
+- Tên phải khớp nhau, đổi một chỗ là đổi hết: exe `LuyenGoPhim.exe` (`app/windows/CMakeLists.txt`), `ProductName` trong `Runner.rc`
+  (thư mục dữ liệu), mutex `TsuMIND.LuyenGoPhim` (`main.cpp` và tệp `.iss`), `AppId` trong `.iss` và `kiem-bo-cai.ps1`.
+- Kích thước cửa sổ nhỏ nhất 640x520: `win32_window.cpp` và `cuaSoNhoNhat` trong `app/test/giao_dien_test.dart`.
 - `app/lib/loi/noi_dung_sinh.dart` là nguồn sự thật của nội dung bài (chuyển nguyên văn từ bản web cũ): sửa trực tiếp.
 - GitHub: trước `gh` / push chạy `gh api user -q .login` (tài khoản `gh` dùng chung giữa các phiên).

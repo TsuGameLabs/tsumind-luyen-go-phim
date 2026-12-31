@@ -8,7 +8,8 @@ import '../loi/phien_go.dart';
 import 'ban_phim.dart';
 import 'tuy_chon.dart';
 
-/// Màn gõ: văn bản mẫu tô màu theo từng ký tự, ô nhập thật (bàn phím ảo hoặc bàn phím rời, mọi bộ gõ tiếng Việt).
+/// Màn gõ: văn bản mẫu tô màu theo từng ký tự, ô nhập thật (dùng được mọi bộ gõ tiếng Việt).
+/// Esc: tạm dừng khi đang gõ, chưa gõ thì về màn trước (`UngDungGame`). F5, Ctrl+R: làm bài mới.
 class ManGo extends StatefulWidget {
   const ManGo({super.key, this.hatGiong, this.bayGio = DateTime.now});
 
@@ -65,9 +66,18 @@ class _ManGoState extends State<ManGo> {
     _lanTic = null;
     _dongHo?.cancel();
     _dongHo = Timer.periodic(const Duration(milliseconds: 200), (_) => _tic());
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _tieuDiem.requestFocus();
-    });
+    _layTieuDiem();
+  }
+
+  /// Chờ dựng lại xong: lúc tạm dừng ô nhập đang tắt nên chưa nhận được tiêu điểm.
+  void _layTieuDiem() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _tieuDiem.requestFocus();
+      });
+
+  /// Bỏ bài đang gõ, ra bài mới; không tính vào lịch sử.
+  void _lamLai() {
+    if (_dangMoHop || _phien.xong) return;
+    setState(_batDau);
   }
 
   @override
@@ -163,7 +173,7 @@ class _ManGoState extends State<ManGo> {
       case LuaChonTamDung.tiepTuc:
         setState(() => _tamDung = false);
         _lanTic = widget.bayGio();
-        _tieuDiem.requestFocus();
+        _layTieuDiem();
       case LuaChonTamDung.choiLai:
         setState(_batDau);
       case LuaChonTamDung.veManChinh:
@@ -184,7 +194,7 @@ class _ManGoState extends State<ManGo> {
         onPopInvokedWithResult: (daPop, _) {
           if (!daPop) unawaited(_moTamDung());
         },
-        child: VoMay(
+        child: PhimChoiLai(khiChoiLai: _lamLai, child: VoMay(
           appBar: AppBar(
             title: Column(
               children: [
@@ -194,16 +204,19 @@ class _ManGoState extends State<ManGo> {
               ],
             ),
             actions: [
-              IconButton(tooltip: 'Tạm dừng', onPressed: dangGo ? _moTamDung : null, icon: const Icon(Icons.pause_rounded)),
+              IconButton(tooltip: 'Bài mới (F5)', onPressed: _lamLai, icon: const Icon(Icons.replay_rounded)),
+              IconButton(tooltip: 'Tạm dừng (Esc)', onPressed: dangGo ? _moTamDung : null, icon: const Icon(Icons.pause_rounded)),
+              const SizedBox(width: 8),
             ],
           ),
           body: SafeArea(
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 760),
+                // Cửa sổ lớn: giữ dòng chữ vừa mắt đọc, không kéo giãn hết màn hình.
+                constraints: const BoxConstraints(maxWidth: 960, maxHeight: 720),
                 child: Column(
                   children: [
-                    // Chữ quá lớn ở đây lấn hết chỗ của văn bản mẫu khi bàn phím ảo mở.
+                    // Chữ quá lớn ở đây lấn hết chỗ của văn bản mẫu ở cửa sổ nhỏ.
                     MediaQuery.withClampedTextScaling(
                       maxScaleFactor: 1.3,
                       child: Padding(
@@ -254,6 +267,8 @@ class _ManGoState extends State<ManGo> {
                           controller: _o,
                           focusNode: _tieuDiem,
                           autofocus: true,
+                          // Mặc định Enter ở ô một dòng làm mất tiêu điểm: đang gõ dở thì phím sau rơi mất.
+                          onEditingComplete: () {},
                           enabled: !_phien.xong && !_tamDung,
                           autocorrect: false,
                           enableSuggestions: false,
@@ -283,7 +298,7 @@ class _ManGoState extends State<ManGo> {
               ),
             ),
           ),
-        ),
+        )),
       ),
     );
   }
@@ -309,6 +324,7 @@ class _ManGoState extends State<ManGo> {
     }
     final tenKe = vb[viTri] == ' ' ? 'phím cách' : (vb[viTri] == '\n' ? 'phím xuống dòng' : vb[viTri]);
     return Semantics(
+      container: true, // nút riêng cho trình đọc màn hình, không gộp vào văn bản mẫu
       label: 'Phím kế tiếp: $tenKe',
       child: ExcludeSemantics(
         child: SizedBox(
@@ -353,8 +369,9 @@ class _ManGoState extends State<ManGo> {
     final vb = _phien.mau;
     final viTri = _phien.go.length;
     final phongTo = MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.6);
-    final kieu = Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: 24, height: 1.5, fontWeight: FontWeight.w600, letterSpacing: 0, fontFamily: _tc.loai == LoaiBai.ma ? 'monospace' : null);
-    final khoa = (vb, vung.width, phongTo.scale(24));
+    final co = vung.width >= 720 ? 28.0 : 24.0;
+    final kieu = Theme.of(context).textTheme.bodyLarge!.copyWith(fontSize: co, height: 1.5, fontWeight: FontWeight.w600, letterSpacing: 0, fontFamily: _tc.loai == LoaiBai.ma ? 'Consolas' : null);
+    final khoa = (vb, vung.width, phongTo.scale(co));
     if (_khoaDong != khoa && vung.width > 0) {
       _khoaDong = khoa;
       final tp = TextPainter(text: TextSpan(text: vb, style: kieu), textDirection: TextDirection.ltr, textScaler: phongTo)..layout(maxWidth: vung.width);
@@ -368,7 +385,7 @@ class _ManGoState extends State<ManGo> {
       tp.dispose();
       _dauDong = ds;
     }
-    final caoDong = phongTo.scale(24) * 1.5;
+    final caoDong = phongTo.scale(co) * 1.5;
     final soDong = max(1, (vung.height / caoDong).floor());
     var dong = 0;
     while (dong + 1 < _dauDong.length && _dauDong[dong + 1] <= viTri) {

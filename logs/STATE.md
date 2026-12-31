@@ -14,7 +14,8 @@
 
 - [ ] Chủ dự án: tạo lại bản ghi DNS `AAAA luyen-go-phim → 100::` (proxied) ở zone `tsumind.com` và `tsudev.com` - gỡ tên miền khỏi Pages đã
   xoá CNAME nên 301 ngừng chạy (DoH 26/12/2026: không bản ghi). Xong thì kiểm curl 4 địa chỉ http/https.
-- [ ] Chơi thử app Android trên máy thật (Gboard / Laban Key Telex-VNI, bàn phím rời) - sửa thẳng ở bản kế tiếp.
+- [ ] Chủ dự án: đăng bản Windows 1.2.0 (`docs/PLAN.md` Phase G9), cài thử trên máy thật trước khi Publish.
+- [ ] Sau khi đăng: phiên game-kit đưa 1.2.0 lên trang và kiểm bản kê kênh `windows`.
 
 ## Đang thực hiện
 
@@ -23,6 +24,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/01/2027 - Chỉ còn bản Windows (ADR-0004 game-kit): gỡ `app/android/`, `android.yml`; thêm `app/windows/`, `packaging/windows/`, `windows.yml`;
+  giao diện và phím tắt cho máy tính, bản 1.2.0 (chưa đăng). Biến `CI_RUNNER` của repo đã xoá 31/12/2026 vì runner `dell` ngừng nhận việc.
+- 31/12/2026 - Bản Android cuối 1.1.1 đã đăng; bản kê kênh `github` ghi 1.1.1 và giữ ở đó.
 - 30/12/2026 - Nâng cấp thêm vào bản 1.1.0 (chưa ký, chưa đăng): Thống kê tỉ lệ gõ đúng của từng phím, xem trên bản đồ phím ở mục Tiến bộ; loại bài mới "Phím hay sai" ra các từ có phím đó. Âm thanh từ gói chung. Chi tiết ở `CHANGELOG.md`.
 - 26/12/2026 - Chủ dự án xoá token `tsumind-game-bulk-redirects-tam` và gỡ project Pages `tsudev-luyen-go-phim` (pages.dev không còn trả lời).
 - 26/12/2026 - Ngừng bản máy tính Tauri (chủ dự án uỷ quyền chọn hướng): gỡ `src-tauri/`, `client/`, `desktop-web/`, `desktop.yml`,
@@ -71,6 +75,7 @@
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
+- 31/12/2026 - Chủ dự án: chỉ phát hành cho Windows, dừng Android (ADR-0004 game-kit).
 - 26/12/2026 - Ngừng bản máy tính Tauri; Windows dựng lại từ mã Flutter (ADR-0002 game-kit 3.1) - `docs/PLAN.md` Phase G6.
 - 26/12/2026 - Chủ dự án: chưa có người dùng thật, đổi thẳng không giữ tương thích (`docs/PLAN.md` mục Quyết định 26/12/2026).
 - 12/11/2026 - Game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp

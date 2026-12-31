@@ -9,18 +9,19 @@ Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò ch�
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
 - **Trang giới thiệu**: https://game.tsumind.com/luyen-go-phim/ (`luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 về đây) <!-- TMNC-EXCEPTION: nêu tên miền cũ đang chuyển hướng 301 -->
-- **Nền tảng**: Android (APK). Bản máy tính Tauri đã ngừng từ 26/12/2026; bản Windows sau này dựng từ cùng mã Flutter (ADR-0002 game-kit mục 3.1).
-- **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
+- **Nền tảng**: Windows 10 và 11, 64-bit (ADR-0004 game-kit).
+- **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
-## App Android (ADR-0002 game-kit: app cài đặt, Android trước)
+## App Windows
 
-App Flutter 3.50.3 trong `app/`, `applicationId` `com.tsumind.luyengophim`, không quyền mạng. Chạy với bàn phím ảo (Telex/VNI) và bàn phím rời.
+App Flutter 3.50.3 trong `app/`. Gõ được bằng Unikey, EVKey và bộ gõ có sẵn của Windows (Telex/VNI). Dùng được hoàn toàn bằng bàn phím:
+Enter bắt đầu, F5 hoặc Ctrl+R ra bài mới, Esc tạm dừng hoặc quay lại. App chỉ nối mạng để kiểm bản mới và tải bộ cài.
 
 ```bash
 cd app
 flutter pub get
 flutter analyze --fatal-infos && flutter test          # lõi chấm điểm + giao diện
-flutter run                                            # máy thật / giả lập Android 7.0+ (bàn phím ảo hoặc rời)
+flutter run -d windows                                 # chỉ trên máy Windows có Visual Studio 2022 (C++)
 ```
 
 | Phần | Nơi |
@@ -29,7 +30,15 @@ flutter run                                            # máy thật / giả l�
 | Nội dung bài | `app/lib/loi/noi_dung_sinh.dart` - nguồn sự thật, sửa trực tiếp (chuyển nguyên văn từ bản web cũ) |
 | Giao diện | `app/lib/giao_dien/` - màn gõ, chọn bài (5 loại x 4 mức x 3 thời lượng, chế độ dấu), tiến bộ (biểu đồ, 50 phiên) |
 | Khung chung (chép từ game-kit, KHÔNG sửa) | `app/goi/tsumind_game_kit/` |
-| CI | `.github/workflows/android.yml` - phân tích, test, APK tách ABI + AAB, kiểm quyền, tải ≤ 10 MiB |
+| Vỏ Windows | `app/windows/` - một cửa sổ, nhỏ nhất 640x520, chạy bằng quyền người dùng |
+| Bộ cài | `packaging/windows/` - Inno Setup theo người dùng, script kiểm cài, cập nhật, gỡ |
+| CI | `.github/workflows/windows.yml` - phân tích, test, dựng bộ cài (≤ 25 MiB), cài thử trên Windows |
+
+| Trên máy người dùng | Nơi |
+| --- | --- |
+| Chương trình | `%LOCALAPPDATA%\Programs\TsuMIND\LuyenGoPhim` |
+| Tiến độ và cài đặt (gỡ app vẫn giữ) | `%APPDATA%\TsuMIND\LuyenGoPhim` |
+| Bộ cài tải về khi cập nhật | `%LOCALAPPDATA%\TsuMIND\LuyenGoPhim\Cache` |
 
 ## Cổng kiểm
 
@@ -44,8 +53,9 @@ npm run check-standards   # cổng kiểm quy ước TsuMIND
 ## Cấu trúc
 
 ```
-app/                 app Android (Flutter)
+app/                 app Windows (Flutter)
 brand/               ảnh gốc logo + mô tả (nguồn sinh tài sản thương hiệu ở game-kit)
+packaging/windows/   bộ cài Inno Setup + script kiểm
 packaging/cong-khai/ README của repo công khai tsumind-luyen-go-phim-releases
 docs/                tài liệu riêng của repo
 logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các phiên
@@ -53,13 +63,13 @@ logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các ph
 tools/, .githooks/   công cụ + hook (đồng bộ từ tsumind-game-kit)
 ```
 
-Bản chơi web (`client/`, `web/`) và bản máy tính Tauri (`desktop-web/`, `src-tauri/`, `desktop.yml`, `packaging/tools/phat-hanh.sh`)
-đã gỡ, vẫn còn trong lịch sử git. Bản máy tính cuối cùng là `v26.12.2601`, vẫn tải được ở repo phát hành nhưng không còn cập nhật.
+Bản chơi web, bản máy tính Tauri (cuối cùng `v26.12.2601`) và bản Android (cuối cùng `v1.1.1`) đã gỡ khỏi mã nguồn, vẫn còn trong lịch sử
+git và ở repo phát hành nhưng không còn cập nhật.
 
 ## Phát hành
 
-APK ký ngoại tuyến (chỉ chủ dự án giữ khoá): `tsumind-game-kit/docs/PHAT_HANH.md`. Releases nằm ở repo CÔNG KHAI
-`TsuGameLabs/tsumind-luyen-go-phim-releases` (thẻ `v1.x.y`), mã nguồn vẫn private. Phiên bản và CHANGELOG theo `.standards/docs/VERSIONING.md`.
+CI dựng bộ cài, chủ dự án ký mô tả gói cập nhật rồi đăng: `tsumind-game-kit/docs/PHAT_HANH.md` mục 2.4. Bộ cài chưa có chữ ký Authenticode. Releases nằm ở repo CÔNG KHAI
+`TsuGameLabs/tsumind-luyen-go-phim-releases` (thẻ `v1.x.y`). Phiên bản và CHANGELOG theo `.standards/docs/VERSIONING.md`.
 
 Không còn bản web để deploy: `luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 sang `https://game.tsumind.com/luyen-go-phim/` <!-- TMNC-EXCEPTION: nêu tên miền cũ đang chuyển hướng 301 -->
 (Single Redirect, ADR-0003 game-kit).

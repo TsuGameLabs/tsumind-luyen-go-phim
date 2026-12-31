@@ -1,7 +1,7 @@
 /// Một phiên luyện gõ - Dart thuần, không phụ thuộc Flutter.
 ///
-/// Nhận TOÀN BỘ văn bản đang có trong ô nhập sau mỗi thay đổi (không nghe từng phím), vì bộ gõ tiếng Việt (Telex/VNI trên
-/// bàn phím ảo) sửa lại chữ trước đó: "toi" + "s" thành "tói", "tooi" thành "tôi". Vì vậy một ký tự chỉ được CHẤM khi từ
+/// Nhận TOÀN BỘ văn bản đang có trong ô nhập sau mỗi thay đổi (không nghe từng phím), vì bộ gõ tiếng Việt (Telex/VNI:
+/// UniKey, EVKey, bộ gõ của Windows) sửa lại chữ trước đó: "toi" + "s" thành "tói", "tooi" thành "tôi". Vì vậy một ký tự chỉ được CHẤM khi từ
 /// chứa nó đã chốt (người dùng gõ dấu cách/xuống dòng sau nó), và không chấm phần đang soạn của bộ gõ.
 ///
 /// Chấm như bản web cũ (`client/src/components/TypingTest`, nay trong lịch sử git) mặc định: bỏ dấu, không phân biệt hoa thường; dấu cách và xuống dòng
@@ -22,8 +22,8 @@ const _khoaLoai = {LoaiBai.tu: 'words', LoaiBai.cau: 'sentences', LoaiBai.doanVa
 const _khoaMuc = {MucDo.moi: 'beginner', MucDo.trungCap: 'intermediate', MucDo.nangCao: 'advanced', MucDo.chuyenNghiep: 'professional'};
 const thoiLuongCho = [30, 60, 120];
 
-/// WPM mục tiêu cho 2 sao theo mức (gõ trên điện thoại chậm hơn bàn phím rời); 3 sao cần gấp rưỡi.
-const wpmMucTieu = {MucDo.moi: 15, MucDo.trungCap: 20, MucDo.nangCao: 25, MucDo.chuyenNghiep: 30};
+/// WPM mục tiêu cho 2 sao theo mức (bàn phím máy tính, gõ tiếng Việt); 3 sao cần gấp rưỡi.
+const wpmMucTieu = {MucDo.moi: 20, MucDo.trungCap: 30, MucDo.nangCao: 40, MucDo.chuyenNghiep: 55};
 
 /// Sao: chính xác ≥ 90% một sao; ≥ 95% và đạt WPM mục tiêu hai sao; ≥ 98% và gấp rưỡi mục tiêu ba sao.
 int tinhSao({required int wpm, required double chinhXac, required MucDo muc}) {
@@ -105,7 +105,7 @@ String taoVanBan(LoaiBai loai, MucDo muc, {required int giay, Random? ngauNhien,
     case LoaiBai.doanVan:
       ghep(vanBanLuyen[_khoaLoai[loai]]![_khoaMuc[muc]]!, ' ');
     case LoaiBai.ma:
-      // Bàn phím ảo không có Tab: bỏ thụt lề đầu dòng, bỏ dòng trống.
+      // Tab dùng để chuyển tiêu điểm giữa các nút: bỏ thụt lề đầu dòng, bỏ dòng trống.
       final manh = vanBanLuyen['code']![_khoaMuc[muc]]!;
       ghep(manh.map((m) => m.split('\n').map((d) => d.trim()).where((d) => d.isNotEmpty).join('\n')).toList(), '\n');
     case LoaiBai.sach:

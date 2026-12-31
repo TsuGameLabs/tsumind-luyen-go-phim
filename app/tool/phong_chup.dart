@@ -1,4 +1,4 @@
-// Nạp phông thật cho ảnh chụp app dựng trong `flutter test` (không cần giả lập Android).
+// Nạp phông thật cho ảnh chụp app dựng trong `flutter test` (không cần mở app).
 // Dùng: flutter test --update-goldens tool/chup_anh_test.dart  -> tool/anh/*.png
 import 'dart:io';
 
@@ -6,16 +6,24 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 Future<void> napPhong() async {
-  final goc = '${Platform.environment['HOME']}/tools/flutter/bin/cache/artifacts/material_fonts';
+  // dart nằm ở <flutter>/bin/cache/dart-sdk/bin, phông ở <flutter>/bin/cache/artifacts.
+  final flutter = Platform.environment['FLUTTER_ROOT'] ?? '${Platform.environment['HOME']}/tools/flutter';
+  final goc = '$flutter/bin/cache/artifacts/material_fonts';
   Future<void> nap(String ho, List<String> tep) async {
     final l = FontLoader(ho);
     for (final t in tep) {
-      final f = File(t.startsWith('/') ? t : '$goc/$t');
+      final f = File(t.startsWith('/') || t.startsWith('C:') ? t : '$goc/$t');
       if (f.existsSync()) l.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
     }
     await l.load();
   }
 
+  // Phông app dùng trên Windows. Dựng ở máy khác thì mượn phông gần giống, chỉ để tự xem.
+  const win = r'C:\Windows\Fonts';
+  final thatSu = Platform.isWindows;
+  await nap('Segoe UI', thatSu ? ['$win\\segoeui.ttf', '$win\\seguisb.ttf', '$win\\segoeuib.ttf', '$win\\seguibl.ttf'] : ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf', 'Roboto-Black.ttf']);
+  await nap('Consolas', thatSu ? ['$win\\consola.ttf', '$win\\consolab.ttf'] : ['/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf']);
+  if (thatSu) await nap('Segoe UI Symbol', ['$win\\seguisym.ttf']);
   await nap('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf', 'Roboto-Black.ttf']);
   await nap('NotoColorEmoji', ['/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf']);
   await nap('MaterialIcons', ['MaterialIcons-Regular.otf']);

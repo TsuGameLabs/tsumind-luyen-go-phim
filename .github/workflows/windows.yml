@@ -1,0 +1,121 @@
+name: App Windows
+
+# ADR-0004 của tsumind-game-kit: game chỉ phát hành cho Windows. Phân tích, test, dựng bộ cài, cài thử - cập nhật - gỡ trên máy thật
+# của GitHub ở mọi PR. Bản dựng ở `main` là tệp chủ dự án phát hành bằng tsumind-game-kit/tools/phat-hanh-windows.sh.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['app/**', 'packaging/**', '.github/workflows/windows.yml']
+  push:
+    branches: [main]
+    paths: ['app/**', 'packaging/**', '.github/workflows/windows.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Ngân sách bộ cài (LANGUAGE_SELECTION.md 5.1).
+  TRAN_TAI: 26214400
+  # Khoá CÔNG KHAI updater '<kid>:<base64url>' (tsumind-game-kit docs/PHAT_HANH.md 2.3). Trống = app chỉ có 'Tải thủ công'.
+  TSU_UPDATER_KEY: 'luyen-go-phim-updater-1:LF_CyZ4KmIEePAomseYJIDxq0Hht3O1qbBv1VHxphM0'
+
+jobs:
+  windows:
+    name: App Windows - phân tích, test, dựng, cài thử
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Không bước nào đẩy git: không để token nằm trong .git/config suốt job.
+          persist-credentials: false
+
+      # Cài Flutter bằng git: org TsuGameLabs buộc MỌI action (kể cả action con) ghim SHA, subosito/flutter-action không đạt.
+      - name: Flutter 3.50.3 (ghim thẻ và commit)
+        working-directory: .
+        run: |
+          t="$(cygpath -u "$RUNNER_TEMP")/flutter"
+          git clone --quiet --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$t"
+          # Thẻ của flutter/flutter là thẻ nhẹ, dời được: chốt đúng commit của 3.50.3.
+          test "$(git -C "$t" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
+          cygpath -w "$t/bin" >> "$GITHUB_PATH"
+          "$t/bin/flutter" --disable-analytics
+          "$t/bin/flutter" --version
+
+      - name: Cài phụ thuộc
+        run: flutter pub get --enforce-lockfile
+
+      - name: Bản sao gói khung có ghi nguồn (NGUON.txt)
+        run: test -f goi/tsumind_game_kit/NGUON.txt
+
+      - name: Phân tích (cảnh báo và info đều chặn)
+        run: flutter analyze --fatal-infos
+
+      - name: Test (lõi chấm bài + giao diện)
+        run: flutter test
+
+      - name: Test cổng cập nhật và phím tắt (gói chung, APP_INTEGRITY.md 2.2, 2.7)
+        run: |
+          g=goi/tsumind_game_kit/test
+          flutter test $g/cap_nhat_test.dart $g/mo_lai_test.dart $g/mo_ta_goi_cong_cu_test.dart $g/may_cai_windows_test.dart $g/phim_tat_windows_test.dart
+
+      - name: Dựng app và bộ cài
+        run: |
+          v=$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+.*/\1/p' pubspec.yaml)
+          grep -qF "phienBan: '$v'" lib/main.dart || { echo "::error::pubspec ghi $v, lib/main.dart ghi khác"; exit 1; }
+          echo "PHIEN_BAN=$v" >> "$GITHUB_ENV"
+          flutter build windows --release "--dart-define=TSU_UPDATER_KEY=$TSU_UPDATER_KEY"
+          # Inno Setup có sẵn trên windows-2025; thiếu thì dừng, không cài ngầm.
+          iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          [ -x "$iscc" ] || { echo "::error::Không thấy Inno Setup 6 trên máy chạy"; exit 1; }
+          mkdir -p ../out
+          export MSYS2_ARG_CONV_EXCL='*'
+          "$iscc" /Qp "/DAppVersion=$v" "/DSourceDir=$(cygpath -w "$PWD/build/windows/x64/runner/Release")" "/DOutDir=$(cygpath -w "$PWD/../out")" "$(cygpath -w "$PWD/../packaging/windows/luyen-go-phim.iss")"
+
+      - name: Kích thước bộ cài trong ngân sách
+        run: |
+          f="../out/tsumind-luyen-go-phim_${PHIEN_BAN}_windows-x64-setup.exe"
+          b=$(stat -c %s "$f"); echo "$(basename "$f"): $((b / 1024)) KiB"
+          [ "$b" -le "$TRAN_TAI" ] || { echo "::error::Bộ cài vượt $((TRAN_TAI / 1048576)) MiB"; exit 1; }
+
+      - name: Cài im lặng, mở app, tự cập nhật, gỡ
+        shell: pwsh
+        working-directory: .
+        run: ./packaging/windows/kiem-bo-cai.ps1 -BoCai "out/tsumind-luyen-go-phim_${env:PHIEN_BAN}_windows-x64-setup.exe" -PhienBan $env:PHIEN_BAN -Anh "$env:RUNNER_TEMP/anh"
+
+      # Vẽ bằng phông Segoe UI thật của Windows; game-kit lấy ảnh này cho trang giới thiệu.
+      - name: Ảnh cho trang giới thiệu
+        run: flutter test --update-goldens tool/chup_anh_test.dart
+
+      - name: Lưu ảnh cho trang giới thiệu
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: luyen-go-phim-anh-trang
+          path: app/tool/anh/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Lưu ảnh chụp app trên Windows
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: luyen-go-phim-anh-windows
+          path: ${{ runner.temp }}/anh/*.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Lưu bộ cài
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: luyen-go-phim-windows-thu
+          path: out/*-setup.exe
+          if-no-files-found: error
+          retention-days: 30
