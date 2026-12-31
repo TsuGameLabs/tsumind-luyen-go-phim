@@ -18,12 +18,13 @@ Future<void> napPhong() async {
     await l.load();
   }
 
-  // Phông app dùng trên Windows. Dựng ở máy khác thì mượn phông gần giống, chỉ để tự xem.
+  // Phông bản Windows. Dựng ở máy khác thì mượn phông gần giống, chỉ để tự xem.
   const win = r'C:\Windows\Fonts';
   final thatSu = Platform.isWindows;
   await nap('Segoe UI', thatSu ? ['$win\\segoeui.ttf', '$win\\seguisb.ttf', '$win\\segoeuib.ttf', '$win\\seguibl.ttf'] : ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf', 'Roboto-Black.ttf']);
   await nap('Consolas', thatSu ? ['$win\\consola.ttf', '$win\\consolab.ttf'] : ['/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf']);
   if (thatSu) await nap('Segoe UI Symbol', ['$win\\seguisym.ttf']);
+  await nap('monospace', ['/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf', '/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf']);
   await nap('Roboto', ['Roboto-Regular.ttf', 'Roboto-Medium.ttf', 'Roboto-Bold.ttf', 'Roboto-Black.ttf']);
   await nap('NotoColorEmoji', ['/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf']);
   await nap('MaterialIcons', ['MaterialIcons-Regular.otf']);

@@ -1,6 +1,6 @@
 name: App Windows
 
-# ADR-0004 của tsumind-game-kit: game chỉ phát hành cho Windows. Phân tích, test, dựng bộ cài, cài thử - cập nhật - gỡ trên máy thật
+# Bản Windows (ADR-0004, ADR-0005 của tsumind-game-kit; bản Android ở android.yml). Phân tích, test, dựng bộ cài, cài thử - cập nhật - gỡ trên máy thật
 # của GitHub ở mọi PR. Bản dựng ở `main` là tệp chủ dự án phát hành bằng tsumind-game-kit/tools/phat-hanh-windows.sh.
 on:
   workflow_dispatch:

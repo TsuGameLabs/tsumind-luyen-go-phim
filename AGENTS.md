@@ -31,7 +31,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ### B.1. Repo này là gì
 
-- **Loại**: app Windows (Flutter, `app/`), chỉ một nền tảng (ADR-0004 game-kit). Không còn bản Android, bản chơi trên trình duyệt và bản Tauri
+- **Loại**: app Android và Windows từ một mã Flutter (`app/`), phát triển song song, chung số phiên bản (ADR-0005 game-kit). Không còn bản chơi trên trình duyệt và bản Tauri
 - **Stack**: Flutter 3.50.3 (Dart), lõi luật chơi Dart thuần `app/lib/loi/`
 - **Hạng sản phẩm**: C - ngoại tuyến. **Mức phân loại dữ liệu cao nhất**: D0 (không dữ liệu cá nhân; điểm chỉ lưu trên máy)
 - **Hình trạng thư mục**: A - ứng dụng đơn; trang giới thiệu ở `game.tsumind.com/luyen-go-phim/` (game-kit `trang/`)
@@ -40,7 +40,7 @@ xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 ### B.2. Chạy trong 5 phút
 
 ```bash
-cd app && flutter pub get && flutter analyze --fatal-infos && flutter test   # chạy được trên Linux; dựng exe cần Windows
+cd app && flutter pub get && flutter analyze --fatal-infos && flutter test   # test chạy ở cả hai nền tảng; dựng exe cần Windows
 npm run prepare && npm run kiem-tra && npm run check-standards
 ```
 
@@ -48,7 +48,7 @@ npm run prepare && npm run kiem-tra && npm run check-standards
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `app/` (trừ `app/goi/`), `packaging/cong-khai/`, `packaging/windows/`, `.github/workflows/windows.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
+| `app/` (trừ `app/goi/`), `packaging/cong-khai/`, `packaging/windows/`, `.github/workflows/android.yml`, `.github/workflows/windows.yml`, `docs/`, `logs/` | phiên làm việc của repo này |
 | `app/goi/tsumind_game_kit/` | `TsuGameLabs/tsumind-game-kit` (`goi/`) - chỉ đồng bộ bằng `tools/dong-bo-goi-flutter.mjs` |
 | `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsumind-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
 | `.standards/`, `scripts/*-standards.sh`, `.standards-version` | `tsumind-org/tsumind-standards` - chỉ đồng bộ |
@@ -67,6 +67,8 @@ npm run prepare && npm run kiem-tra && npm run check-standards
   thương mại khác (cơ chế chơi theo thể loại thì được).
 - `client/`, `web/`, `desktop-web/`, `src-tauri/` đã gỡ (ADR-0002/0003 game-kit; Tauri ngừng 26/12/2026 vì cổng cài đặt
   `APP_INTEGRITY.md` 8.1) - còn trong lịch sử git. Bản Windows hiện tại dựng từ mã Flutter, cổng phiên bản ở gói khung game-kit.
+- Khác nhau theo nền tảng thì rẽ nhánh bằng `laWindows` (gói khung), không tách tệp hay nhánh git. Test giao diện dùng `thu(...)`: mặc định
+  chạy cả hai nền tảng. Mốc WPM có hai bảng (`wpmMayTinh`, `wpmDienThoai`).
 - Máy Linux không dựng được exe: `windows.yml` dựng bộ cài, cài thử, cập nhật thử và gỡ thử ở mọi PR (`packaging/windows/kiem-bo-cai.ps1`).
 - Tên phải khớp nhau, đổi một chỗ là đổi hết: exe `LuyenGoPhim.exe` (`app/windows/CMakeLists.txt`), `ProductName` trong `Runner.rc`
   (thư mục dữ liệu), mutex `TsuMIND.LuyenGoPhim` (`main.cpp` và tệp `.iss`), `AppId` trong `.iss` và `kiem-bo-cai.ps1`.

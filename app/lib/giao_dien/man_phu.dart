@@ -484,7 +484,7 @@ class _ManTienBoState extends State<ManTienBo> {
                       'Chính xác ${(b.chinhXac * 100).toStringAsFixed(1)}% · '
                       '${b.ngay.day.toString().padLeft(2, '0')}/${b.ngay.month.toString().padLeft(2, '0')} ${b.ngay.hour.toString().padLeft(2, '0')}:${b.ngay.minute.toString().padLeft(2, '0')}',
                     ),
-                    trailing: HangSao(sao: tinhSao(wpm: b.wpm, chinhXac: b.chinhXac, muc: b.muc), co: 14),
+                    trailing: HangSao(sao: tinhSao(wpm: b.wpm, chinhXac: b.chinhXac, muc: b.muc, mayTinh: laWindows), co: 14),
                   ),
               ],
             ),

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tsumind_game_kit/tsumind_game_kit.dart';
 
@@ -70,7 +71,7 @@ class Phim extends StatelessWidget {
   }
 }
 
-/// Phím bấm được: hạ xuống khi nhấn chuột, có vòng viền khi đang có tiêu điểm bàn phím (Tab), Enter hoặc phím cách để bấm.
+/// Phím bấm được: hạ xuống khi chạm hoặc nhấn chuột, có vòng viền khi đang có tiêu điểm bàn phím (Tab), Enter hoặc phím cách để bấm.
 /// [chon] giữ phím ở thế đã nhấn (lựa chọn đang bật); [tuTieuDiem]: nhận tiêu điểm ngay khi mở màn.
 class NutPhim extends StatefulWidget {
   const NutPhim({super.key, required this.child, required this.mau, required this.khiCham, this.chon, this.cao = 56, this.tuTieuDiem = false});
@@ -190,5 +191,9 @@ class VoMay extends StatelessWidget {
   final Widget body;
 
   @override
-  Widget build(BuildContext context) => Scaffold(backgroundColor: MauPhim.cua(context).vo, appBar: appBar, body: body);
+  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: (Theme.of(context).brightness == Brightness.light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light)
+            .copyWith(statusBarColor: Colors.transparent),
+        child: Scaffold(backgroundColor: MauPhim.cua(context).vo, appBar: appBar, body: body),
+      );
 }
