@@ -20,7 +20,7 @@ Từ bản này Luyện Gõ Phím chỉ phát hành cho Windows 10 và 11, 64-bi
 - Mở app lần hai thì cửa sổ đang mở hiện lên trước, không ra cửa sổ thứ hai.
 
 ### Sửa
-- Sau khi tạm dừng rồi tiếp tục, gõ được ngay, không phải bấm chuột vào ô nhập.
+- Sau khi tạm dừng rồi tiếp tục, gõ nối ngay vào phần đã gõ, không phải bấm chuột vào ô nhập.
 
 ### Gỡ bỏ
 - Bản Android: gỡ `app/android/` và `android.yml`. Bản cuối `v1.1.1` vẫn ở repo phát hành nhưng không còn cập nhật.

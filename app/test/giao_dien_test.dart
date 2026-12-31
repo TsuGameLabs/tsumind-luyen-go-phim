@@ -197,6 +197,8 @@ void main() {
     expect(find.text('Tạm dừng'), findsNothing);
     expect(chu(), 'abc');
     expect(coTieuDiem(), isTrue);
+    // Con trỏ ở cuối, không bôi đen: phím kế tiếp nối vào chứ không xoá phần đã gõ.
+    expect(t.widget<TextField>(oNhap).controller!.selection, const TextSelection.collapsed(offset: 3));
 
     await t.sendKeyEvent(LogicalKeyboardKey.f5);
     await t.pumpAndSettle();

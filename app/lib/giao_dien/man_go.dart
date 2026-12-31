@@ -264,6 +264,8 @@ class _ManGoState extends State<ManGo> {
                         maxScaleFactor: 1.5,
                         child: TextField(
                           key: const ValueKey('o-nhap'),
+                          // Mặc định trên Windows: nhận lại tiêu điểm là bôi đen hết, phím kế tiếp xoá phần đã gõ.
+                          selectAllOnFocus: false,
                           controller: _o,
                           focusNode: _tieuDiem,
                           autofocus: true,
