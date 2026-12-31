@@ -9,18 +9,23 @@ Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò ch�
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
 - **Trang giới thiệu**: https://game.tsumind.com/luyen-go-phim/ (`luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 về đây) <!-- TMNC-EXCEPTION: nêu tên miền cũ đang chuyển hướng 301 -->
-- **Nền tảng**: Windows 10 và 11, 64-bit (ADR-0004 game-kit).
+- **Nền tảng**: Android 7.0 trở lên; Windows 10 và 11, 64-bit. Hai bản phát triển song song, chung số phiên bản (ADR-0005 game-kit).
 - **Repo**: `TsuGameLabs/tsumind-luyen-go-phim` - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
-## App Windows
+## App
 
-App Flutter 3.50.3 trong `app/`. Gõ được bằng Unikey, EVKey và bộ gõ có sẵn của Windows (Telex/VNI). Dùng được hoàn toàn bằng bàn phím:
-Enter bắt đầu, F5 hoặc Ctrl+R ra bài mới, Esc tạm dừng hoặc quay lại. App chỉ nối mạng để kiểm bản mới và tải bộ cài.
+App Flutter 3.50.3 trong `app/`, một mã nguồn cho cả hai nền tảng. App chỉ nối mạng để kiểm bản mới và tải tệp cài đặt.
+
+- **Android** (`com.tsumind.luyengophim`): bàn phím ảo (Gboard, Laban Key…) và bàn phím rời, Telex/VNI.
+- **Windows**: Unikey, EVKey và bộ gõ có sẵn (Telex/VNI). Dùng được hoàn toàn bằng bàn phím: Enter bắt đầu, F5 hoặc Ctrl+R ra bài mới, Esc
+  tạm dừng hoặc quay lại.
+- Mốc WPM để đạt sao khác nhau: máy tính 20, 30, 40, 55; điện thoại 15, 20, 25, 30.
 
 ```bash
 cd app
 flutter pub get
 flutter analyze --fatal-infos && flutter test          # lõi chấm điểm + giao diện
+flutter run                                            # máy thật hoặc giả lập Android 7.0+
 flutter run -d windows                                 # chỉ trên máy Windows có Visual Studio 2022 (C++)
 ```
 
@@ -30,11 +35,13 @@ flutter run -d windows                                 # chỉ trên máy Window
 | Nội dung bài | `app/lib/loi/noi_dung_sinh.dart` - nguồn sự thật, sửa trực tiếp (chuyển nguyên văn từ bản web cũ) |
 | Giao diện | `app/lib/giao_dien/` - màn gõ, chọn bài (5 loại x 4 mức x 3 thời lượng, chế độ dấu), tiến bộ (biểu đồ, 50 phiên) |
 | Khung chung (chép từ game-kit, KHÔNG sửa) | `app/goi/tsumind_game_kit/` |
+| Vỏ Android | `app/android/` |
 | Vỏ Windows | `app/windows/` - một cửa sổ, nhỏ nhất 640x520, chạy bằng quyền người dùng |
 | Bộ cài | `packaging/windows/` - Inno Setup theo người dùng, script kiểm cài, cập nhật, gỡ |
-| CI | `.github/workflows/windows.yml` - phân tích, test, dựng bộ cài (≤ 25 MiB), cài thử trên Windows |
+| CI Android | `.github/workflows/android.yml` - phân tích, test, APK tách ABI + AAB, kiểm quyền, tải ≤ 10 MiB |
+| CI Windows | `.github/workflows/windows.yml` - phân tích, test, dựng bộ cài (≤ 25 MiB), cài thử trên Windows |
 
-| Trên máy người dùng | Nơi |
+| Trên máy Windows của người dùng | Nơi |
 | --- | --- |
 | Chương trình | `%LOCALAPPDATA%\Programs\TsuMIND\LuyenGoPhim` |
 | Tiến độ và cài đặt (gỡ app vẫn giữ) | `%APPDATA%\TsuMIND\LuyenGoPhim` |
@@ -53,7 +60,7 @@ npm run check-standards   # cổng kiểm quy ước TsuMIND
 ## Cấu trúc
 
 ```
-app/                 app Windows (Flutter)
+app/                 app Android và Windows (Flutter)
 brand/               ảnh gốc logo + mô tả (nguồn sinh tài sản thương hiệu ở game-kit)
 packaging/windows/   bộ cài Inno Setup + script kiểm
 packaging/cong-khai/ README của repo công khai tsumind-luyen-go-phim-releases
@@ -63,12 +70,13 @@ logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các ph
 tools/, .githooks/   công cụ + hook (đồng bộ từ tsumind-game-kit)
 ```
 
-Bản chơi web, bản máy tính Tauri (cuối cùng `v26.12.2601`) và bản Android (cuối cùng `v1.1.1`) đã gỡ khỏi mã nguồn, vẫn còn trong lịch sử
-git và ở repo phát hành nhưng không còn cập nhật.
+Bản chơi web và bản máy tính Tauri (cuối cùng `v26.12.2601`) đã gỡ khỏi mã nguồn, vẫn còn trong lịch sử git và ở repo phát hành nhưng
+không còn cập nhật.
 
 ## Phát hành
 
-CI dựng bộ cài, chủ dự án ký mô tả gói cập nhật rồi đăng: `tsumind-game-kit/docs/PHAT_HANH.md` mục 2.4. Bộ cài chưa có chữ ký Authenticode. Releases nằm ở repo CÔNG KHAI
+Mỗi phiên bản là một bản phát hành chứa cả APK và bộ cài Windows (`tsumind-game-kit/docs/PHAT_HANH.md`). APK và mô tả gói cập nhật do chủ
+dự án ký ngoại tuyến. Bộ cài Windows chưa có chữ ký Authenticode. Releases nằm ở repo CÔNG KHAI
 `TsuGameLabs/tsumind-luyen-go-phim-releases` (thẻ `v1.x.y`). Phiên bản và CHANGELOG theo `.standards/docs/VERSIONING.md`.
 
 Không còn bản web để deploy: `luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 sang `https://game.tsumind.com/luyen-go-phim/` <!-- TMNC-EXCEPTION: nêu tên miền cũ đang chuyển hướng 301 -->

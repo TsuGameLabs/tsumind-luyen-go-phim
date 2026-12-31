@@ -1,5 +1,6 @@
-// Ảnh chụp app Windows cho trang giới thiệu, cửa sổ 1200x800 - không phải test (nằm ngoài test/).
-// Bản dùng trên trang lấy từ windows.yml (artifact luyen-go-phim-anh-trang): vẽ trên Windows bằng phông Segoe UI thật.
+// Ảnh chụp app cho trang giới thiệu - không phải test (nằm ngoài test/). Hai bộ: điện thoại Android (`1-man-chinh.png`…, 1080x2340)
+// và cửa sổ Windows 1200x800 (`windows-1-man-chinh.png`…). Bộ Windows dùng trên trang lấy từ windows.yml (artifact
+// luyen-go-phim-anh-trang): vẽ bằng phông Segoe UI thật.
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -20,7 +21,10 @@ final phimMau = <int, (int, int)>{
   'k'.codeUnitAt(0): (50, 7),
 };
 
-final windows = TargetPlatformVariant.only(TargetPlatform.windows);
+const haiNenTang = TargetPlatformVariant({TargetPlatform.android, TargetPlatform.windows});
+
+/// Tên tệp ảnh: bộ Windows thêm tiền tố.
+String tepAnh(String ten) => 'anh/${laWindows ? 'windows-' : ''}$ten.png';
 
 void main() {
   setUpAll(napPhong);
@@ -32,8 +36,8 @@ void main() {
   }
 
   void manHinh(WidgetTester t) {
-    t.view.physicalSize = const Size(1200, 800);
-    t.view.devicePixelRatio = 1;
+    t.view.physicalSize = laWindows ? const Size(1200, 800) : const Size(1080, 2340);
+    t.view.devicePixelRatio = laWindows ? 1 : 2.625;
     addTearDown(t.view.reset);
   }
 
@@ -42,8 +46,8 @@ void main() {
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noi(), manDau: (_) => const ManChinh()));
     await t.pumpAndSettle();
     await choAnh(t);
-    await chup(t, 'anh/1-man-chinh.png');
-  }, variant: windows);
+    await chup(t, tepAnh('1-man-chinh'));
+  }, variant: haiNenTang);
 
   testWidgets('2-dang-go', (t) async {
     manHinh(t);
@@ -61,8 +65,8 @@ void main() {
       gio = gio.add(const Duration(milliseconds: 200));
       await t.pump(const Duration(milliseconds: 200));
     }
-    await chup(t, 'anh/2-dang-go.png');
-  }, variant: windows);
+    await chup(t, tepAnh('2-dang-go'));
+  }, variant: haiNenTang);
 
   testWidgets('3-tien-bo-ban-do-phim', (t) async {
     manHinh(t);
@@ -81,23 +85,26 @@ void main() {
     }
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManTienBo()));
     await t.pumpAndSettle();
-    await chup(t, 'anh/3-tien-bo-ban-do-phim.png');
-  }, variant: windows);
+    await chup(t, tepAnh('3-tien-bo-ban-do-phim'));
+  }, variant: haiNenTang);
 
   testWidgets('4-chon-bai', (t) async {
     manHinh(t);
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noi(), manDau: (_) => const ManChonBai()));
     await t.pumpAndSettle();
     await choAnh(t);
-    await chup(t, 'anh/4-chon-bai.png');
-  }, variant: windows);
+    await chup(t, tepAnh('4-chon-bai'));
+  }, variant: haiNenTang);
 
-  // Ảnh rà soát (không đưa lên trang): Tối, cỡ chữ lớn, cửa sổ nhỏ nhất, màn rộng.
-  Future<void> raSoat(WidgetTester t, String ten, Widget man, {bool toi = false, Size co = const Size(1200, 800), double chu = 1}) async {
-    t.view.physicalSize = co;
-    t.view.devicePixelRatio = 1;
+  // Ảnh rà soát (không đưa lên trang): Tối, cỡ chữ lớn, màn nhỏ nhất, màn rộng.
+  Future<void> raSoat(WidgetTester t, String ten, Widget man, {bool toi = false, Size? co, double chu = 1}) async {
+    manHinh(t);
+    if (co != null) {
+      t.view.physicalSize = co;
+      t.view.devicePixelRatio = 1;
+    }
+    if (!laWindows) t.view.padding = FakeViewPadding(top: 24 * t.view.devicePixelRatio, bottom: 24 * t.view.devicePixelRatio);
     t.platformDispatcher.textScaleFactorTestValue = chu;
-    addTearDown(t.view.reset);
     addTearDown(t.platformDispatcher.clearAllTestValues);
     final n = noi();
     CaiDat(n, thongTinGame.id).cheDoSang = toi ? CheDoSang.toi : CheDoSang.sang;
@@ -108,18 +115,21 @@ void main() {
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => man));
     await t.pumpAndSettle();
     await choAnh(t);
-    await chup(t, 'anh/ra-soat/$ten.png');
+    await chup(t, tepAnh('ra-soat/$ten').replaceFirst('windows-ra-soat/', 'ra-soat/windows-'));
   }
 
-  testWidgets('rs chinh-toi', (t) => raSoat(t, 'chinh-toi', const ManChinh(), toi: true), variant: windows);
-  testWidgets('rs chinh-chu-2', (t) => raSoat(t, 'chinh-chu-2', const ManChinh(), co: const Size(640, 520), chu: 2), variant: windows);
-  testWidgets('rs chinh-nho', (t) => raSoat(t, 'chinh-nho', const ManChinh(), co: const Size(640, 520)), variant: windows);
-  testWidgets('rs go-rong', (t) => raSoat(t, 'go-rong', const ManGo(hatGiong: 1), co: const Size(1920, 1080)), variant: windows);
-  testWidgets('rs go-nho', (t) => raSoat(t, 'go-nho', const ManGo(hatGiong: 1), co: const Size(640, 520)), variant: windows);
-  testWidgets('rs chon', (t) => raSoat(t, 'chon', const ManChonBai()), variant: windows);
-  testWidgets('rs chon-toi-chu-2', (t) => raSoat(t, 'chon-toi-chu-2', const ManChonBai(), toi: true, chu: 2), variant: windows);
-  testWidgets('rs go-toi', (t) => raSoat(t, 'go-toi', const ManGo(hatGiong: 1), toi: true), variant: windows);
-  testWidgets('rs tien-bo-toi', (t) => raSoat(t, 'tien-bo-toi', const ManTienBo(), toi: true), variant: windows);
+  Size nho() => laWindows ? const Size(640, 520) : const Size(320, 568);
+  Size rong() => laWindows ? const Size(1920, 1080) : const Size(1280, 800);
+  testWidgets('rs chinh-toi', (t) => raSoat(t, 'chinh-toi', const ManChinh(), toi: true), variant: haiNenTang);
+  testWidgets('rs chinh-chu-2', (t) => raSoat(t, 'chinh-chu-2', const ManChinh(), co: nho(), chu: 2), variant: haiNenTang);
+  testWidgets('rs chinh-nho', (t) => raSoat(t, 'chinh-nho', const ManChinh(), co: nho()), variant: haiNenTang);
+  testWidgets('rs chinh-rong', (t) => raSoat(t, 'chinh-rong', const ManChinh(), co: rong()), variant: haiNenTang);
+  testWidgets('rs go-rong', (t) => raSoat(t, 'go-rong', const ManGo(hatGiong: 1), co: rong()), variant: haiNenTang);
+  testWidgets('rs go-nho', (t) => raSoat(t, 'go-nho', const ManGo(hatGiong: 1), co: nho()), variant: haiNenTang);
+  testWidgets('rs chon', (t) => raSoat(t, 'chon', const ManChonBai()), variant: haiNenTang);
+  testWidgets('rs chon-toi-chu-2', (t) => raSoat(t, 'chon-toi-chu-2', const ManChonBai(), toi: true, chu: 2), variant: haiNenTang);
+  testWidgets('rs go-toi', (t) => raSoat(t, 'go-toi', const ManGo(hatGiong: 1), toi: true), variant: haiNenTang);
+  testWidgets('rs tien-bo-toi', (t) => raSoat(t, 'tien-bo-toi', const ManTienBo(), toi: true), variant: haiNenTang);
 }
 
 /// Chụp có bóng đổ thật (flutter test mặc định vẽ bóng thành khối đen).

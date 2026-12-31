@@ -14,8 +14,8 @@
 
 - [ ] Chủ dự án: tạo lại bản ghi DNS `AAAA luyen-go-phim → 100::` (proxied) ở zone `tsumind.com` và `tsudev.com` - gỡ tên miền khỏi Pages đã
   xoá CNAME nên 301 ngừng chạy (DoH 26/12/2026: không bản ghi). Xong thì kiểm curl 4 địa chỉ http/https.
-- [ ] Chủ dự án: đăng bản Windows 1.2.0 (`docs/PLAN.md` Phase G9), cài thử trên máy thật trước khi Publish.
-- [ ] Sau khi đăng: phiên game-kit đưa 1.2.0 lên trang và kiểm bản kê kênh `windows`.
+- [ ] Chủ dự án: đăng 1.2.0 cho cả Android và Windows (`docs/PLAN.md` Phase G9), cài thử trên máy thật trước khi Publish.
+- [ ] Sau khi đăng: phiên game-kit đưa 1.2.0 lên trang và kiểm bản kê kênh `github`, `windows`.
 
 ## Đang thực hiện
 
@@ -24,6 +24,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/01/2027 - Android và Windows phát triển song song (ADR-0005 game-kit, chủ dự án đổi quyết định 31/12/2026): khôi phục `app/android/`,
+  `android.yml`, mốc WPM riêng cho điện thoại, test giao diện và ảnh chụp chạy ở cả hai nền tảng. Bản 1.2.0 chưa đăng.
 - 01/01/2027 - Chỉ còn bản Windows (ADR-0004 game-kit): gỡ `app/android/`, `android.yml`; thêm `app/windows/`, `packaging/windows/`, `windows.yml`;
   giao diện và phím tắt cho máy tính, bản 1.2.0 (chưa đăng). Biến `CI_RUNNER` của repo đã xoá 31/12/2026 vì runner `dell` ngừng nhận việc.
 - 31/12/2026 - Bản Android cuối 1.1.1 đã đăng; bản kê kênh `github` ghi 1.1.1 và giữ ở đó.
@@ -75,6 +77,7 @@
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
+- 01/01/2027 - Chủ dự án: giữ bản Android, phát triển song song với bản Windows (ADR-0005 game-kit); thay quyết định dưới.
 - 31/12/2026 - Chủ dự án: chỉ phát hành cho Windows, dừng Android (ADR-0004 game-kit).
 - 26/12/2026 - Ngừng bản máy tính Tauri; Windows dựng lại từ mã Flutter (ADR-0002 game-kit 3.1) - `docs/PLAN.md` Phase G6.
 - 26/12/2026 - Chủ dự án: chưa có người dùng thật, đổi thẳng không giữ tương thích (`docs/PLAN.md` mục Quyết định 26/12/2026).

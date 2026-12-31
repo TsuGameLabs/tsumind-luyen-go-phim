@@ -2,7 +2,8 @@ name: luyen_go_phim
 description: "Luyện Gõ Phím - luyện gõ ngoại tuyến, đo WPM và độ chính xác (TsuMIND, TsuGameLabs)."
 publish_to: 'none'
 
-# Số trước dấu + là phiên bản hiện cho người dùng, tên tệp cài đặt và FileVersion của LuyenGoPhim.exe; số sau tăng mỗi bản.
+# Một số bản cho cả hai nền tảng. Trước dấu + là bản hiện cho người dùng, tên tệp cài đặt và FileVersion của LuyenGoPhim.exe;
+# sau dấu + là versionCode của Android, tăng mỗi bản.
 version: 1.2.0+4
 
 environment:

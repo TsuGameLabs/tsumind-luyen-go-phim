@@ -6,24 +6,23 @@
 
 ## [1.2.0] - chờ đăng
 
-Từ bản này Luyện Gõ Phím chỉ phát hành cho Windows 10 và 11, 64-bit (ADR-0004 của `tsumind-game-kit`).
+Từ bản này Luyện Gõ Phím có bản Windows 10 và 11, 64-bit, phát triển song song với bản Android, chung số phiên bản (ADR-0005 của
+`tsumind-game-kit`).
 
 ### Thêm
 - Bộ cài Windows theo người dùng, không cần quyền quản trị, có lối tắt trong Start Menu. Gỡ app vẫn giữ tiến độ.
 - Tự cập nhật trên Windows: tải, kiểm chữ ký và SHA-256, cài im lặng rồi mở lại; có nút Huỷ khi đang tải.
 - Dùng trọn bằng bàn phím: Enter bắt đầu, F5 hoặc Ctrl+R ra bài mới, Esc tạm dừng hoặc quay lại; nút đang chọn có viền rõ.
-- Mục "Phím tắt" trong hướng dẫn.
+- Nút "Bài mới" trên thanh của màn gõ.
+- Mục "Phím tắt trên bàn phím rời" trong hướng dẫn.
 
 ### Đổi
 - Bố cục cho cửa sổ máy tính: chữ bài gõ lớn hơn, nội dung gọn giữa cửa sổ rộng, cửa sổ nhỏ nhất 640x520.
-- Mốc WPM để đạt sao tính theo bàn phím thật: 20, 30, 40, 55 cho bốn mức.
-- Mở app lần hai thì cửa sổ đang mở hiện lên trước, không ra cửa sổ thứ hai.
+- Mốc WPM để đạt sao trên máy tính: 20, 30, 40, 55 cho bốn mức. Điện thoại giữ 15, 20, 25, 30.
+- Trên Windows, mở app lần hai thì cửa sổ đang mở hiện lên trước, không ra cửa sổ thứ hai.
 
 ### Sửa
 - Sau khi tạm dừng rồi tiếp tục, gõ nối ngay vào phần đã gõ, không phải bấm chuột vào ô nhập.
-
-### Gỡ bỏ
-- Bản Android: gỡ `app/android/` và `android.yml`. Bản cuối `v1.1.1` vẫn ở repo phát hành nhưng không còn cập nhật.
 
 ## [1.1.1] - 31/12/2026
 

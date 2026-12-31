@@ -98,19 +98,26 @@ void main() {
     expect(p.xong, isTrue);
   });
 
-  test('sao theo chính xác và WPM mục tiêu của mức', () {
-    expect(tinhSao(wpm: 10, chinhXac: 0.85, muc: MucDo.moi), 0);
-    expect(tinhSao(wpm: 10, chinhXac: 0.92, muc: MucDo.moi), 1);
-    expect(tinhSao(wpm: 20, chinhXac: 0.96, muc: MucDo.moi), 2);
-    expect(tinhSao(wpm: 30, chinhXac: 0.99, muc: MucDo.moi), 3);
-    expect(tinhSao(wpm: 30, chinhXac: 0.99, muc: MucDo.chuyenNghiep), 1);
-  });
+  // Mốc của từng nền tảng: 2 sao ở mức mới, 3 sao ở mức mới.
+  for (final (mayTinh, hai, ba) in const [(true, 20, 30), (false, 15, 23)]) {
+    final noi = mayTinh ? 'máy tính' : 'điện thoại';
+    test('sao theo chính xác và WPM mục tiêu của mức, $noi', () {
+      int sao(int wpm, double cx, [MucDo muc = MucDo.moi]) => tinhSao(wpm: wpm, chinhXac: cx, muc: muc, mayTinh: mayTinh);
+      expect(sao(10, 0.85), 0);
+      expect(sao(10, 0.92), 1);
+      expect(sao(hai - 1, 0.96), 1);
+      expect(sao(hai, 0.96), 2);
+      expect(sao(ba - 1, 0.99), 2);
+      expect(sao(ba, 0.99), 3);
+      expect(sao(ba - 1, 0.99, MucDo.chuyenNghiep), 1);
+    });
 
-  test('mốc sao kế tiếp khớp cách tính sao, đủ ba sao thì không còn mốc', () {
-    expect(mocSaoToi(1, MucDo.moi), ('2 sao', '≥ 95% và ≥ 20 WPM'));
-    expect(mocSaoToi(2, MucDo.moi), ('3 sao', '≥ 98% và ≥ 30 WPM'));
-    expect(mocSaoToi(3, MucDo.moi), isNull);
-  });
+    test('mốc sao kế tiếp khớp cách tính sao, đủ ba sao thì không còn mốc, $noi', () {
+      expect(mocSaoToi(1, MucDo.moi, mayTinh: mayTinh), ('2 sao', '≥ 95% và ≥ $hai WPM'));
+      expect(mocSaoToi(2, MucDo.moi, mayTinh: mayTinh), ('3 sao', '≥ 98% và ≥ $ba WPM'));
+      expect(mocSaoToi(3, MucDo.moi, mayTinh: mayTinh), isNull);
+    });
+  }
 
   test('văn bản bài đủ dài cho mọi loại, mức, thời lượng; code bỏ thụt lề', () {
     for (final l in LoaiBai.values) {

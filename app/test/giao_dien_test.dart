@@ -20,9 +20,12 @@ NoiLuuBoNho noiDaXemHuongDan() {
 /// Vùng vẽ nhỏ nhất của cửa sổ, khớp `kMinWidth`, `kMinHeight` trong `windows/runner/win32_window.cpp`.
 const cuaSoNhoNhat = Size(640, 520);
 
-/// App chỉ chạy trên Windows: mọi test giao diện chạy với nền tảng Windows (phím tắt, tiêu điểm, cỡ nút).
-void thu(String ten, WidgetTesterCallback f) =>
-    testWidgets(ten, f, variant: const TargetPlatformVariant(<TargetPlatform>{TargetPlatform.windows}));
+/// App phát hành cho Android và Windows (ADR-0005 game-kit): mỗi test chạy ở cả hai nền tảng, trừ khi [nenTang] ghi rõ một.
+void thu(String ten, WidgetTesterCallback f, {Set<TargetPlatform> nenTang = const {TargetPlatform.android, TargetPlatform.windows}}) =>
+    testWidgets(ten, f, variant: TargetPlatformVariant(nenTang));
+
+const chiAndroid = {TargetPlatform.android};
+const chiWindows = {TargetPlatform.windows};
 
 void main() {
   thu('màn chính: tên app, nút luyện, nút phụ', (t) async {
@@ -54,37 +57,44 @@ void main() {
     expect(tc.batBuocDau, isTrue);
   });
 
-  thu('cửa sổ nhỏ nhất, chữ 2,0: vẫn thấy dòng đang gõ và phím kế tiếp', (t) async {
-    addTearDown(t.view.reset);
-    addTearDown(t.platformDispatcher.clearAllTestValues);
-    t.view.devicePixelRatio = 1;
-    t.view.physicalSize = cuaSoNhoNhat;
-    t.platformDispatcher.textScaleFactorTestValue = 2;
-    final n = noiDaXemHuongDan();
-    final tc = TuyChon.cua(n);
-    await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManGo(hatGiong: 1)));
-    await t.pumpAndSettle();
-    final mau = taoVanBan(tc.loai, tc.muc, giay: tc.giay, ngauNhien: Random(1));
-    // Gõ tới giữa bài, có một lỗi: vị trí đang gõ phải nằm trong vùng thấy được.
-    await t.enterText(find.byKey(const ValueKey('o-nhap')), '${mau.substring(0, 100)}~');
-    await t.pump();
-    expect(t.takeException(), isNull);
-    expect(find.bySemanticsLabel(RegExp('^Phím kế tiếp: ')), findsOneWidget);
-    // Ký tự đang gõ được tô nền vàng, nằm trong cửa sổ, không mang kiểu chữ lỗi mặc định (gạch chân vàng).
-    var thay = false;
-    for (final e in find.byWidgetPredicate((w) => w is Text && w.textSpan != null).evaluate()) {
-      (e.widget as Text).textSpan!.visitChildren((sp) {
-        if (sp is TextSpan && sp.style?.backgroundColor == MauPhim.vang.$1) {
-          thay = true;
-          expect(sp.style?.decoration, isNot(TextDecoration.underline));
-          expect(t.getRect(find.byWidget(e.widget)).bottom, lessThan(cuaSoNhoNhat.height));
-        }
-        return true;
-      });
-    }
-    expect(thay, isTrue);
-    expect(t.getRect(find.byKey(const ValueKey('phim-101'))).bottom, lessThan(cuaSoNhoNhat.height));
-  });
+  // Vùng thấy được: cửa sổ Windows nhỏ nhất, hoặc điện thoại nhỏ khi bàn phím ảo cao 260 đang mở.
+  for (final (ten, nenTang, co, banPhimAo) in const [('cửa sổ nhỏ nhất', chiWindows, cuaSoNhoNhat, 0.0), ('bàn phím ảo mở', chiAndroid, Size(375, 667), 260.0)]) {
+    thu('$ten, chữ 2,0: vẫn thấy dòng đang gõ và phím kế tiếp', nenTang: nenTang, (t) async {
+      addTearDown(t.view.reset);
+      addTearDown(t.platformDispatcher.clearAllTestValues);
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = co;
+      if (banPhimAo > 0) {
+        t.view.padding = const FakeViewPadding(top: 24);
+        t.view.viewInsets = FakeViewPadding(bottom: banPhimAo);
+      }
+      t.platformDispatcher.textScaleFactorTestValue = 2;
+      final n = noiDaXemHuongDan();
+      final tc = TuyChon.cua(n);
+      await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManGo(hatGiong: 1)));
+      await t.pumpAndSettle();
+      final mau = taoVanBan(tc.loai, tc.muc, giay: tc.giay, ngauNhien: Random(1));
+      // Gõ tới giữa bài, có một lỗi: vị trí đang gõ phải nằm trong vùng thấy được.
+      await t.enterText(find.byKey(const ValueKey('o-nhap')), '${mau.substring(0, 100)}~');
+      await t.pump();
+      expect(t.takeException(), isNull);
+      expect(find.bySemanticsLabel(RegExp('^Phím kế tiếp: ')), findsOneWidget);
+      // Ký tự đang gõ được tô nền vàng, nằm trong vùng thấy được, không mang kiểu chữ lỗi mặc định (gạch chân vàng).
+      var thay = false;
+      for (final e in find.byWidgetPredicate((w) => w is Text && w.textSpan != null).evaluate()) {
+        (e.widget as Text).textSpan!.visitChildren((sp) {
+          if (sp is TextSpan && sp.style?.backgroundColor == MauPhim.vang.$1) {
+            thay = true;
+            expect(sp.style?.decoration, isNot(TextDecoration.underline));
+            expect(t.getRect(find.byWidget(e.widget)).bottom, lessThan(co.height - banPhimAo));
+          }
+          return true;
+        });
+      }
+      expect(thay, isTrue);
+      expect(t.getRect(find.byKey(const ValueKey('phim-101'))).bottom, lessThan(co.height - banPhimAo));
+    });
+  }
 
   thu('gõ hết thời gian: kết quả, lưu lịch sử và kỷ lục', (t) async {
     final n = noiDaXemHuongDan();
@@ -107,10 +117,22 @@ void main() {
     expect(SoKyLuc(n, thongTinGame.id).tot(oKyLuc(tc.loai, tc.muc))?.diem, 16);
   });
 
-  // Cỡ cửa sổ máy tính (trừ thanh tiêu đề): nhỏ nhất cho phép, mặc định, nửa màn hình, toàn màn; cỡ chữ Windows 1,0/1,3/2,0; Sáng/Tối.
-  for (final (ten, co) in const [('nhỏ nhất', cuaSoNhoNhat), ('mặc định', Size(1100, 720)), ('nửa màn Full HD', Size(960, 1040)), ('laptop', Size(1366, 728)), ('toàn màn Full HD', Size(1920, 1040))]) {
+  // Cửa sổ máy tính (trừ thanh tiêu đề): nhỏ nhất cho phép, mặc định, nửa màn hình, toàn màn. Android: điện thoại, máy tính bảng.
+  // Cỡ chữ hệ thống 1,0/1,3/2,0; Sáng/Tối.
+  for (final (ten, nenTang, co) in const [
+    ('nhỏ nhất', chiWindows, cuaSoNhoNhat),
+    ('mặc định', chiWindows, Size(1100, 720)),
+    ('nửa màn Full HD', chiWindows, Size(960, 1040)),
+    ('laptop', chiWindows, Size(1366, 728)),
+    ('toàn màn Full HD', chiWindows, Size(1920, 1040)),
+    ('điện thoại 4,7 inch', chiAndroid, Size(375, 667)),
+    ('điện thoại 320', chiAndroid, Size(320, 568)),
+    ('điện thoại dài', chiAndroid, Size(412, 915)),
+    ('bảng dọc', chiAndroid, Size(800, 1280)),
+    ('bảng ngang', chiAndroid, Size(1280, 800)),
+  ]) {
     for (final chu in const [1.0, 1.3, 2.0]) {
-      thu('không tràn: $ten, chữ $chu', (t) async {
+      thu('không tràn: $ten, chữ $chu', nenTang: nenTang, (t) async {
         t.view.devicePixelRatio = 1;
         t.view.physicalSize = co;
         t.platformDispatcher.textScaleFactorTestValue = chu;
@@ -159,16 +181,18 @@ void main() {
     expect(t.binding.hasScheduledFrame, isFalse);
   });
 
-  thu('cửa sổ nhỏ nhất: nút chính và nút phụ thấy ngay, không phải cuộn', (t) async {
-    t.view.devicePixelRatio = 1;
-    t.view.physicalSize = cuaSoNhoNhat;
-    addTearDown(t.view.reset);
-    await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noiDaXemHuongDan(), manDau: (_) => const ManChinh()));
-    await t.pumpAndSettle();
-    expect(t.getRect(find.text('Tiến bộ')).bottom, lessThanOrEqualTo(cuaSoNhoNhat.height));
-  });
+  for (final (nenTang, co) in const [(chiWindows, cuaSoNhoNhat), (chiAndroid, Size(384, 592))]) {
+    thu('màn ${co.width.toInt()}x${co.height.toInt()}: nút chính và nút phụ thấy ngay, không phải cuộn', nenTang: nenTang, (t) async {
+      t.view.devicePixelRatio = 1;
+      t.view.physicalSize = co;
+      addTearDown(t.view.reset);
+      await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noiDaXemHuongDan(), manDau: (_) => const ManChinh()));
+      await t.pumpAndSettle();
+      expect(t.getRect(find.text('Tiến bộ')).bottom, lessThanOrEqualTo(co.height));
+    });
+  }
 
-  thu('chỉ dùng bàn phím: Enter bắt đầu, F5 bài mới, Esc tạm dừng rồi gõ tiếp, Esc về màn chính', (t) async {
+  thu('chỉ dùng bàn phím: Enter bắt đầu, F5 bài mới, Esc tạm dừng rồi gõ tiếp, Esc về màn chính', nenTang: chiWindows, (t) async {
     final n = noiDaXemHuongDan();
     final oNhap = find.byKey(const ValueKey('o-nhap'));
     String chu() => t.widget<TextField>(oNhap).controller!.text;
