@@ -76,14 +76,25 @@ Dat (ChoToi { CoCuaSo } 60) "app hiện cửa sổ '$ten'"
 Start-Sleep 8
 Dat (CoCuaSo) 'app vẫn chạy sau 8 giây'
 Chup '1-man-chinh'
+# Chỉ dùng bàn phím: Enter vào bài, Enter qua hướng dẫn, gõ thử, rời cửa sổ rồi quay lại vẫn gõ tiếp được. Xem ở ảnh chụp.
 $sh = New-Object -ComObject WScript.Shell
-if ($sh.AppActivate((TienTrinh)[0].Id)) {
-  $sh.SendKeys('{ESC}{ENTER}'); Start-Sleep 3
-  Chup '2-sau-enter'
-}
+function Go([string] $phim) { $sh.SendKeys($phim); Start-Sleep -Milliseconds 900 }
+Go '{ENTER}'
+Chup '2-huong-dan'
+1..5 | ForEach-Object { Go '{ENTER}' }
+Go 'abc'
+Chup '3-dang-go'
+Add-Type -Namespace Tsu -Name CuaSo -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr h, int n);'
+$h = (TienTrinh)[0].MainWindowHandle
+[void] [Tsu.CuaSo]::ShowWindow($h, 6)
+Start-Sleep 2
 Start-Process $exe
 Start-Sleep 3
 Dat ((TienTrinh).Count -eq 1) 'mở lần hai không ra cửa sổ thứ hai'
+Chup '4-mo-lan-hai'
+Go '{ENTER}'
+Go 'de'
+Chup '5-quay-lai-go-tiep'
 New-Item -ItemType Directory -Force $duLieu, $cache | Out-Null
 Set-Content (Join-Path $duLieu 'dau-kiem.txt') 'giữ lại'
 Set-Content (Join-Path $cache 'cu-setup.exe') 'rác'
@@ -101,7 +112,7 @@ Start-Sleep 5
 $moi = TienTrinh
 Dat ($moi.Count -eq 1 -and $moi[0].Id -ne $cu.Id) 'mở lại đúng một lần'
 Dat (Test-Path (Join-Path $duLieu 'dau-kiem.txt')) 'cập nhật giữ dữ liệu người chơi'
-Chup '3-sau-cap-nhat'
+Chup '6-sau-cap-nhat'
 
 # 4. Đóng cửa sổ như người dùng rồi gỡ: sạch chương trình, giữ tiến độ.
 [void] $moi[0].CloseMainWindow()

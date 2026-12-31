@@ -64,7 +64,7 @@ void main() {
     await chup(t, 'anh/2-dang-go.png');
   }, variant: windows);
 
-  testWidgets('3-tien-bo', (t) async {
+  testWidgets('3-tien-bo-ban-do-phim', (t) async {
     manHinh(t);
     final n = noi();
     final tc = TuyChon.cua(n);
@@ -81,7 +81,7 @@ void main() {
     }
     await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManTienBo()));
     await t.pumpAndSettle();
-    await chup(t, 'anh/3-tien-bo.png');
+    await chup(t, 'anh/3-tien-bo-ban-do-phim.png');
   }, variant: windows);
 
   testWidgets('4-chon-bai', (t) async {
