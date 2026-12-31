@@ -24,7 +24,7 @@ env:
   # Vân tay SHA-256 của chứng chỉ ký phát hành (khoá ngoại tuyến của chủ dự án): app tự so với chứng chỉ của chính nó (APP_INTEGRITY.md 2.3).
   TSU_APK_CERT_SHA256: 62901fd86ad51dcf42396d30e4b2f5e3c02aa41091df181532ff0087543eb8b3
   # Khoá CÔNG KHAI updater '<kid>:<base64url>' (tsumind-game-kit docs/PHAT_HANH.md 2.3). Trống = app chỉ có 'Tải thủ công'.
-  TSU_UPDATER_KEY: ''
+  TSU_UPDATER_KEY: 'luyen-go-phim-updater-1:LF_CyZ4KmIEePAomseYJIDxq0Hht3O1qbBv1VHxphM0'
 
 jobs:
   android:
