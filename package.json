@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.",
+  "description": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ một dự án giấy phép MIT.",
   "homepage": "https://game.tsumind.com/luyen-go-phim/",
   "author": "TsuMIND <contact@tsumind.com>",
   "license": "MIT",

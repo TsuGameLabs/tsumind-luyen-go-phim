@@ -3,7 +3,7 @@ import 'package:tsumind_game_kit/tsumind_game_kit.dart';
 
 import 'giao_dien/man_phu.dart';
 
-// Mã ứng dụng phát triển từ dự án mã nguồn mở của Daniel-wambua (giấy phép MIT) - xem LICENSE và NOTICE.md ở gốc repo.
+// Mã ứng dụng phát triển từ dự án của Daniel-wambua (giấy phép MIT) - xem LICENSE và NOTICE.md ở gốc repo.
 
 const thongTinGame = ThongTinGame(
   id: 'luyen-go-phim',
