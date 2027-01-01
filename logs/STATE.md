@@ -14,8 +14,8 @@
 
 - [ ] Chủ dự án: tạo lại bản ghi DNS `AAAA luyen-go-phim → 100::` (proxied) ở zone `tsumind.com` và `tsudev.com` - gỡ tên miền khỏi Pages đã
   xoá CNAME nên 301 ngừng chạy (DoH 26/12/2026: không bản ghi). Xong thì kiểm curl 4 địa chỉ http/https.
-- [ ] Chủ dự án: đăng 1.2.0 cho cả Android và Windows (`docs/PLAN.md` Phase G9), cài thử trên máy thật trước khi Publish.
-- [ ] Sau khi đăng: phiên game-kit đưa 1.2.0 lên trang và kiểm bản kê kênh `github`, `windows`.
+- [ ] Chủ dự án: đăng 1.2.1 cho cả Android và Windows (`docs/PLAN.md` Phase G9), cài thử trên máy thật trước khi Publish.
+- [ ] Sau khi đăng: phiên game-kit đưa 1.2.1 lên trang và kiểm bản kê kênh `github`, `windows`.
 
 ## Đang thực hiện
 
@@ -24,6 +24,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 01/01/2027 - Bản 1.2.1 sửa lỗi không gõ được dấu trên Android (#66). Chưa thử bằng bàn phím thật. 1.2.0 không đăng.
 - 01/01/2027 - Android và Windows phát triển song song (ADR-0005 game-kit, chủ dự án đổi quyết định 31/12/2026): khôi phục `app/android/`,
   `android.yml`, mốc WPM riêng cho điện thoại, test giao diện và ảnh chụp chạy ở cả hai nền tảng. Bản 1.2.0 chưa đăng.
 - 01/01/2027 - Chỉ còn bản Windows (ADR-0004 game-kit): gỡ `app/android/`, `android.yml`; thêm `app/windows/`, `packaging/windows/`, `windows.yml`;
