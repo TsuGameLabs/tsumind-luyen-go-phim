@@ -186,123 +186,126 @@ class _ManGoState extends State<ManGo> {
   Widget build(BuildContext context) {
     final mau = MauPhim.cua(context);
     final dangGo = _phien.daBatDau && !_phien.xong;
-    return TuTamDung(
-      khiAn: () {
-        if (dangGo && !_tamDung && !_dangMoHop) unawaited(_moTamDung());
-      },
-      child: PopScope(
-        canPop: !dangGo,
-        onPopInvokedWithResult: (daPop, _) {
-          if (!daPop) unawaited(_moTamDung());
+    return GiuVan(
+      ban: _phien.daBatDau,
+      child: TuTamDung(
+        khiAn: () {
+          if (dangGo && !_tamDung && !_dangMoHop) unawaited(_moTamDung());
         },
-        child: PhimChoiLai(khiChoiLai: _lamLai, child: VoMay(
-          appBar: AppBar(
-            title: Column(
-              children: [
-                Text('${tenLoaiBai[_tc.loai]} · ${_tc.loai == LoaiBai.sach ? 'Sách' : tenMucDo[_tc.muc]}'),
-                Text('${_tc.giay} giây · ${_tc.batBuocDau ? 'bắt buộc gõ dấu' : 'không cần dấu'}',
-                    textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 13, color: mau.chu)),
+        child: PopScope(
+          canPop: !dangGo,
+          onPopInvokedWithResult: (daPop, _) {
+            if (!daPop) unawaited(_moTamDung());
+          },
+          child: PhimChoiLai(khiChoiLai: _lamLai, child: VoMay(
+            appBar: AppBar(
+              title: Column(
+                children: [
+                  Text('${tenLoaiBai[_tc.loai]} · ${_tc.loai == LoaiBai.sach ? 'Sách' : tenMucDo[_tc.muc]}'),
+                  Text('${_tc.giay} giây · ${_tc.batBuocDau ? 'bắt buộc gõ dấu' : 'không cần dấu'}',
+                      textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 13, color: mau.chu)),
+                ],
+              ),
+              actions: [
+                IconButton(tooltip: laWindows ? 'Bài mới (F5)' : 'Bài mới', onPressed: _lamLai, icon: const Icon(Icons.replay_rounded)),
+                IconButton(tooltip: laWindows ? 'Tạm dừng (Esc)' : 'Tạm dừng', onPressed: dangGo ? _moTamDung : null, icon: const Icon(Icons.pause_rounded)),
+                const SizedBox(width: 8),
               ],
             ),
-            actions: [
-              IconButton(tooltip: laWindows ? 'Bài mới (F5)' : 'Bài mới', onPressed: _lamLai, icon: const Icon(Icons.replay_rounded)),
-              IconButton(tooltip: laWindows ? 'Tạm dừng (Esc)' : 'Tạm dừng', onPressed: dangGo ? _moTamDung : null, icon: const Icon(Icons.pause_rounded)),
-              const SizedBox(width: 8),
-            ],
-          ),
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                // Cửa sổ lớn: giữ dòng chữ vừa mắt đọc, không kéo giãn hết màn hình.
-                constraints: const BoxConstraints(maxWidth: 960, maxHeight: 720),
-                child: Column(
-                  children: [
-                    // Chữ quá lớn ở đây lấn hết chỗ của văn bản mẫu ở cửa sổ nhỏ hoặc khi bàn phím ảo mở.
-                    MediaQuery.withClampedTextScaling(
-                      maxScaleFactor: 1.3,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Row(children: [
-                          SoManHinh(nhan: 'Còn', so: dinhDangGiay(_phien.giayConLai)),
-                          SoManHinh(nhan: 'WPM', so: '${_phien.wpm}'),
-                          SoManHinh(nhan: 'Chính xác', so: '${(_phien.chinhXac * 100).round()}%'),
-                          SoManHinh(nhan: 'Lỗi', so: '${_phien.soLoi}'),
-                        ]),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(4),
-                        child: LinearProgressIndicator(
-                          value: _phien.msConLai / (_tc.giay * 1000),
-                          minHeight: 8,
-                          color: _phien.daBatDau && _phien.giayConLai <= 10 ? mau.sai : MauPhim.vang.$1,
-                          backgroundColor: mau.phimToi.$1,
-                          semanticsLabel: 'Thời gian còn lại ${_phien.giayConLai} giây',
-                          semanticsValue: '${(_phien.msConLai * 100 / (_tc.giay * 1000)).round()}',
+            body: SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  // Cửa sổ lớn: giữ dòng chữ vừa mắt đọc, không kéo giãn hết màn hình.
+                  constraints: const BoxConstraints(maxWidth: 960, maxHeight: 720),
+                  child: Column(
+                    children: [
+                      // Chữ quá lớn ở đây lấn hết chỗ của văn bản mẫu ở cửa sổ nhỏ hoặc khi bàn phím ảo mở.
+                      MediaQuery.withClampedTextScaling(
+                        maxScaleFactor: 1.3,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Row(children: [
+                            SoManHinh(nhan: 'Còn', so: dinhDangGiay(_phien.giayConLai)),
+                            SoManHinh(nhan: 'WPM', so: '${_phien.wpm}'),
+                            SoManHinh(nhan: 'Chính xác', so: '${(_phien.chinhXac * 100).round()}%'),
+                            SoManHinh(nhan: 'Lỗi', so: '${_phien.soLoi}'),
+                          ]),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: () => _tieuDiem.requestFocus(),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
-                          child: SizedBox.expand(
-                            child: VungLom(
-                              dem: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                              child: LayoutBuilder(builder: (context, k) => _vanBanMau(k.biggest, mau)),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(4),
+                          child: LinearProgressIndicator(
+                            value: _phien.msConLai / (_tc.giay * 1000),
+                            minHeight: 8,
+                            color: _phien.daBatDau && _phien.giayConLai <= 10 ? mau.sai : MauPhim.vang.$1,
+                            backgroundColor: mau.phimToi.$1,
+                            semanticsLabel: 'Thời gian còn lại ${_phien.giayConLai} giây',
+                            semanticsValue: '${(_phien.msConLai * 100 / (_tc.giay * 1000)).round()}',
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => _tieuDiem.requestFocus(),
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 10, 16, 8),
+                            child: SizedBox.expand(
+                              child: VungLom(
+                                dem: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                child: LayoutBuilder(builder: (context, k) => _vanBanMau(k.biggest, mau)),
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: _hangPhim(mau)),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                      child: MediaQuery.withClampedTextScaling(
-                        maxScaleFactor: 1.5,
-                        child: TextField(
-                          key: const ValueKey('o-nhap'),
-                          // Mặc định trên Windows: nhận lại tiêu điểm là bôi đen hết, phím kế tiếp xoá phần đã gõ.
-                          selectAllOnFocus: false,
-                          controller: _o,
-                          focusNode: _tieuDiem,
-                          autofocus: true,
-                          // Mặc định Enter ở ô một dòng làm mất tiêu điểm: đang gõ dở thì phím sau rơi mất.
-                          onEditingComplete: () {},
-                          enabled: !_phien.xong && !_tamDung,
-                          // KHÔNG đặt `enableSuggestions: false`: trên Android, Flutter đổi ô thành kiểu mật khẩu (VISIBLE_PASSWORD) nên
-                          // Laban Key, Gboard, bàn phím Samsung tắt Telex/VNI, không gõ được dấu. Tắt tự sửa từ là đủ.
-                          autocorrect: false,
-                          enableIMEPersonalizedLearning: false,
-                          smartDashesType: SmartDashesType.disabled,
-                          smartQuotesType: SmartQuotesType.disabled,
-                          textCapitalization: TextCapitalization.none,
-                          keyboardType: _tc.loai == LoaiBai.ma ? TextInputType.multiline : TextInputType.text,
-                          maxLines: _tc.loai == LoaiBai.ma ? 2 : 1,
-                          minLines: 1,
-                          style: TextStyle(fontSize: 18, color: mau.chu),
-                          decoration: InputDecoration(
-                            hintText: _phien.daBatDau ? null : 'Gõ vào đây để bắt đầu',
-                            hintStyle: TextStyle(color: mau.chuCho),
-                            filled: true,
-                            fillColor: mau.lom,
-                            isDense: true,
-                            contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-                            prefixIcon: Icon(Icons.keyboard_rounded, color: mau.chu),
+                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: _hangPhim(mau)),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+                        child: MediaQuery.withClampedTextScaling(
+                          maxScaleFactor: 1.5,
+                          child: TextField(
+                            key: const ValueKey('o-nhap'),
+                            // Mặc định trên Windows: nhận lại tiêu điểm là bôi đen hết, phím kế tiếp xoá phần đã gõ.
+                            selectAllOnFocus: false,
+                            controller: _o,
+                            focusNode: _tieuDiem,
+                            autofocus: true,
+                            // Mặc định Enter ở ô một dòng làm mất tiêu điểm: đang gõ dở thì phím sau rơi mất.
+                            onEditingComplete: () {},
+                            enabled: !_phien.xong && !_tamDung,
+                            // KHÔNG đặt `enableSuggestions: false`: trên Android, Flutter đổi ô thành kiểu mật khẩu (VISIBLE_PASSWORD) nên
+                            // Laban Key, Gboard, bàn phím Samsung tắt Telex/VNI, không gõ được dấu. Tắt tự sửa từ là đủ.
+                            autocorrect: false,
+                            enableIMEPersonalizedLearning: false,
+                            smartDashesType: SmartDashesType.disabled,
+                            smartQuotesType: SmartQuotesType.disabled,
+                            textCapitalization: TextCapitalization.none,
+                            keyboardType: _tc.loai == LoaiBai.ma ? TextInputType.multiline : TextInputType.text,
+                            maxLines: _tc.loai == LoaiBai.ma ? 2 : 1,
+                            minLines: 1,
+                            style: TextStyle(fontSize: 18, color: mau.chu),
+                            decoration: InputDecoration(
+                              hintText: _phien.daBatDau ? null : 'Gõ vào đây để bắt đầu',
+                              hintStyle: TextStyle(color: mau.chuCho),
+                              filled: true,
+                              fillColor: mau.lom,
+                              isDense: true,
+                              contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 12),
+                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
+                              prefixIcon: Icon(Icons.keyboard_rounded, color: mau.chu),
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        )),
+          )),
+        ),
       ),
     );
   }

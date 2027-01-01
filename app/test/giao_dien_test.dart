@@ -237,8 +237,10 @@ void main() {
     expect(oNhap, findsOneWidget);
     expect(coTieuDiem(), isTrue);
 
+    expect(t.widget<GiuVan>(find.byType(GiuVan)).ban, isFalse, reason: 'chưa gõ thì không hoãn khoá cập nhật');
     await t.enterText(oNhap, 'abc');
     await t.pump();
+    expect(t.widget<GiuVan>(find.byType(GiuVan)).ban, isTrue, reason: 'đang gõ');
     // Enter ở bài một dòng không làm mất tiêu điểm.
     await t.testTextInput.receiveAction(TextInputAction.done);
     await t.pump();
