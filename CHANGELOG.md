@@ -8,6 +8,7 @@
 
 ### Đổi
 - Có bản mới khi đang gõ thì màn "Cần cập nhật ứng dụng" chờ tới hết bài (tối đa 10 phút), không làm mất bài và kết quả.
+- Kết quả luôn được ghi xuống máy trước khi màn này hiện.
 
 ## [1.2.1] - 01/01/2027
 
