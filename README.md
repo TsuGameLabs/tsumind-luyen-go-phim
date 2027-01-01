@@ -6,7 +6,7 @@ Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến 
 
 Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò chơi: TsuGameLabs). <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->
 
-- **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
+- **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không máy chủ.
 - **Thể loại**: Công cụ luyện tập
 - **Trang giới thiệu**: https://game.tsumind.com/luyen-go-phim/ (`luyen-go-phim.tsumind.com` / `.tsudev.com` chuyển 301 về đây) <!-- TMNC-EXCEPTION: nêu tên miền cũ đang chuyển hướng 301 -->
 - **Nền tảng**: Android 7.0 trở lên; Windows 10 và 11, 64-bit. Hai bản phát triển song song, chung số phiên bản (ADR-0005 game-kit).
