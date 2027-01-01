@@ -22,7 +22,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- 01/01/2027 - Bản 1.2.1 sửa lỗi không gõ được dấu trên Android (#66). Đã công bố cho Android và Windows; Telex với Laban Key đạt trên máy ảo. 1.2.0 không đăng.
+- 01/01/2027 - Bản 1.2.1 sửa lỗi không gõ được dấu trên Android (#66). Đã công bố cho Android và Windows; Telex và VNI đạt trên SM-M325FV với Laban Key và bàn phím Samsung (bài Từ). 1.2.0 không đăng.
 - 01/01/2027 - Android và Windows phát triển song song (ADR-0005 game-kit, chủ dự án đổi quyết định 31/12/2026): khôi phục `app/android/`,
   `android.yml`, mốc WPM riêng cho điện thoại, test giao diện và ảnh chụp chạy ở cả hai nền tảng. Bản 1.2.0 chưa đăng.
 - 01/01/2027 - Chỉ còn bản Windows (ADR-0004 game-kit): gỡ `app/android/`, `android.yml`; thêm `app/windows/`, `packaging/windows/`, `windows.yml`;
