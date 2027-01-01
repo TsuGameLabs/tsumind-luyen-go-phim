@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # Một số bản cho cả hai nền tảng. Trước dấu + là bản hiện cho người dùng, tên tệp cài đặt và FileVersion của LuyenGoPhim.exe;
 # sau dấu + là versionCode của Android, tăng mỗi bản.
-version: 1.2.2+6
+version: 1.3.0+7
 
 environment:
   sdk: ^3.14.3

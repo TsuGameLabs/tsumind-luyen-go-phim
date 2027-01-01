@@ -260,7 +260,8 @@ class _ManGoState extends State<ManGo> {
                           ),
                         ),
                       ),
-                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: _hangPhim(mau)),
+                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 5), child: _hangPhim(mau)),
+                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: DaiDen(key: const ValueKey('dai-den'), muc: _chuoiDung / _chuoiDay)),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
                         child: MediaQuery.withClampedTextScaling(
@@ -310,6 +311,18 @@ class _ManGoState extends State<ManGo> {
     );
   }
 
+  /// Số phím đúng liên tiếp để dải đèn sáng trọn.
+  static const _chuoiDay = 30;
+
+  /// Số phím đúng liên tiếp tính ngược từ chỗ đang gõ, tối đa [_chuoiDay].
+  int get _chuoiDung {
+    var n = 0;
+    for (var i = _phien.go.length - 1; i >= 0 && n < _chuoiDay && _phien.khop(i); i--) {
+      n++;
+    }
+    return n;
+  }
+
   /// Từ đang gõ thành một hàng phím: đã gõ thì phím hạ xuống (sai thì đỏ và có dấu gạch), phím kế tiếp màu vàng.
   Widget _hangPhim(MauPhim mau) {
     final vb = _phien.mau;
@@ -356,7 +369,7 @@ class _ManGoState extends State<ManGo> {
     final k = _phien.mau[i];
     final daGo = i < viTri, sai = daGo && !_phien.khop(i);
     final chu = i == viTri ? MauPhim.muc : (sai ? Colors.white : mau.chu);
-    return Phim(
+    final phim = Phim(
       key: ValueKey('phim-$i'),
       cao: 46,
       rong: k == ' ' ? 92 : (k == '\n' ? 64 : 40),
@@ -369,6 +382,7 @@ class _ManGoState extends State<ManGo> {
         _ => Text(k, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 21, height: 1, fontWeight: FontWeight.w800, color: chu, decoration: sai ? TextDecoration.lineThrough : null, decorationColor: chu)),
       },
     );
+    return LoePhim(loe: daGo && !sai && i == viTri - 1, child: phim);
   }
 
   /// Văn bản mẫu theo dòng cố định: dòng đang gõ luôn ở hàng thứ hai, chữ không chạy lại chỗ sau mỗi phím.
