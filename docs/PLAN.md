@@ -70,7 +70,8 @@ Chủ dự án 31/12/2026 chọn chỉ Windows, tới 01/01/2027 đổi lại: g
 - [x] Bộ cài theo người dùng, tự cập nhật, `windows.yml` cài thử, cập nhật thử, gỡ thử trên Windows của GitHub.
 - [x] 1.2.1 sửa lỗi không gõ được dấu trên Android (#66): bỏ `enableSuggestions: false`, gộp Unicode tổ hợp, test khoá cấu hình ô nhập. 1.2.0 không đăng.
 - [x] Laban Key trên máy ảo Android 11: Telex gõ ra dấu ở 1.2.1, bản lỗi thì không.
-- [ ] Trên điện thoại thật: Telex và VNI với Laban Key và bàn phím Samsung, đủ 6 loại bài.
+- [x] SM-M325FV (Android 13), APK 1.2.1 đã phát hành: Telex và VNI với Laban Key và bàn phím Samsung ở bài Từ.
+- [ ] Trên điện thoại thật: 5 loại bài còn lại.
 - [x] Đăng 1.2.1 (01/01/2027) vào MỘT bản nháp: `tools/ky-phat-hanh-apk.sh luyen-go-phim --nhap` rồi `tools/phat-hanh-windows.sh luyen-go-phim --nhap`
       (ở `tsumind-game-kit`), cài thử trên điện thoại và máy Windows thật rồi Publish.
 - [ ] Trên máy Windows thật: Unikey/EVKey Telex và VNI, màn 125% và 150%, trình đọc màn hình Narrator, khởi động ≤ 2 giây.
