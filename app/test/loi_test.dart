@@ -132,6 +132,17 @@ void main() {
     expect(dsSach, hasLength(4));
   });
 
+  test('Unicode tổ hợp: gộp thành chữ dựng sẵn, vị trí chấm không lệch', () {
+    expect(gopDau('tie\u0302\u0301ng Vie\u0323\u0302t U\u031B\u0301ng'), 'tiếng Việt Ứng');
+    expect(gopDau('tiếng Việt'), 'tiếng Việt');
+    expect(gopDau('\u0301x'), '\u0301x');
+    final p = PhienGo(mau: 'tiếng Việt nam', giay: 30, batBuocDau: true);
+    p.capNhat('tie\u0302\u0301ng Vie\u0323\u0302', batDauSoan: 8);
+    expect(p.go, 'tiếng Việ');
+    p.capNhat('tie\u0302\u0301ng Vie\u0323\u0302t ');
+    expect((p.soLoi, p.chinhXac, p.go.length), (0, 1.0, 11));
+  });
+
   test('ổn định 100 khi WPM đều', () {
     final p = PhienGo(mau: 'a' * 2000, giay: 60);
     for (var s = 1; s <= 20; s++) {

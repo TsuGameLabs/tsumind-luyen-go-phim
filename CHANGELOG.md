@@ -4,7 +4,14 @@
 
 ## [Chưa phát hành]
 
-## [1.2.0] - chờ đăng
+## [1.2.1] - chờ đăng
+
+### Sửa
+- Android: gõ được dấu tiếng Việt (Telex, VNI) trong ô gõ. Từ bản 1.0.0 ô này bị hệ thống coi là ô mật khẩu nên Laban Key, Gboard và
+  bàn phím Samsung tắt bộ gõ tiếng Việt.
+- Bộ gõ gửi chữ dạng Unicode tổ hợp không còn làm lệch vị trí chấm.
+
+## [1.2.0] - không đăng (thay bằng 1.2.1)
 
 Từ bản này Luyện Gõ Phím có bản Windows 10 và 11, 64-bit, phát triển song song với bản Android, chung số phiên bản (ADR-0005 của
 `tsumind-game-kit`).
