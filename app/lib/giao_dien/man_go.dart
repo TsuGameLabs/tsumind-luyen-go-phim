@@ -104,8 +104,9 @@ class _ManGoState extends State<ManGo> {
     final v = _o.value;
     final soan = v.composing.isValid && !v.composing.isCollapsed ? v.composing.start : null;
     final truoc = _phien.go.length;
+    final dai = gopDau(v.text).length;
     _phien.capNhat(v.text, batDauSoan: soan);
-    if (v.text.length > _phien.mau.length) {
+    if (dai > _phien.mau.length) {
       // Không cho gõ vượt bài.
       _o.value = TextEditingValue(text: _phien.go, selection: TextSelection.collapsed(offset: _phien.go.length));
     }
@@ -272,8 +273,9 @@ class _ManGoState extends State<ManGo> {
                           // Mặc định Enter ở ô một dòng làm mất tiêu điểm: đang gõ dở thì phím sau rơi mất.
                           onEditingComplete: () {},
                           enabled: !_phien.xong && !_tamDung,
+                          // KHÔNG đặt `enableSuggestions: false`: trên Android, Flutter đổi ô thành kiểu mật khẩu (VISIBLE_PASSWORD) nên
+                          // Laban Key, Gboard, bàn phím Samsung tắt Telex/VNI, không gõ được dấu. Tắt tự sửa từ là đủ.
                           autocorrect: false,
-                          enableSuggestions: false,
                           enableIMEPersonalizedLearning: false,
                           smartDashesType: SmartDashesType.disabled,
                           smartQuotesType: SmartQuotesType.disabled,

@@ -54,6 +54,42 @@ int boDau(int ma) {
   return (ma >= 0x41 && ma <= 0x5A) ? ma + 32 : ma;
 }
 
+/// Mỗi hàng: nguyên âm không thanh rồi năm thanh theo thứ tự của [_thanh].
+const _hangThanh = ['aàáạảã', 'âầấậẩẫ', 'ăằắặẳẵ', 'eèéẹẻẽ', 'êềếệểễ', 'iìíịỉĩ', 'oòóọỏõ', 'ôồốộổỗ', 'ơờớợởỡ', 'uùúụủũ', 'ưừứựửữ', 'yỳýỵỷỹ'];
+const _thanh = [0x300, 0x301, 0x323, 0x309, 0x303]; // huyền, sắc, nặng, hỏi, ngã
+const _mu = [('a', 0x302, 'â'), ('a', 0x306, 'ă'), ('e', 0x302, 'ê'), ('o', 0x302, 'ô'), ('o', 0x31B, 'ơ'), ('u', 0x31B, 'ư')];
+
+/// (chữ dựng sẵn, dấu rời) -> chữ dựng sẵn; đủ mọi thứ tự dấu mũ/móc và dấu thanh.
+final _bangGop = () {
+  final b = <(int, int), int>{};
+  for (final hoa in const [false, true]) {
+    final hang = {for (final h in _hangThanh) h[0]: (hoa ? h.toUpperCase() : h).codeUnits};
+    for (final h in hang.values) {
+      for (var t = 0; t < _thanh.length; t++) {
+        b[(h[0], _thanh[t])] = h[t + 1];
+      }
+    }
+    for (final (goc, dau, ra) in _mu) {
+      for (var t = 0; t <= _thanh.length; t++) {
+        b[(hang[goc]![t], dau)] = hang[ra]![t];
+      }
+    }
+  }
+  return b;
+}();
+
+/// Gộp dấu rời (Unicode tổ hợp) thành chữ dựng sẵn như văn bản mẫu: có bộ gõ gửi "ế" thành hai hoặc ba mã, không gộp thì mọi ký tự
+/// sau đó lệch vị trí và bị chấm sai hết.
+String gopDau(String s) {
+  if (!s.codeUnits.any((c) => c >= 0x300 && c <= 0x36F)) return s;
+  final ra = <int>[];
+  for (final c in s.codeUnits) {
+    final g = ra.isEmpty ? null : _bangGop[(ra.last, c)];
+    g == null ? ra.add(c) : ra.last = g;
+  }
+  return String.fromCharCodes(ra);
+}
+
 bool _laKhoang(int ma) => ma == 0x20 || ma == 0x0A;
 
 /// Số lần gõ và số lần sai của từng chữ cái (đã bỏ dấu), khoá là mã ký tự thường.
@@ -182,6 +218,8 @@ class PhienGo {
   /// Cập nhật toàn bộ văn bản ô nhập. `batDauSoan`: vị trí bắt đầu phần bộ gõ đang soạn (null nếu không soạn).
   void capNhat(String vanBan, {int? batDauSoan}) {
     if (xong) return;
+    if (batDauSoan != null) batDauSoan = gopDau(vanBan.substring(0, min(batDauSoan, vanBan.length))).length;
+    vanBan = gopDau(vanBan);
     final moi = vanBan.length > mau.length ? vanBan.substring(0, mau.length) : vanBan;
     if (moi.isNotEmpty) daBatDau = true;
     _go = moi;

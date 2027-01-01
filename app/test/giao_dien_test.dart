@@ -57,6 +57,37 @@ void main() {
     expect(tc.batBuocDau, isTrue);
   });
 
+  // Android: `enableSuggestions: false` hoặc kiểu mật khẩu/địa chỉ làm bàn phím tắt Telex/VNI.
+  for (final loai in LoaiBai.values) {
+    thu('ô gõ ${loai.name}: khai là ô văn bản thường để bộ gõ tiếng Việt hoạt động', (t) async {
+      final n = noiDaXemHuongDan();
+      TuyChon.cua(n).loai = loai;
+      await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: n, manDau: (_) => const ManGo(hatGiong: 1)));
+      await t.pumpAndSettle();
+      final o = t.testTextInput.setClientArgs!;
+      expect(o['enableSuggestions'], isTrue);
+      expect(o['obscureText'], isFalse);
+      expect(o['autocorrect'], isFalse);
+      expect((o['inputType'] as Map)['name'], loai == LoaiBai.ma ? 'TextInputType.multiline' : 'TextInputType.text');
+      await t.pumpWidget(const SizedBox());
+    });
+  }
+
+  thu('bộ gõ Telex đang soạn: chữ có dấu vào ô nguyên vẹn, app không ghi đè', (t) async {
+    await t.pumpWidget(UngDungGame(thongTin: thongTinGame, noi: noiDaXemHuongDan(), manDau: (_) => const ManGo(hatGiong: 1)));
+    await t.pumpAndSettle();
+    final oNhap = find.byKey(const ValueKey('o-nhap'));
+    await t.showKeyboard(oNhap);
+    for (final chu in const ['t', 'ti', 'tie', 'tiê', 'tiên', 'tiêng', 'tiếng']) {
+      t.testTextInput.updateEditingValue(TextEditingValue(text: chu, selection: TextSelection.collapsed(offset: chu.length), composing: TextRange(start: 0, end: chu.length)));
+      await t.pump();
+      final v = t.widget<TextField>(oNhap).controller!.value;
+      expect(v.text, chu);
+      expect(v.composing, TextRange(start: 0, end: chu.length));
+    }
+    await t.pumpWidget(const SizedBox());
+  });
+
   // Vùng thấy được: cửa sổ Windows nhỏ nhất, hoặc điện thoại nhỏ khi bàn phím ảo cao 260 đang mở.
   for (final (ten, nenTang, co, banPhimAo) in const [('cửa sổ nhỏ nhất', chiWindows, cuaSoNhoNhat, 0.0), ('bàn phím ảo mở', chiAndroid, Size(375, 667), 260.0)]) {
     thu('$ten, chữ 2,0: vẫn thấy dòng đang gõ và phím kế tiếp', nenTang: nenTang, (t) async {
