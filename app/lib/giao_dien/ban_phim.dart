@@ -60,11 +60,81 @@ class Phim extends StatelessWidget {
         padding: EdgeInsets.only(top: nhan ? day - 2 : 0, bottom: nhan ? 2 : day),
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: mau.$1,
+            // Mặt phím lõm nhẹ: mép trên hứng sáng, mép dưới khuất.
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color.lerp(mau.$1, Colors.white, 0.16)!, mau.$1, Color.lerp(mau.$1, mau.$2, 0.14)!],
+              stops: const [0, 0.35, 1],
+            ),
             borderRadius: BorderRadius.circular(bo),
             border: Border.all(color: mau.$2.withValues(alpha: 0.7)),
           ),
           child: Center(widthFactor: rong == null ? 1 : null, child: child),
+        ),
+      ),
+    );
+  }
+}
+
+/// Viền vàng loé lên một lần rồi tắt dần, cho phím vừa gõ đúng ([loe]).
+class LoePhim extends StatelessWidget {
+  const LoePhim({super.key, required this.child, required this.loe, this.bo = 9});
+  final Widget child;
+  final bool loe;
+  final double bo;
+
+  @override
+  Widget build(BuildContext context) {
+    final tl = DichVuGame.cua(context).caiDat.thoiLuong(const Duration(milliseconds: 320), heThongGiam: MediaQuery.of(context).disableAnimations);
+    // Phím luôn là con đầu của Stack để giữ hoạt ảnh lún khi viền xuất hiện.
+    return Stack(children: [
+      child,
+      if (loe && tl > Duration.zero)
+        Positioned.fill(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 1, end: 0),
+            duration: tl,
+            curve: Curves.easeOut,
+            builder: (_, t, _) => DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(bo),
+                border: Border.all(color: MauPhim.vang.$1.withValues(alpha: t), width: 2.5),
+              ),
+            ),
+          ),
+        ),
+    ]);
+  }
+}
+
+/// Dải đèn của bàn phím: dài và sáng dần theo [muc] (0..1), toả từ giữa ra hai bên.
+class DaiDen extends StatelessWidget {
+  const DaiDen({super.key, required this.muc});
+  final double muc;
+
+  @override
+  Widget build(BuildContext context) {
+    final mau = MauPhim.cua(context);
+    final tl = DichVuGame.cua(context).caiDat.thoiLuong(const Duration(milliseconds: 220), heThongGiam: MediaQuery.of(context).disableAnimations);
+    return ExcludeSemantics(
+      child: Container(
+        height: 5,
+        decoration: BoxDecoration(color: mau.phimToi.$1, borderRadius: BorderRadius.circular(3)),
+        alignment: Alignment.center,
+        child: AnimatedFractionallySizedBox(
+          duration: tl,
+          curve: Curves.easeOut,
+          widthFactor: muc,
+          heightFactor: 1,
+          child: AnimatedContainer(
+            duration: tl,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(3),
+              gradient: LinearGradient(colors: [MauPhim.vang.$2, MauPhim.vang.$1, MauPhim.vang.$2]),
+              boxShadow: [BoxShadow(color: MauPhim.vang.$1.withValues(alpha: 0.65 * muc), blurRadius: 4 + 10 * muc)],
+            ),
+          ),
         ),
       ),
     );
