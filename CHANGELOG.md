@@ -4,6 +4,12 @@
 
 ## [Chưa phát hành]
 
+## [1.3.1] - 02/01/2027
+
+### Sửa
+
+- Hình không còn khựng mỗi khi phát tiếng (Android; bản Windows không đổi).
+
 ## [1.3.0] - 02/01/2027
 
 ### Thêm
