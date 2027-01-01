@@ -11,6 +11,7 @@
 - Phím vừa gõ đúng loé viền vàng rồi tắt dần.
 
 ### Đổi
+- Mục Quyền riêng tư ở màn Giới thiệu chỉ nói nơi lưu tiến độ và các kết nối mạng.
 - Mặt phím có độ cong, hứng sáng ở mép trên như phím cơ thật.
 - Bật giảm chuyển động thì đèn đổi ngay, không loé.
 
