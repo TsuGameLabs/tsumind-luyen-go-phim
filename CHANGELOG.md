@@ -4,7 +4,12 @@
 
 ## [Chưa phát hành]
 
-## [1.2.1] - chờ đăng
+## [1.2.2] - 01/01/2027
+
+### Đổi
+- Có bản mới khi đang gõ thì màn "Cần cập nhật ứng dụng" chờ tới hết bài (tối đa 10 phút), không làm mất bài và kết quả.
+
+## [1.2.1] - 01/01/2027
 
 ### Sửa
 - Android: gõ được dấu tiếng Việt (Telex, VNI) trong ô gõ. Từ bản 1.0.0 ô này bị hệ thống coi là ô mật khẩu nên Laban Key, Gboard và
