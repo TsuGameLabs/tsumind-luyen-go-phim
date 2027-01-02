@@ -9,6 +9,7 @@
 ### Sửa
 
 - Hình không còn khựng mỗi khi phát tiếng (Android; bản Windows không đổi).
+- Gõ mượt hơn: mỗi phím chỉ vẽ lại phần màn hình thay đổi.
 
 ## [1.3.0] - 02/01/2027
 

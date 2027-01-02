@@ -53,7 +53,19 @@ class _ManGoState extends State<ManGo> {
     }
   }
 
+  /// Phần màn hình dựng gần nhất theo tên: (khoá, widget).
+  final _daDung = <Object, (Object, Widget)>{};
+
+  /// Khoá không đổi thì trả lại đúng widget cũ để Flutter bỏ qua cả nhánh: màn này dựng lại sau mỗi phím, dựng hết tốn hơn một khung hình.
+  Widget _nho(Object ten, Object khoa, Widget Function() tao) {
+    if (_daDung[ten] case (final k, final w) when k == khoa) return w;
+    final w = tao();
+    _daDung[ten] = (khoa, w);
+    return w;
+  }
+
   void _batDau() {
+    _daDung.clear();
     _phien = PhienGo(
       mau: taoVanBan(_tc.loai, _tc.muc, giay: _tc.giay, chiSoSach: _tc.sach, phimYeu: phimHaySai(_tc.phim), ngauNhien: widget.hatGiong == null ? null : Random(widget.hatGiong)),
       giay: _tc.giay,
@@ -225,10 +237,13 @@ class _ManGoState extends State<ManGo> {
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Row(children: [
-                            SoManHinh(nhan: 'Còn', so: dinhDangGiay(_phien.giayConLai)),
-                            SoManHinh(nhan: 'WPM', so: '${_phien.wpm}'),
-                            SoManHinh(nhan: 'Chính xác', so: '${(_phien.chinhXac * 100).round()}%'),
-                            SoManHinh(nhan: 'Lỗi', so: '${_phien.soLoi}'),
+                            for (final (nhan, so) in [
+                              ('Còn', dinhDangGiay(_phien.giayConLai)),
+                              ('WPM', '${_phien.wpm}'),
+                              ('Chính xác', '${(_phien.chinhXac * 100).round()}%'),
+                              ('Lỗi', '${_phien.soLoi}'),
+                            ])
+                              _nho(nhan, so, () => SoManHinh(nhan: nhan, so: so)),
                           ]),
                         ),
                       ),
@@ -261,10 +276,10 @@ class _ManGoState extends State<ManGo> {
                         ),
                       ),
                       Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 5), child: _hangPhim(mau)),
-                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: DaiDen(key: const ValueKey('dai-den'), muc: _chuoiDung / _chuoiDay)),
+                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: _daiDen()),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                        child: MediaQuery.withClampedTextScaling(
+                        child: _nho('o-nhap', (_phien.daBatDau, _phien.xong, _tamDung, _tc.loai, mau), () => MediaQuery.withClampedTextScaling(
                           maxScaleFactor: 1.5,
                           child: TextField(
                             key: const ValueKey('o-nhap'),
@@ -298,7 +313,7 @@ class _ManGoState extends State<ManGo> {
                               prefixIcon: Icon(Icons.keyboard_rounded, color: mau.chu),
                             ),
                           ),
-                        ),
+                        )),
                       ),
                     ],
                   ),
@@ -321,6 +336,11 @@ class _ManGoState extends State<ManGo> {
       n++;
     }
     return n;
+  }
+
+  Widget _daiDen() {
+    final n = _chuoiDung;
+    return _nho('dai-den', n, () => DaiDen(key: const ValueKey('dai-den'), muc: n / _chuoiDay));
   }
 
   /// Từ đang gõ thành một hàng phím: đã gõ thì phím hạ xuống (sai thì đỏ và có dấu gạch), phím kế tiếp màu vàng.
@@ -356,7 +376,7 @@ class _ManGoState extends State<ManGo> {
               for (var i = dau; i < min(cuoi + 1, vb.length); i++)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 2),
-                  child: _phimChu(i, viTri, mau),
+                  child: _nho(('phim', i), (vb, mau, i.compareTo(viTri), i < viTri && _phien.khop(i), i == viTri - 1), () => _phimChu(i, viTri, mau)),
                 ),
             ]),
           ),
@@ -421,8 +441,9 @@ class _ManGoState extends State<ManGo> {
       kieu.copyWith(color: mau.chuCho),
     ];
     int loai(int i) => i < viTri ? (_phien.khop(i) ? 0 : 1) : (i == viTri ? 2 : 3);
+    int cuoiDong(int d) => d + 1 < _dauDong.length ? _dauDong[d + 1] : vb.length;
     Widget veDong(int d) {
-      final cuoi = d + 1 < _dauDong.length ? _dauDong[d + 1] : vb.length;
+      final cuoi = cuoiDong(d);
       final doan = <InlineSpan>[];
       var i = _dauDong[d];
       while (i < cuoi) {
@@ -450,7 +471,14 @@ class _ManGoState extends State<ManGo> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
-              children: [for (var d = tuDong; d < min(_dauDong.length, tuDong + soDong); d++) veDong(d)],
+              children: [for (var d = tuDong; d < min(_dauDong.length, tuDong + soDong); d++)
+                  _nho(
+                    ('dong', d),
+                    // Dòng chỉ đổi khi có ký tự của nó đổi trạng thái: chỗ đang gõ, và đúng/sai của từng ký tự đã gõ.
+                    (khoa, kieu, mau, viTri.clamp(_dauDong[d] - 1, cuoiDong(d)), [for (var i = _dauDong[d]; i < min(cuoiDong(d), viTri); i++) _phien.khop(i) ? 1 : 0].join()),
+                    () => veDong(d),
+                  ),
+              ],
             ),
           ),
         ),
