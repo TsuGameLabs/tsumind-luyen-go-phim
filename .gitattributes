@@ -8,6 +8,7 @@
 *.webp binary
 *.gif binary
 *.ico binary
+*.bmp binary
 *.webm binary
 *.mp4 binary
 *.wav binary

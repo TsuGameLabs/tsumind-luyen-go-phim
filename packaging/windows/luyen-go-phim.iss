@@ -40,6 +40,11 @@ SetupIconFile=..\..\app\windows\runner\resources\app_icon.ico
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
+; Ảnh sinh bằng sinh-anh-bo-cai.py; không dùng ảnh hộp đĩa mặc định của Inno Setup.
+WizardImageFile=anh\lon-164x314.bmp,anh\lon-269x515.bmp
+WizardSmallImageFile=anh\nho-58x58.bmp,anh\nho-97x97.bmp,anh\nho-124x124.bmp
+; Chỉ có một lựa chọn nên không cần màn "Sẵn sàng cài đặt".
+DisableReadyPage=yes
 UninstallDisplayName=Luyện Gõ Phím
 UninstallDisplayIcon={app}\LuyenGoPhim.exe
 CloseApplications=yes

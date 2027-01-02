@@ -10,6 +10,7 @@
 
 - Hình không còn khựng mỗi khi phát tiếng (Android; bản Windows không đổi).
 - Gõ mượt hơn: mỗi phím chỉ vẽ lại phần màn hình thay đổi.
+- Bộ cài Windows dùng logo của game và bớt một màn xác nhận.
 
 ## [1.3.0] - 02/01/2027
 
