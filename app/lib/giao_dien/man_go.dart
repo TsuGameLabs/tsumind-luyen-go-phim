@@ -64,6 +64,18 @@ class _ManGoState extends State<ManGo> {
     return w;
   }
 
+  /// Báo riêng cho phần đổi theo phím (văn bản mẫu, hàng phím, dải đèn) và phần đổi theo giờ (dãy số, thanh thời gian).
+  /// Khung màn (thanh tiêu đề, nền, ô nhập) không dựng lại theo từng phím.
+  final _nhipChu = ValueNotifier(0), _nhipGio = ValueNotifier(0);
+
+  /// Đổi trạng thái bài rồi báo [nhip]; chỉ dựng lại khung màn khi bài vừa bắt đầu hoặc vừa xong.
+  void _doi(ValueNotifier<int> nhip, VoidCallback f) {
+    final truoc = (_phien.daBatDau, _phien.xong);
+    f();
+    nhip.value++;
+    if (truoc != (_phien.daBatDau, _phien.xong)) setState(() {});
+  }
+
   void _batDau() {
     _daDung.clear();
     _phien = PhienGo(
@@ -97,6 +109,8 @@ class _ManGoState extends State<ManGo> {
     _dongHo?.cancel();
     _o.dispose();
     _tieuDiem.dispose();
+    _nhipChu.dispose();
+    _nhipGio.dispose();
     super.dispose();
   }
 
@@ -106,8 +120,7 @@ class _ManGoState extends State<ManGo> {
     _lanTic = bayGio;
     if (!mounted || truoc == null || _tamDung || _dangMoHop || !_phien.daBatDau || _phien.xong) return;
     // Đo bằng đồng hồ thật, không đếm nhịp: máy bận vẫn tính đúng thời gian.
-    _phien.troiThoiGian(min(1000, bayGio.difference(truoc).inMilliseconds));
-    setState(() {});
+    _doi(_nhipGio, () => _phien.troiThoiGian(min(1000, bayGio.difference(truoc).inMilliseconds)));
     if (_phien.xong) unawaited(_ketThuc());
   }
 
@@ -117,7 +130,7 @@ class _ManGoState extends State<ManGo> {
     final soan = v.composing.isValid && !v.composing.isCollapsed ? v.composing.start : null;
     final truoc = _phien.go.length;
     final dai = gopDau(v.text).length;
-    _phien.capNhat(v.text, batDauSoan: soan);
+    _doi(_nhipChu, () => _phien.capNhat(v.text, batDauSoan: soan));
     if (dai > _phien.mau.length) {
       // Không cho gõ vượt bài.
       _o.value = TextEditingValue(text: _phien.go, selection: TextSelection.collapsed(offset: _phien.go.length));
@@ -126,7 +139,6 @@ class _ManGoState extends State<ManGo> {
     if (_phien.go.length > truoc && _phien.go.isNotEmpty && !_phien.khop(_phien.go.length - 1) && soan == null) {
       DichVuGame.cua(context).phanHoi.sai();
     }
-    setState(() {});
     if (_phien.xong) unawaited(_ketThuc());
   }
 
@@ -231,35 +243,8 @@ class _ManGoState extends State<ManGo> {
                   constraints: const BoxConstraints(maxWidth: 960, maxHeight: 720),
                   child: Column(
                     children: [
-                      // Chữ quá lớn ở đây lấn hết chỗ của văn bản mẫu ở cửa sổ nhỏ hoặc khi bàn phím ảo mở.
-                      MediaQuery.withClampedTextScaling(
-                        maxScaleFactor: 1.3,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Row(children: [
-                            for (final (nhan, so) in [
-                              ('Còn', dinhDangGiay(_phien.giayConLai)),
-                              ('WPM', '${_phien.wpm}'),
-                              ('Chính xác', '${(_phien.chinhXac * 100).round()}%'),
-                              ('Lỗi', '${_phien.soLoi}'),
-                            ])
-                              _nho(nhan, so, () => SoManHinh(nhan: nhan, so: so)),
-                          ]),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(4),
-                          child: LinearProgressIndicator(
-                            value: _phien.msConLai / (_tc.giay * 1000),
-                            minHeight: 8,
-                            color: _phien.daBatDau && _phien.giayConLai <= 10 ? mau.sai : MauPhim.vang.$1,
-                            backgroundColor: mau.phimToi.$1,
-                            semanticsLabel: 'Thời gian còn lại ${_phien.giayConLai} giây',
-                            semanticsValue: '${(_phien.msConLai * 100 / (_tc.giay * 1000)).round()}',
-                          ),
-                        ),
+                      RepaintBoundary(
+                        child: ListenableBuilder(listenable: Listenable.merge([_nhipChu, _nhipGio]), builder: (_, _) => _bangSo(mau)),
                       ),
                       Expanded(
                         child: GestureDetector(
@@ -269,17 +254,19 @@ class _ManGoState extends State<ManGo> {
                             child: SizedBox.expand(
                               child: VungLom(
                                 dem: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                                child: LayoutBuilder(builder: (context, k) => _vanBanMau(k.biggest, mau)),
+                                child: RepaintBoundary(
+                                  child: LayoutBuilder(builder: (context, k) => ListenableBuilder(listenable: _nhipChu, builder: (context, _) => _vanBanMau(k.biggest, mau))),
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 5), child: _hangPhim(mau)),
-                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: _daiDen()),
+                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 5), child: RepaintBoundary(child: ListenableBuilder(listenable: _nhipChu, builder: (_, _) => _hangPhim(mau)))),
+                      Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 8), child: RepaintBoundary(child: ListenableBuilder(listenable: _nhipChu, builder: (_, _) => _daiDen()))),
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
-                        child: _nho('o-nhap', (_phien.daBatDau, _phien.xong, _tamDung, _tc.loai, mau), () => MediaQuery.withClampedTextScaling(
+                        child: RepaintBoundary(child: _nho('o-nhap', (_phien.daBatDau, _phien.xong, _tamDung, _tc.loai, mau), () => MediaQuery.withClampedTextScaling(
                           maxScaleFactor: 1.5,
                           child: TextField(
                             key: const ValueKey('o-nhap'),
@@ -313,7 +300,7 @@ class _ManGoState extends State<ManGo> {
                               prefixIcon: Icon(Icons.keyboard_rounded, color: mau.chu),
                             ),
                           ),
-                        )),
+                        ))),
                       ),
                     ],
                   ),
@@ -325,6 +312,39 @@ class _ManGoState extends State<ManGo> {
       ),
     );
   }
+
+  Widget _bangSo(MauPhim mau) => Column(mainAxisSize: MainAxisSize.min, children: [
+        // Chữ quá lớn ở đây lấn hết chỗ của văn bản mẫu ở cửa sổ nhỏ hoặc khi bàn phím ảo mở.
+        MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 1.3,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(children: [
+              for (final (nhan, so) in [
+                ('Còn', dinhDangGiay(_phien.giayConLai)),
+                ('WPM', '${_phien.wpm}'),
+                ('Chính xác', '${(_phien.chinhXac * 100).round()}%'),
+                ('Lỗi', '${_phien.soLoi}'),
+              ])
+                _nho(nhan, so, () => SoManHinh(nhan: nhan, so: so)),
+            ]),
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: _phien.msConLai / (_tc.giay * 1000),
+              minHeight: 8,
+              color: _phien.daBatDau && _phien.giayConLai <= 10 ? mau.sai : MauPhim.vang.$1,
+              backgroundColor: mau.phimToi.$1,
+              semanticsLabel: 'Thời gian còn lại ${_phien.giayConLai} giây',
+              semanticsValue: '${(_phien.msConLai * 100 / (_tc.giay * 1000)).round()}',
+            ),
+          ),
+        ),
+      ]);
 
   /// Số phím đúng liên tiếp để dải đèn sáng trọn.
   static const _chuoiDay = 30;
